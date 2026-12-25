@@ -72,7 +72,7 @@ flutter {
 
 dependencies {
     // Runs the cry detection model inside the app. Needs no Google services.
-    implementation("com.google.ai.edge.litert:litert:1.4.2")
+    implementation("com.google.ai.edge.litert:litert:2.5.0")
     // Only the names of what flutter_webrtc already brings along.
     compileOnly("io.github.webrtc-sdk:android:150.7871.10")
     testImplementation("junit:junit:4.13.2")

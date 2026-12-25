@@ -27,6 +27,13 @@ class Settings {
   Future<void> saveNurseryAddress(String address) =>
       _store.setString('nurseryAddress', address);
 
+  /// Whether the phones last did without a Wi-Fi, on the nursery phone's own
+  /// network.
+  Future<bool> withoutWifi() async =>
+      await _store.getBool('withoutWifi') ?? false;
+
+  Future<void> saveWithoutWifi(bool on) => _store.setBool('withoutWifi', on);
+
   /// When the phone with this key last connected to this one.
   Future<DateTime?> seenAt(String key) async {
     final at = await _store.getInt('seen.$key');

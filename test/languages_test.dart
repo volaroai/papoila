@@ -33,6 +33,7 @@ import 'package:shared_preferences_platform_interface/in_memory_shared_preferenc
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 import 'support/family.dart';
+import 'support/own_network.dart';
 import 'support/fakes.dart';
 import 'support/screens.dart';
 import 'support/tour.dart';
@@ -57,6 +58,20 @@ void expectWholeWords(WidgetTester tester, String where) {
 class _NoWifi extends SampleSetupServices {
   @override
   Future<String?> wifiAddress() async => null;
+}
+
+class _OwnNetwork extends _NoWifi {
+  _OwnNetwork({this.canJoin = false});
+
+  final bool canJoin;
+
+  @override
+  late final ownNetwork = FakeOwnNetwork(canJoin: canJoin);
+
+  @override
+  Stream<List<NightCheck>> watchChecks() => Stream.value(const [
+    NightCheck.problem(CheckKind.connection, CheckProblem.noWifi),
+  ]);
 }
 
 /// Every screen, in the languages whose words are longer than the design's.
@@ -113,6 +128,7 @@ void main() {
       onCameraSide: (_) {},
       onPhones: () {},
       onWifi: () async {},
+      onOwnNetwork: () async {},
     );
     return {
       'quiet': parentScreen(parent()),
@@ -191,6 +207,27 @@ void main() {
             forCode: forCode,
             onRetry: () {},
           ),
+      for (final trouble in [Trouble.noWifi, Trouble.wifiOff])
+        for (final forCode in [true, false])
+          'own_network_${trouble.name}_$forCode': TroubleView(
+            desk: _OwnNetwork(),
+            trouble: trouble,
+            role: PhoneRole.nursery,
+            forCode: forCode,
+            onRetry: () {},
+            onOwnNetwork: () {},
+          ),
+      for (final canJoin in [true, false])
+        'check_own_network_$canJoin': TonightsCheck(
+          services: _OwnNetwork(canJoin: canJoin),
+          onStart: () {},
+          onPairAgain: () {},
+        ),
+      'scan_own_network': ScanScreen(
+        services: _OwnNetwork(),
+        viewfinder: sampleViewfinder,
+        onDone: () {},
+      ),
       'scan_no_wifi': ScanScreen(
         services: _NoWifi(),
         viewfinder: sampleViewfinder,

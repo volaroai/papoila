@@ -380,6 +380,8 @@ class CheckingView extends StatelessWidget {
             Text(
               status.offline
                   ? text.parentCheckingOffline
+                  : status.ownNetwork
+                  ? text.parentCheckingOwn
                   : text.parentCheckingHelp,
               style: type.bodyLarge!.copyWith(color: AppColors.nightMuted),
             ),
@@ -434,6 +436,9 @@ class LostView extends StatelessWidget {
                     ? text.parentLostRemoved
                     : status.offline
                     ? text.parentLostOffline
+                    // An empty battery is the better guess once it was running.
+                    : status.ownNetwork && status.charging != false
+                    ? text.parentLostOwn
                     : since == null || battery == null
                     ? text.parentLostUnknown
                     : status.charging == true

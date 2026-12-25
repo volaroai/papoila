@@ -88,6 +88,42 @@ class _CheckScreenState extends State<CheckScreen> {
     _ => MarkState.problem,
   };
 
+  bool _joining = false;
+
+  Future<void> _useOwnNetwork(OwnNetworkDesk desk) async {
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _joining = true);
+    try {
+      await desk.join();
+    } catch (error) {
+      if (mounted) messenger.showTrouble(context, error);
+    } finally {
+      if (mounted) setState(() => _joining = false);
+    }
+  }
+
+  /// How to go on where there is no Wi-Fi: with one tap when this phone knows
+  /// the nursery phone's own network, and with a scan when it doesn't.
+  (String, String, VoidCallback?)? _withoutWifi(CheckProblem problem) {
+    if (problem != CheckProblem.noWifi && problem != CheckProblem.noContact) {
+      return null;
+    }
+    final text = context.strings;
+    return switch (widget.services.ownNetwork) {
+      null => null,
+      final desk when desk.inUse => null,
+      final desk when desk.canJoin => (
+        text.withoutWifiBothPhones,
+        text.withoutWifi,
+        _joining ? null : () => unawaited(_useOwnNetwork(desk)),
+      ),
+      _ => switch (widget.onPairAgain) {
+        null => null,
+        final again => (text.withoutWifiScanAgain, text.setupPairAgain, again),
+      },
+    };
+  }
+
   /// What the person can do about it on this phone, and what that is called.
   (String, VoidCallback)? _wayOut(CheckProblem problem) => switch (problem) {
     CheckProblem.noWifi => switch (widget.services.openWifi) {
@@ -116,7 +152,11 @@ class _CheckScreenState extends State<CheckScreen> {
       children: [
         Semantics(liveRegion: true, child: SetupTitle(_title())),
         if (worst != null)
-          _ProblemCard(check: worst, wayOut: _wayOut(worst.problem!)),
+          _ProblemCard(
+            check: worst,
+            wayOut: _wayOut(worst.problem!),
+            withoutWifi: _withoutWifi(worst.problem!),
+          ),
         Expanded(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -157,10 +197,17 @@ class _CheckScreenState extends State<CheckScreen> {
 }
 
 class _ProblemCard extends StatelessWidget {
-  const _ProblemCard({required this.check, required this.wayOut});
+  const _ProblemCard({
+    required this.check,
+    required this.wayOut,
+    required this.withoutWifi,
+  });
 
   final NightCheck check;
   final (String, VoidCallback)? wayOut;
+
+  /// What it means, what the button says, and what it does.
+  final (String, String, VoidCallback?)? withoutWifi;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -214,6 +261,15 @@ class _ProblemCard extends StatelessWidget {
         ),
         if (wayOut case (final label, final go))
           AppButton(label: label, look: ButtonLook.plain, onPressed: go),
+        if (withoutWifi case (final help, final label, final go)) ...[
+          Text(
+            help,
+            style: dayTheme.textTheme.bodyMedium!.copyWith(
+              color: AppColors.nightText,
+            ),
+          ),
+          AppButton(label: label, look: ButtonLook.plain, onPressed: go),
+        ],
       ],
     ),
   );

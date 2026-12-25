@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:night_test/pairing/finder.dart';
+import 'package:night_test/pairing/own_network.dart';
 import 'package:night_test/pairing/pairing_code.dart';
 
 import '../support/fakes.dart';
@@ -116,6 +117,17 @@ void main() {
     ]) {
       expect(PairingInvitation.parse(other), isNull, reason: other);
     }
+    // Phones on their own network say so, for the new phone to join it.
+    final network = OwnNetwork.random();
+    final without = PairingInvitation(
+      code: invitation.code,
+      addresses: const ['192.168.49.1'],
+      nurseryKey: key,
+      network: network,
+    );
+    expect(PairingInvitation.parse(without.payload)!.network, network);
+    expect(read.network, isNull);
+    expect(PairingInvitation.parse('${invitation.payload}:HomeWifi,x'), isNull);
     expect({for (var i = 0; i < 100; i++) newPairingCode()}, hasLength(100));
   });
 }

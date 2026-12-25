@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../host.dart';
 import '../l10n/app_text.dart';
 import '../trouble.dart';
 import 'model.dart';
@@ -55,6 +56,10 @@ extension SetupStrings on AppText {
 
   String troubleTitle(Trouble trouble) => switch (trouble) {
     Trouble.noWifi => troubleNoWifiTitle,
+    Trouble.wifiOff => troubleWifiOffTitle,
+    Trouble.networkNotAllowed => troubleNotAllowedTitle,
+    Trouble.networkFailed => troubleNetworkFailedTitle,
+    Trouble.notJoined => troubleNotJoinedTitle,
     Trouble.capture => troubleCaptureTitle,
     Trouble.nursery => troubleNurseryTitle,
     Trouble.unknown => troubleUnknownTitle,
@@ -64,10 +69,20 @@ extension SetupStrings on AppText {
       switch (trouble) {
         Trouble.noWifi =>
           forCode ? troubleNoWifiHelpCode : troubleNoWifiHelpStart,
+        Trouble.wifiOff => troubleWifiOffHelp,
+        Trouble.networkNotAllowed => troubleNotAllowedHelp,
+        Trouble.networkFailed => troubleNetworkFailedHelp,
+        Trouble.notJoined => troubleNotJoinedHelp,
         Trouble.capture => troubleCaptureHelp,
         Trouble.nursery => troubleNurseryHelp,
         Trouble.unknown => troubleUnknownHelp,
       };
+
+  /// What the system asks before a phone may make its own network.
+  String withoutWifiAsks(NetworkQuestion question) => switch (question) {
+    NetworkQuestion.location => withoutWifiAsksLocation,
+    NetworkQuestion.nearby => withoutWifiAsksNearby,
+  };
 
   String codeTitle({required bool forNursery}) =>
       forNursery ? setupCodeTitle : setupCodeTitleOtherPhone;
@@ -104,6 +119,8 @@ extension SetupStrings on AppText {
     ScanRejection.refused => setupScanRejectedRefused,
     ScanRejection.otherNetwork => setupScanRejectedOtherNetwork,
     ScanRejection.noWifi => troubleNoWifiTitle,
+    ScanRejection.wifiOff => troubleWifiOffTitle,
+    ScanRejection.notJoined => troubleNotJoinedTitle,
     ScanRejection.unreachable => setupScanRejectedUnreachable,
   };
 
@@ -114,6 +131,8 @@ extension SetupStrings on AppText {
     ScanRejection.refused => setupScanRejectedHelpRefused,
     ScanRejection.otherNetwork => setupScanRejectedHelpOtherNetwork,
     ScanRejection.noWifi => setupScanNoWifiHelp,
+    ScanRejection.wifiOff => troubleWifiOffHelp,
+    ScanRejection.notJoined => setupScanNotJoinedHelp,
     ScanRejection.unreachable => setupScanRejectedHelpUnreachable,
   };
 

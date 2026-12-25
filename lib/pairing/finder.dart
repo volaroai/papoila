@@ -226,13 +226,22 @@ Future<String?> _answers(String address, int port, Duration patience) async {
 bool isHomeAddress(String address) =>
     RegExp(r'^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\.').hasMatch(address);
 
-/// This phone's addresses on Wi-Fi, a cable or its own hotspot. Never those on
+/// This phone's addresses on Wi-Fi, a cable, or a network it makes itself. Never those on
 /// the mobile network, which no phone at home could use.
 Future<List<String>> localAddresses() async => [
   for (final interface in await NetworkInterface.list(
     type: InternetAddressType.IPv4,
   ))
-    if (RegExp('^(wl|swlan|ap|en|eth|bridge)').hasMatch(interface.name))
+    if (RegExp('^(wl|swlan|ap|p2p|en|eth|bridge)').hasMatch(interface.name))
+      for (final address in interface.addresses) address.address,
+];
+
+/// This phone's addresses on the private network that it makes itself.
+Future<List<String>> ownNetworkAddresses() async => [
+  for (final interface in await NetworkInterface.list(
+    type: InternetAddressType.IPv4,
+  ))
+    if (interface.name.startsWith('p2p'))
       for (final address in interface.addresses) address.address,
 ];
 

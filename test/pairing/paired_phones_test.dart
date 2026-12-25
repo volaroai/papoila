@@ -55,6 +55,40 @@ void main() {
     expect((await restart()).ticket, isNull, reason: 'another nursery');
   });
 
+  test(
+    'the network of the nursery phone lasts as long as the pairing',
+    () async {
+      final nursery = await restart();
+      // Made before anybody is paired, and shown in the first code.
+      final own = await nursery.ownNetwork();
+      await nursery.add(PhoneRole.nursery, pixel);
+      await nursery.add(PhoneRole.nursery, tablet);
+      await nursery.rename('tablet', 'Kitchen');
+      await nursery.setServer(null);
+      await nursery.forget('pixel');
+      expect(await (await restart()).ownNetwork(), own);
+      await nursery.forget('tablet');
+      expect((await restart()).network, isNull);
+
+      final parent = await restart();
+      await parent.add(PhoneRole.parent, pixel);
+      await parent.setNetwork(own);
+      await parent.setTicket(null);
+      await parent.add(PhoneRole.parent, pixel);
+      expect((await restart()).network, own, reason: 'scanned once more');
+      await parent.add(PhoneRole.parent, tablet);
+      expect((await restart()).network, isNull, reason: 'another nursery');
+
+      await parent.setNetwork(own);
+      await parent.add(PhoneRole.nursery, pixel);
+      expect(
+        await parent.ownNetwork(),
+        isNot(own),
+        reason: 'that was the other phone’s',
+      );
+    },
+  );
+
   test('forgetting lasts', () async {
     final phones = await restart();
     await phones.add(PhoneRole.nursery, pixel);

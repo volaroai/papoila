@@ -72,6 +72,28 @@ int? batteryPercent(Map<String, dynamic> battery) {
 
 enum Capture { microphone, camera }
 
+/// What Android asks the person before a phone may make its own network.
+enum NetworkQuestion {
+  /// Up to Android 12. The app never looks up where the phone is.
+  location,
+  nearby,
+}
+
+/// How an attempt to make or join a private network ended.
+enum NetworkAnswer {
+  ready,
+
+  /// The phone's Wi-Fi is switched off, and only a person can change that.
+  wifiOff,
+
+  /// The person, or the system, said no.
+  notAllowed,
+
+  /// On the joining phone also when the person didn't confirm. Android doesn't
+  /// tell the two apart.
+  failed,
+}
+
 enum CaptureAnswer {
   granted,
   notAsked,
@@ -109,6 +131,27 @@ abstract class Host {
   /// settings.
   bool get canOpenWifi;
   Future<void> openWifi();
+
+  /// Whether this phone can do without any Wi-Fi around. See
+  /// `docs/without-wifi.md`.
+  bool get canMakeNetwork;
+
+  /// What [makeNetwork] will ask first. Null when it was allowed already.
+  Future<NetworkQuestion?> networkQuestion();
+
+  /// Makes a small Wi-Fi of this phone's own, and keeps it until
+  /// [leaveNetwork]. Without [mayAsk] it never puts a question on the screen.
+  Future<NetworkAnswer> makeNetwork(
+    String name,
+    String password, {
+    required bool mayAsk,
+  });
+
+  /// Connects to the one that the nursery phone made, for this app alone, and
+  /// goes back to it after every loss. Also gives the nursery phone's address
+  /// there, when the system knows it.
+  Future<(NetworkAnswer, String?)> joinNetwork(String name, String password);
+  Future<void> leaveNetwork();
   Future<Map<String, dynamic>> battery();
 
   /// What the owner calls this phone, or its model.
@@ -223,6 +266,43 @@ class NativeHost implements Host {
 
   @override
   Future<void> openWifi() => _channel.invokeMethod('openWifi');
+
+  @override
+  bool get canMakeNetwork => Platform.isAndroid;
+
+  @override
+  Future<NetworkQuestion?> networkQuestion() async => NetworkQuestion.values
+      .asNameMap()[await _channel.invokeMethod<String>('networkQuestion')];
+
+  @override
+  Future<NetworkAnswer> makeNetwork(
+    String name,
+    String password, {
+    required bool mayAsk,
+  }) async => NetworkAnswer.values.byName(
+    (await _channel.invokeMethod<String>('makeNetwork', {
+      'name': name,
+      'password': password,
+      'mayAsk': mayAsk,
+    }))!,
+  );
+
+  @override
+  Future<(NetworkAnswer, String?)> joinNetwork(
+    String name,
+    String password,
+  ) async {
+    final result = (await _channel.invokeMapMethod<String, String?>(
+      'joinNetwork',
+      {'name': name, 'password': password},
+    ))!;
+    return (NetworkAnswer.values.byName(result['answer']!), result['address']);
+  }
+
+  @override
+  Future<void> leaveNetwork() async {
+    if (canMakeNetwork) await _channel.invokeMethod<void>('leaveNetwork');
+  }
 
   @override
   Future<Map<String, dynamic>> battery() async =>

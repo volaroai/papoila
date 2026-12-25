@@ -23,6 +23,7 @@ class NurserySession extends ValueNotifier<NurseryStatus> {
     this.announcer,
     this.door,
     this.reachable = _yes,
+    this.ownNetwork = _no,
   }) : super(
          NurseryStatus(
            device: Platform.isIOS
@@ -46,6 +47,10 @@ class NurserySession extends ValueNotifier<NurseryStatus> {
   /// Whether this phone is on any network where a parent phone could find it.
   final Future<bool> Function() reachable;
   static Future<bool> _yes() async => true;
+
+  /// Whether the phones do without a Wi-Fi, on the nursery phone's own network.
+  final bool Function() ownNetwork;
+  static bool _no() => false;
   bool _offline = false;
   final _battery = BatteryWatch();
   int? _lastBeat;
@@ -173,6 +178,7 @@ class NurserySession extends ValueNotifier<NurseryStatus> {
       lightProblem: state.lightProblem,
       cameraStuck: state.cameraStuck,
       offline: _offline,
+      ownNetwork: ownNetwork(),
       unplugged: switch ((_battery.since, _battery.percent)) {
         (final since?, final percent?) => Unplugged(
           since: since,

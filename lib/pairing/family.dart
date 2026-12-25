@@ -11,6 +11,7 @@ import '../setup/model.dart';
 import '../setup/services.dart';
 import '../trouble.dart';
 import 'finder.dart';
+import 'own_network.dart';
 import 'paired_phones.dart';
 import 'pairing_code.dart';
 import 'secure_link.dart';
@@ -49,6 +50,7 @@ class NurseryFamily with RealWifi implements FamilyDesk {
     required this.settings,
     required this.link,
     this.door,
+    this.network,
   });
 
   @override
@@ -61,6 +63,9 @@ class NurseryFamily with RealWifi implements FamilyDesk {
 
   /// Null while this phone is not listening.
   final OutsideDoor? Function()? door;
+
+  /// The network this phone makes itself, while it does.
+  final OwnNetwork? Function()? network;
   Invitation? _own;
 
   @override
@@ -143,6 +148,7 @@ class NurseryFamily with RealWifi implements FamilyDesk {
       code: newPairingCode(),
       addresses: addresses,
       nurseryKey: phoneKeyText(link.key.public),
+      network: network?.call(),
     );
     final name = await host.phoneName();
     return (link.invite(words.code, name: name, life: _codeLife), words);
@@ -240,7 +246,11 @@ class NurseryFamily with RealWifi implements FamilyDesk {
                   }),
                 ),
               );
-              return {'code': words.code, 'addresses': words.addresses};
+              return {
+                'code': words.code,
+                'addresses': words.addresses,
+                'network': ?words.network?.text,
+              };
             }(),
             'accept' => await _accept(invitation).then((_) => const {}),
             'withdraw' => await () async {
@@ -284,6 +294,7 @@ class ParentFamily with RealWifi implements FamilyDesk {
     required this.phones,
     required this.settings,
     required this.onLeft,
+    this.nurseryAddress,
     this.port = linkPort,
   });
 
@@ -294,6 +305,9 @@ class ParentFamily with RealWifi implements FamilyDesk {
 
   /// The nursery phone was removed from this one, which ends everything.
   final Future<void> Function() onLeft;
+
+  /// Where the nursery phone is on its own network. Null on any other.
+  final String? Function()? nurseryAddress;
   final int port;
 
   bool _watched = false;
@@ -341,7 +355,7 @@ class ParentFamily with RealWifi implements FamilyDesk {
       finder = NurseryFinder(
         host: host,
         nurseryKey: nursery.key,
-        last: await settings.nurseryAddress(),
+        last: nurseryAddress?.call() ?? await settings.nurseryAddress(),
         canCallOutside: () => phones.ticket != null,
       );
       tell(await _alone(nursery, name, NurseryAnswer.waiting));
@@ -534,6 +548,7 @@ class ParentFamily with RealWifi implements FamilyDesk {
         code: _code!,
         addresses: (answer['addresses'] as List).cast(),
         nurseryKey: phones.others.single.key,
+        network: OwnNetwork.parse(answer['network']),
       ),
       DateTime.now().add(_codeLife),
     );
@@ -587,7 +602,8 @@ PairingCode _codeOf(PairingInvitation words, DateTime until) => PairingCode(
   payload: words.payload,
   trust: PairingTrust.verified,
   expiresAt: until,
-  typed: [...words.addresses, words.spacedCode],
+  // Typing can't bring a phone onto the nursery phone's own network.
+  typed: words.network == null ? [...words.addresses, words.spacedCode] : [],
 );
 
 /// Fails when the code was withdrawn, so that the screen offers a new one.

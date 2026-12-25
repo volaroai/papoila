@@ -83,6 +83,11 @@ won't give the key back.
      build/release/papoila.apk build/release/papoila.apk.sha256
    ```
 
+   If the tag is on GitHub already, build from exactly that source, with
+   `git checkout v1.2.0`, and leave out the first line. If its release exists too, add the
+   two files to that one with `gh release upload`. A release without `papoila.apk` must
+   never be the latest one, because the website's button would lead nowhere.
+
    Keep the tag in the form `v1.2.0` and the file name `papoila.apk`. The app and the
    website look for exactly those.
 5. Read the draft on GitHub and publish it as the **latest** release. A pre-release is

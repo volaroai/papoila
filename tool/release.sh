@@ -16,8 +16,8 @@ case "$(cd "$(dirname "$keystore")" && pwd -P)/" in
   "$(pwd -P)"/*) fail "the key is inside this repository. Move it out, so that it can't be published by mistake." ;;
 esac
 [[ -f $fingerprint_file ]] || fail "$fingerprint_file is missing. docs/release.md says how to make it."
-! grep -q 'applicationId = "app.babymonitor.night_test"' android/app/build.gradle.kts ||
-  fail "the app still has its test ID. It can't be changed once people have the app."
+grep -q 'applicationId = "ai.volaro.papoila"' android/app/build.gradle.kts ||
+  fail "the app's ID isn't ai.volaro.papoila. Phones that have Papoila would see another app."
 [[ -z $(git status --porcelain) ]] || fail "there are changes that aren't committed. People must be able to find the exact source."
 
 version=$(sed -n 's/^version: *//p' pubspec.yaml)

@@ -19,7 +19,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.babymonitor.night_test"
+        // Permanent: with another ID it is another app. See docs/release.md.
+        applicationId = "ai.volaro.papoila"
         // Only system versions released in the last two years: Android 16.
         // Older test phones: flutter build apk -P testMinSdk=29
         minSdk = (findProperty("testMinSdk") as String?)?.toInt() ?: 36

@@ -1,11 +1,11 @@
 # Publishing a version
 
 By hand, on your own computer, without GitHub Actions. Nothing here has been done
-yet: no version has been published, and the app still has its test ID.
+yet: no version has been published.
 
-There is one app with one ID and one signing key everywhere. Android lets one copy
-replace another only if both are the same. That is how somebody can move from the
-direct download to Google Play and keep their pairing.
+There is one app with one ID, `ai.volaro.papoila`, and one signing key everywhere.
+Android lets one copy replace another only if both are the same. That is how somebody
+can move from the direct download to Google Play and keep their pairing.
 
 | | Direct download | Google Play |
 | --- | --- | --- |
@@ -15,12 +15,12 @@ direct download to Google Play and keep their pairing.
 
 ## Once, before the first version
 
-Do these in order. The ID and the key can't be changed once people have the app:
-they would have to remove it, install another one and pair again.
+The ID and the key can't be changed once people have the app: they would have to
+remove it, install another one and pair again.
 
-1. **Choose the ID** and set `applicationId` in `android/app/build.gradle.kts`. Leave
-   `namespace` alone, which only names the code. Test versions stay on a phone as a
-   separate app and don't hand over their pairing.
+1. **The ID is chosen**: `applicationId` in `android/app/build.gradle.kts`. `namespace`
+   only names the code, and may differ. Test versions up to 0.8.0 had another ID. They
+   stay on a phone as a separate app and don't hand over their pairing, so remove them.
 2. **Make the key**, outside this folder:
 
    ```sh

@@ -1,0 +1,20 @@
+name: Release
+# Keeps one release pull request up to date. Merging it tags the version,
+# publishes the GitHub release and updates CHANGELOG.md. It builds nothing.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['site/**']
+concurrency:
+  group: release
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: googleapis/release-please-action@v5

@@ -43,6 +43,28 @@ run `flutter test --update-goldens` on Linux and look at the new pictures.
 
 GitHub does not run the tests on its own yet, so please run them yourself.
 
+## Versions
+
+The title of each commit that reaches `main` decides the next version, so write
+it like this ([Conventional Commits](https://www.conventionalcommits.org)):
+
+| Title starts with | Meaning | Next version after 0.8.0 |
+| --- | --- | --- |
+| `fix:` | Something was broken | 0.8.1 |
+| `feat:` | Something new | 0.9.0 |
+| `feat!:` or `fix!:` | Phones must be set up or updated together | 0.9.0 |
+| `docs:`, `test:`, `ci:`, `chore:`, `refactor:` | Nothing a user would notice | No release |
+
+The titles under `feat:` and `fix:` become [CHANGELOG.md](CHANGELOG.md), so
+write them for the person testing the app. Changes to the website alone have no
+version.
+
+A release pull request collects what has changed since the last version. Merging
+it raises the version and build number in `pubspec.yaml`, tags the code and
+publishes the release. It does not build the app. Version 1.0.0 means people can
+rely on Papoila, so it is only ever set on purpose, by adding `Release-As: 1.0.0`
+to a commit message.
+
 ## Rules that keep a night safe
 
 1. **Never say that all is well without proof.** The state on screen comes only

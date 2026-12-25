@@ -91,6 +91,30 @@ merged only after:
 
 No two phones? Send it anyway and say so. It waits until somebody has tried it.
 
+## Versions
+
+The title of each commit that reaches `main` decides the next version. Each pull
+request is squashed into one commit, so write its title (and, if it has only one
+commit, that commit's title) like this ([Conventional Commits](https://www.conventionalcommits.org)):
+
+| Title starts with | Meaning | Next version after 0.9.0 |
+| --- | --- | --- |
+| `fix:` | Something was broken | 0.9.1 |
+| `feat:` | Something new | 0.10.0 |
+| `feat!:` or `fix!:` | Phones must be set up or updated together | 0.10.0 |
+| `docs:`, `test:`, `ci:`, `chore:`, `refactor:` | Nothing a user would notice | No release |
+
+The titles under `feat:` and `fix:` become [CHANGELOG.md](CHANGELOG.md), so
+write them for the person testing the app. Changes to the website alone have no
+version.
+
+A release pull request collects what has changed since the last version. Merging
+it raises the version and build number in `pubspec.yaml`, tags the code and
+drafts the release. It does not build or publish the app:
+[docs/release.md](docs/release.md) says how that is done. Version 1.0.0 means people can
+rely on Papoila, so it is only ever set on purpose, by adding `Release-As: 1.0.0`
+to a commit message.
+
 ## Rules that keep a night safe
 
 1. **Never say that all is well without proof.** The state on screen comes only

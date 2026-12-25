@@ -1,6 +1,6 @@
 # Publishing a version
 
-By hand, on your own computer, without GitHub Actions. Nothing here has been done
+The app is built and published by hand, on your own computer, without GitHub Actions. Nothing here has been done
 yet: no version has been published.
 
 There is one app with one ID, `ai.volaro.papoila`, and one signing key everywhere.
@@ -68,25 +68,24 @@ won't give the key back.
 
 ## Each version
 
-1. Raise both numbers in `pubspec.yaml`, such as `1.2.0+20`. The one after the `+` must
-   always grow. Merge that.
-2. On the newest `main`, run `tool/release.sh`. It checks the key, the ID and the
+1. Merge the release pull request. It raises both numbers in `pubspec.yaml`, updates
+   [CHANGELOG.md](../CHANGELOG.md), tags the source as `v1.2.0` and drafts the release
+   ([Versions](../CONTRIBUTING.md#versions)). Merging it runs one short GitHub Actions
+   job, which builds nothing.
+2. On the newest `main`, run `tool/release.sh`. If `main` has moved on since the release
+   was drafted, check out its tag first. It checks the key, the ID and the
    version, runs the tests, builds and signs, and puts the files in `build/release/`. It
    publishes nothing. It needs Flutter and the Android SDK.
 3. Install `papoila.apk` over the last version on two phones. They must still be paired,
    and the [alarm drill](overnight-test.md) must ring.
-4. Mark the exact source and prepare the release as a draft:
+4. Add the files to the draft release:
 
    ```sh
-   git tag v1.2.0 && git push origin v1.2.0
-   gh release create v1.2.0 --draft --verify-tag --title "Papoila 1.2.0" --notes "What changed" \
-     build/release/papoila.apk build/release/papoila.apk.sha256
+   gh release upload v1.2.0 build/release/papoila.apk build/release/papoila.apk.sha256
    ```
 
-   If the tag is on GitHub already, build from exactly that source, with
-   `git checkout v1.2.0`, and leave out the first line. If its release exists too, add the
-   two files to that one with `gh release upload`. A release without `papoila.apk` must
-   never be the latest one, because the website's button would lead nowhere.
+   A release without `papoila.apk` must never be the latest one, because the website's
+   button would lead nowhere.
 
    Keep the tag in the form `v1.2.0` and the file name `papoila.apk`. The app and the
    website look for exactly those.

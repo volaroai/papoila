@@ -89,6 +89,9 @@ class MainActivity : FlutterActivity() {
             "phoneName" ->
                 return Settings.Global.getString(app.contentResolver, Settings.Global.DEVICE_NAME)
                     ?: Build.MODEL
+            "appVersion" ->
+                return app.packageManager.getPackageInfo(app.packageName, 0).versionName
+            "openWebPage" -> openWebPage(call.argument("address")!!)
             "captureAnswer" -> return captureAnswer(app, permission(call))
             "askToCapture" ->
                 askToCapture(permission(call), refused = call.argument("refused")!!)
@@ -211,6 +214,14 @@ class MainActivity : FlutterActivity() {
             startActivity(page)
         } catch (_: ActivityNotFoundException) {
             startActivity(Intent(Settings.ACTION_SETTINGS))
+        }
+    }
+
+    private fun openWebPage(address: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address)))
+        } catch (_: ActivityNotFoundException) {
+            // No browser on this phone, so there is nowhere to go.
         }
     }
 

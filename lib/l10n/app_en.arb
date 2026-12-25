@@ -703,6 +703,21 @@
   "lightTooWarm": "The light is off because the nursery phone is too warm.",
   "lightLowBattery": "The light is off to save the nursery phone’s battery.",
   "lightFailed": "The light didn’t change. Try again, or try it with the other camera.",
+  "versionTitle": "New versions",
+  "versionAsk": "Hear about new versions?",
+  "versionAskDetail": "This copy doesn’t update by itself. Once a day, when you open this page, the app can ask GitHub, where Papoila is published. GitHub then sees your internet address and that you use Papoila, and nothing about your family.",
+  "versionYes": "Yes, tell me",
+  "versionNo": "No, don’t look",
+  "versionOut": "Version {version} is out",
+  "@versionOut": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "versionOutDetail": "Install it during the day, on every phone, and not while one of them is listening. The phones stay paired.",
+  "versionOpen": "Open the download page",
   "languageTitle": "Language",
   "languagePhone": "Same as the phone",
   "toolsWarning": "A test tool, not a baby monitor. Do not rely on it to watch a child.",

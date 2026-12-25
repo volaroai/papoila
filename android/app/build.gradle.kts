@@ -4,6 +4,10 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// The key that every published copy is signed with. It lives outside this
+// folder, and tool/release.sh hands it over. See docs/release.md.
+val releaseKey = providers.environmentVariable("PAPOILA_KEYSTORE")
+
 android {
     namespace = "app.babymonitor.night_test"
     compileSdk = flutter.compileSdkVersion
@@ -35,10 +39,22 @@ android {
         jniLibs.useLegacyPackaging = true
     }
 
+    if (releaseKey.isPresent) {
+        signingConfigs.create("published") {
+            val password = providers.environmentVariable("PAPOILA_KEYSTORE_PASSWORD").get()
+            storeFile = file(releaseKey.get())
+            storePassword = password
+            keyAlias = "papoila"
+            keyPassword = password
+        }
+    }
+
     buildTypes {
         release {
-            // The spike is never published, so debug keys are enough.
-            signingConfig = signingConfigs.getByName("debug")
+            // Everybody else gets the debug key of their own computer, which
+            // is enough to try the app and can't update a published copy.
+            signingConfig =
+                signingConfigs.getByName(if (releaseKey.isPresent) "published" else "debug")
         }
     }
 }

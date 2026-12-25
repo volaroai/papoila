@@ -66,4 +66,24 @@ class Settings {
 
   Future<void> saveAlarmHeardAt(DateTime at) =>
       _store.setInt('alarmHeardAt', at.millisecondsSinceEpoch);
+
+  /// Whether to look for new versions. Null until someone answers.
+  Future<bool?> wantsNewVersions() => _store.getBool('wantsNewVersions');
+
+  Future<void> saveWantsNewVersions(bool wanted) =>
+      _store.setBool('wantsNewVersions', wanted);
+
+  Future<DateTime?> lookedForVersionAt() async {
+    final at = await _store.getInt('lookedForVersionAt');
+    return at == null ? null : DateTime.fromMillisecondsSinceEpoch(at);
+  }
+
+  Future<void> saveLookedForVersionAt(DateTime at) =>
+      _store.setInt('lookedForVersionAt', at.millisecondsSinceEpoch);
+
+  /// The newest version seen, which may be the one installed by now.
+  Future<String?> newestVersion() => _store.getString('newestVersion');
+
+  Future<void> saveNewestVersion(String version) =>
+      _store.setString('newestVersion', version);
 }

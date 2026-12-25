@@ -10,6 +10,9 @@ thing is often not code.
   versions. Keep using the baby monitor you trust.
 - **Read the words** in French or Portuguese. No native speaker has checked them.
 - **Report a bug** as an issue. Security problems go [another way](SECURITY.md).
+- **Suggest an idea** as an issue, starting with the problem it solves.
+
+Please be kind to each other. The [code of conduct](CODE_OF_CONDUCT.md) is short.
 
 ## Everything here is public
 
@@ -27,9 +30,14 @@ The model of a phone is fine when it matters to a bug.
 
 ## Code
 
-For anything larger than a fix, open an issue first, so that we agree before you
-spend your evening on it. The [README](README.md#develop) says how to run the app
-and where things are.
+1. **Talk first about anything larger than a fix.** Open an issue, so that we
+   agree before you spend your evening on it. Small fixes can come straight away.
+2. **Fork the repository** and make a branch in your fork. The
+   [README](README.md#develop) says how to run the app and where things are.
+3. **Keep it to one change**, and add a test if the behaviour changes.
+4. **Run the checks** below and [sign your commits off](#sign-your-commits-off).
+5. **Open a pull request** to `main`. A draft is welcome if you want an early
+   opinion.
 
 ```sh
 flutter pub get
@@ -43,10 +51,51 @@ run `flutter test --update-goldens` on Linux and look at the new pictures.
 
 GitHub does not run the tests on its own yet, so please run them yourself.
 
+You may use AI tools, as this project does. Say so in the pull request, and send
+only what you have read, understood and tested yourself.
+
+## Who decides
+
+| Who | Can |
+| --- | --- |
+| Anyone | Open issues, review and comment, and send pull requests from a fork |
+| Reviewers | Also sort issues and review by request. There are none yet. People who have helped well for a while are invited |
+| The maintainer | Accept or decline, merge, and release |
+
+The maintainer is named in [CODEOWNERS](.github/CODEOWNERS), and for now is the
+only one who merges. Every change to `main` goes through a pull request, the
+maintainer's own too. We squash each one into a single commit.
+
+This is a spare-time project, so an answer can take a while. After two weeks of
+silence, a friendly reminder is fine. A "no" is about the change and not about
+you, and it comes with the reason. As the licence says, you may always go your
+own way in a fork.
+
+## Changes that need extra care
+
+A mistake in these can leave a parent asleep, or let a stranger listen:
+
+- **Alarms and lost contact:** `lib/link.dart`, `lib/night/`, and the services
+  and alarms in `android/` and `ios/`
+- **Pairing, encryption and the server:** `lib/pairing/`, `lib/outside/`, `server/`
+
+Open an issue before you start, and keep the change free of anything else. It is
+merged only after:
+
+1. it has tests for what happens when things go wrong;
+2. someone has tried it on two real phones, with the matching steps of the
+   [overnight test](docs/overnight-test.md), and wrote down the result;
+3. for pairing, encryption and the server, the pull request says what an attacker
+   could try, and [docs/pairing.md](docs/pairing.md) or
+   [docs/outside-home.md](docs/outside-home.md) still tells the truth.
+
+No two phones? Send it anyway and say so. It waits until somebody has tried it.
+
 ## Versions
 
-The title of each commit that reaches `main` decides the next version, so write
-it like this ([Conventional Commits](https://www.conventionalcommits.org)):
+The title of each commit that reaches `main` decides the next version. Each pull
+request is squashed into one commit, so write its title (and, if it has only one
+commit, that commit's title) like this ([Conventional Commits](https://www.conventionalcommits.org)):
 
 | Title starts with | Meaning | Next version after 0.8.0 |
 | --- | --- | --- |
@@ -61,7 +110,8 @@ version.
 
 A release pull request collects what has changed since the last version. Merging
 it raises the version and build number in `pubspec.yaml`, tags the code and
-publishes the release. It does not build the app. Version 1.0.0 means people can
+drafts the release. It does not build or publish the app:
+[docs/release.md](docs/release.md) says how that is done. Version 1.0.0 means people can
 rely on Papoila, so it is only ever set on purpose, by adding `Release-As: 1.0.0`
 to a commit message.
 
@@ -74,7 +124,8 @@ to a commit message.
 3. **Yellow means lost contact**, and nothing else.
 4. **An error says what is wrong and one thing to do next.**
 5. **Home works without internet**, an account or a server.
-6. **No trackers**, and nothing is sent anywhere that the family didn't set up.
+6. **No trackers**, and nothing is sent anywhere that the family didn't set up or say
+   yes to.
 7. Every new word goes into all three files in `lib/l10n/`.
 8. Don't claim more than was measured, in the app, the documents or the website.
 

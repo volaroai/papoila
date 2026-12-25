@@ -46,6 +46,9 @@ final class HostChannel {
       return result(NightLog.file.path)
     case "battery": return result(battery())
     case "phoneName": return result(UIDevice.current.name)
+    case "appVersion":
+      return result(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString"))
+    case "openWebPage": UIApplication.shared.open(URL(string: value("address"))!)
     case "captureAnswer":
       return result(Self.captureAnswer(Self.media(value("name"))))
     case "askToCapture":

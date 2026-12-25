@@ -6,12 +6,14 @@ no cookies, and nothing loaded from other sites.
 
 ```sh
 node build.mjs              # writes dist/
-node build.mjs --preview    # also writes preview.html, every page in one file
+node build.mjs --preview    # also writes preview.html, every page in one file,
+                            # before and after there is something to download
 ```
 
 | File | Holds |
 | --- | --- |
 | `site.mjs` | The app's name and the site's address. Fill in the address before going live |
+| `channels.mjs` | Where people can get the app: one address per channel, empty until it exists |
 | `words/` | Every word parents read, one file per language |
 | `developers.mjs` | The page for developers |
 | `art.mjs`, `style.css` | Drawings and look, taken from the app |
@@ -29,6 +31,5 @@ they also show a dashed placeholder.
 
 ## Going live
 
-Not done yet. It needs a Cloudflare account, where static files cost nothing:
-`node build.mjs && npx wrangler deploy` in this folder. This is separate from the
-app's own server in `server/`.
+Cloudflare Pages builds this folder from `main`, so merging a change here publishes it.
+Look at the preview first. This is separate from the app's own server in `server/`.

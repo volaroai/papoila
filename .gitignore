@@ -57,3 +57,8 @@ app.*.map.json
 /server/.wrangler/
 /server/.dev.vars
 /server/node_modules/
+
+# A signing key never belongs here. See docs/release.md
+*.p12
+*.jks
+*.keystore

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'host.dart';
 import 'l10n/app_text.dart';
 import 'language.dart';
+import 'new_version.dart';
 import 'setup/model.dart';
 import 'setup/widgets.dart';
 import 'tools/test_plan.dart';
@@ -24,6 +25,8 @@ class HomeScreen extends StatelessWidget {
     required this.onChangeRole,
     required this.onTour,
     required this.onTools,
+    this.newVersions,
+    this.mayLook,
   });
 
   final PhoneRole role;
@@ -35,6 +38,10 @@ class HomeScreen extends StatelessWidget {
   final VoidCallback onTour;
   final VoidCallback onTools;
 
+  /// Null in a copy that a store updates.
+  final NewVersions? newVersions;
+  final bool Function()? mayLook;
+
   @override
   Widget build(BuildContext context) {
     final text = AppText.of(context);
@@ -43,6 +50,8 @@ class HomeScreen extends StatelessWidget {
       sample: false,
       children: [
         SetupTitle(nursery ? text.homeTitleNursery : text.homeTitleParent),
+        if (newVersions case final versions?)
+          NewVersionCard(versions: versions, mayLook: mayLook ?? () => true),
         const Spacer(),
         AppButton(
           label: nursery ? text.homeStartNursery : text.homeStartParent,
@@ -61,7 +70,12 @@ class HomeScreen extends StatelessWidget {
           onPressed: onChangeRole,
         ),
         TourButton(onPressed: onTour),
-        AppFooter(language: language, plan: plan, onTools: onTools),
+        AppFooter(
+          language: language,
+          plan: plan,
+          onTools: onTools,
+          onNewVersions: newVersions?.reconsider,
+        ),
       ],
     );
   }
@@ -75,11 +89,15 @@ class AppFooter extends StatelessWidget {
     required this.language,
     required this.plan,
     required this.onTools,
+    this.onNewVersions,
   });
 
   final Language language;
   final ValueListenable<TestPlan> plan;
   final VoidCallback onTools;
+
+  /// Asks again whether to look for new versions.
+  final VoidCallback? onNewVersions;
 
   @override
   Widget build(BuildContext context) {
@@ -128,6 +146,12 @@ class AppFooter extends StatelessWidget {
               label: Text(text.languageTitle),
               onPressed: () => _chooseLanguage(context),
             ),
+            if (onNewVersions case final onNewVersions?)
+              TextButton(
+                style: style,
+                onPressed: onNewVersions,
+                child: Text(text.versionTitle),
+              ),
             TextButton(
               style: style,
               onPressed: onTools,

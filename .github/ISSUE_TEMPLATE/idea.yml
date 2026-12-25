@@ -1,0 +1,21 @@
+name: An idea
+description: Something that would make Papoila better
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem?
+      description: What happens at home today, and when does it bother you?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What could help?
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to help?
+      options:
+        - label: I can write the code
+        - label: I can try it on my phones

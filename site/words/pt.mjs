@@ -46,7 +46,7 @@ export default {
       ['garden', 'A sesta num dia de sol', 'Senta-te lá fora enquanto o bebé dorme dentro de casa, até onde chegar o Wi-Fi.'],
     ],
     noteTitle: 'Num sítio novo',
-    note: 'Liga os dois telemóveis ao mesmo Wi-Fi e faz a verificação da noite antes da hora de deitar. O Wi-Fi de hotéis e de convidados costuma separar os telemóveis. A app também foi feita para funcionar através do hotspot de um dos telemóveis, mas ainda não o testámos. Fica sempre perto o suficiente para ires ter com o bebé.',
+    note: 'Liga os dois telemóveis ao mesmo Wi-Fi e faz a verificação da noite antes da hora de deitar. O Wi-Fi de hotéis e de convidados costuma separar os telemóveis. Sem nenhum Wi-Fi, toca em «Usar sem Wi-Fi» e dois telemóveis Android ligam-se diretamente um ao outro. Ainda não o testámos em telemóveis reais. Fica sempre perto o suficiente para ires ter com o bebé.',
     more: 'Como usar fora de casa',
   },
   silence: {
@@ -121,7 +121,7 @@ export default {
     away: { title: 'Fora de casa', steps: [
       ['Leva os dois carregadores', 'E alguma coisa firme para apoiar o telemóvel do quarto.'],
       ['Liga os dois telemóveis ao Wi-Fi de lá', 'Os telemóveis emparelhados encontram-se numa rede nova. Não é preciso ler o código outra vez.'],
-      ['Se não se encontrarem, experimenta um hotspot', 'O Wi-Fi de hotéis e de convidados costuma separar os telemóveis. Liga o hotspot de um e põe o outro nessa rede. Ainda não testámos isto.'],
+      ['Não há Wi-Fi? Usa os telemóveis sem ele', 'Também serve para o Wi-Fi de um hotel que separa os telemóveis. Deixa o Wi-Fi ligado. No telemóvel do quarto, toca em «Usar sem Wi-Fi». Depois faz o mesmo no teu, ou lê o código. Fica mais perto do que com um router. Só em Android, e ainda não testado em telemóveis reais.'],
       ['Repete a verificação da noite', 'As paredes e as distâncias são outras. Vê o círculo no sítio onde te vais sentar e onde vais dormir.'],
       ['Fica por perto', 'Tem de haver sempre alguém que possa ir ter com o bebé. A app não substitui uma pessoa.'],
     ] },

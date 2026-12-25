@@ -46,7 +46,7 @@ export default {
       ['garden', 'La sieste d’un jour de soleil', 'Installez-vous dehors pendant que bébé dort à l’intérieur, tant que le Wi-Fi suit.'],
     ],
     noteTitle: 'Dans un nouvel endroit',
-    note: 'Mettez les deux téléphones sur le même Wi-Fi et faites la vérification du soir avant le coucher. Le Wi-Fi des hôtels et des invités isole souvent les téléphones. L’app est aussi prévue pour passer par le partage de connexion d’un des téléphones, mais nous ne l’avons pas encore testé. Restez toujours assez près pour aller voir bébé.',
+    note: 'Mettez les deux téléphones sur le même Wi-Fi et faites la vérification du soir avant le coucher. Le Wi-Fi des hôtels et des invités isole souvent les téléphones. Sans aucun Wi-Fi, touchez « Utiliser sans Wi-Fi » et deux téléphones Android se connectent directement l’un à l’autre. Nous ne l’avons pas encore testé sur de vrais téléphones. Restez toujours assez près pour aller voir bébé.',
     more: 'L’installer loin de la maison',
   },
   silence: {
@@ -121,7 +121,7 @@ export default {
     away: { title: 'Loin de la maison', steps: [
       ['Emportez les deux chargeurs', 'Et de quoi poser le téléphone de la chambre bien droit.'],
       ['Connectez les deux téléphones au Wi-Fi sur place', 'Des téléphones associés se retrouvent sur un nouveau réseau : inutile de scanner à nouveau.'],
-      ['S’ils ne se trouvent pas, essayez le partage de connexion', 'Le Wi-Fi des hôtels et des invités isole souvent les téléphones. Activez le partage de connexion sur l’un et connectez l’autre dessus. Nous ne l’avons pas encore testé.'],
+      ['Pas de Wi-Fi sur place ? Faites sans', 'Cela vaut aussi pour un Wi-Fi d’hôtel qui isole les téléphones. Laissez le Wi-Fi activé. Sur le téléphone de la chambre, touchez « Utiliser sans Wi-Fi ». Faites de même sur le vôtre, ou scannez le code. Restez plus près qu’avec une box. Android seulement, et pas encore testé sur de vrais téléphones.'],
       ['Refaites la vérification du soir', 'Les murs et les distances ont changé. Regardez le cercle là où vous serez assis, puis là où vous dormirez.'],
       ['Restez près de bébé', 'Une personne capable d’aller le voir doit toujours être là. L’app ne remplace personne.'],
     ] },

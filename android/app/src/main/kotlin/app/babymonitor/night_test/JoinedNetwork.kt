@@ -22,7 +22,7 @@ import java.net.Inet4Address
  */
 object JoinedNetwork {
     /** Long enough for a person to read Android's question and find the button. */
-    private const val PATIENCE = 60_000
+    private const val PATIENCE = 120_000
     private const val AGAIN_AFTER = 5_000L
 
     private class Wanted(val name: String, val password: String)

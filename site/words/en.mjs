@@ -46,7 +46,7 @@ export default {
       ['garden', 'The nap on a sunny day', 'Sit outside while your baby sleeps indoors, as far as the Wi-Fi reaches.'],
     ],
     noteTitle: 'In a new place',
-    note: 'Put both phones on the same Wi-Fi and do tonight’s check before bedtime. Hotel and guest Wi-Fi often keeps phones apart. The app is made to work over one phone’s own hotspot too, but we haven’t tested that yet. Always stay close enough to go to your baby.',
+    note: 'Put both phones on the same Wi-Fi and do tonight’s check before bedtime. Hotel and guest Wi-Fi often keeps phones apart. With no Wi-Fi at all, tap “Use without Wi-Fi” and two Android phones connect straight to each other. We haven’t tested that on real phones yet. Always stay close enough to go to your baby.',
     more: 'How to set it up away from home',
   },
   silence: {
@@ -121,7 +121,7 @@ export default {
     away: { title: 'Away from home', steps: [
       ['Pack both chargers', 'And something steady to stand the nursery phone on.'],
       ['Put both phones on the Wi-Fi there', 'Paired phones find each other on a new network, so there is no need to scan again.'],
-      ['If they can’t find each other, try a hotspot', 'Hotel and guest Wi-Fi often keeps phones apart. Turn on the hotspot of one phone and connect the other to it. We haven’t tested this yet.'],
+      ['No Wi-Fi there? Use the phones without it', 'The same goes for hotel Wi-Fi that keeps phones apart. Leave Wi-Fi switched on. On the nursery phone, tap “Use without Wi-Fi”. Then do the same on your phone, or scan the code. Stay closer than with a router. Android only, and not tested on real phones yet.'],
       ['Do tonight’s check again', 'Walls and distances are new. Look at the circle from where you will sit, and from where you will sleep.'],
       ['Stay close', 'Someone who can go to your baby should always be there. The app doesn’t replace a person.'],
     ] },

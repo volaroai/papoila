@@ -14,6 +14,7 @@ import 'outside/server_line.dart';
 import 'outside/ticket.dart';
 import 'pairing/finder.dart';
 import 'pairing/noise.dart';
+import 'pairing/own_network.dart';
 import 'pairing/paired_phones.dart';
 import 'pairing/secure_link.dart';
 import 'trouble.dart';
@@ -232,6 +233,7 @@ class NurseryLink extends ChangeNotifier {
     this.onHeardBy,
     this.onManage,
     this.ticketFor,
+    this.network,
     this.port = linkPort,
   });
 
@@ -244,7 +246,13 @@ class NurseryLink extends ChangeNotifier {
   final bool Function(String key) knows;
 
   /// Told when a phone that may listen has connected.
-  final void Function(String key)? onHeardBy;
+  /// [at] is this phone's address that it called, or null when it came through
+  /// the family's server.
+  final void Function(String key, String? at)? onHeardBy;
+
+  /// The network this phone would make where there is no Wi-Fi. Paired phones
+  /// are told, so that they can go there without a scan.
+  final Future<OwnNetwork> Function()? network;
 
   /// Talks to a paired phone that asked to see or change who may listen, until
   /// that phone hangs up.
@@ -722,8 +730,13 @@ class NurseryLink extends ChangeNotifier {
         socket.destroy();
         continue;
       }
-      final code = _code;
-      _receive(SecureLink.answer(socket, key: key, code: code), code, const []);
+      final code = _code, at = socket.address.address;
+      _receive(
+        SecureLink.answer(socket, key: key, code: code),
+        code,
+        const [],
+        at: at,
+      );
     }
   }
 
@@ -737,13 +750,14 @@ class NurseryLink extends ChangeNotifier {
   void _receive(
     Future<SecureLink> answering,
     String? code,
-    List<Map<String, dynamic>> iceServers,
-  ) {
+    List<Map<String, dynamic>> iceServers, {
+    String? at,
+  }) {
     _strangers++;
     unawaited(
       answering
           .whenComplete(() => _strangers--)
-          .then((link) => _answer(link, code, iceServers))
+          .then((link) => _answer(link, code, iceServers, at))
           .catchError(
             (Object error) =>
                 _logStranger('nursery_link_error', {'error': '$error'}),
@@ -765,6 +779,7 @@ class NurseryLink extends ChangeNotifier {
     SecureLink link,
     String? code,
     List<Map<String, dynamic>> iceServers,
+    String? at,
   ) async {
     _lines.add(link);
     try {
@@ -772,7 +787,7 @@ class NurseryLink extends ChangeNotifier {
         case LinkPurpose.pairing:
           await _meet(link, code!).timeout(_pairWithin);
         case LinkPurpose.session:
-          await _host(link, iceServers);
+          await _host(link, iceServers, at);
       }
     } finally {
       _lines.remove(link);
@@ -815,6 +830,7 @@ class NurseryLink extends ChangeNotifier {
   Future<void> _host(
     SecureLink link,
     List<Map<String, dynamic>> iceServers,
+    String? at,
   ) async {
     _Listener? listener;
     // Any phone with a key gets this far, so it may not just stay on the line.
@@ -842,8 +858,9 @@ class NurseryLink extends ChangeNotifier {
           );
           await before?.close();
           _sendTicketTo(listener);
+          unawaited(_sendNetworkTo(listener));
           await _offer(listener);
-          if (_listeners[link.peer] == listener) onHeardBy?.call(link.peer);
+          if (_listeners[link.peer] == listener) onHeardBy?.call(link.peer, at);
         case 'answer':
           await listener?.peer?.setRemoteDescription(
             RTCSessionDescription(message['sdp'] as String, 'answer'),
@@ -862,6 +879,17 @@ class NurseryLink extends ChangeNotifier {
           .send({'type': 'outside', 'ticket': ticketFor!(listener.phone)})
           .catchError((_) {}),
     );
+  }
+
+  Future<void> _sendNetworkTo(_Listener listener) async {
+    if (network == null || !knows(listener.phone)) return;
+    try {
+      final own = await network!();
+      await listener.link.send({'type': 'network', 'network': own.text});
+    } catch (error) {
+      // They can still scan the code there.
+      await host.log('own_network_error', {'error': '$error'});
+    }
   }
 
   /// Tells every phone that is listening how to call from outside now. The
@@ -1066,6 +1094,7 @@ class ParentLink extends ChangeNotifier {
     this.onReached,
     this.outside,
     this.onTicket,
+    this.onNetwork,
     this.port = linkPort,
   });
 
@@ -1088,6 +1117,9 @@ class ParentLink extends ChangeNotifier {
 
   /// Told how to call from outside home, or null when that has ended.
   final void Function(OutsideTicket? ticket)? onTicket;
+
+  /// Told which network the nursery phone makes where there is no Wi-Fi.
+  final void Function(OwnNetwork network)? onNetwork;
   final int port;
 
   final _meter = LevelMeter();
@@ -1299,6 +1331,9 @@ class ParentLink extends ChangeNotifier {
           return end();
         case 'outside':
           onTicket?.call(OutsideTicket.fromJson(message['ticket']));
+        case 'network':
+          final network = OwnNetwork.parse(message['network']);
+          if (network != null) onNetwork?.call(network);
         case 'offer':
           await peer.setRemoteDescription(
             RTCSessionDescription(message['sdp'] as String, 'offer'),

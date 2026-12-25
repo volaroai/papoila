@@ -19,6 +19,7 @@ import 'package:night_test/trouble.dart';
 import 'package:night_test/ui/buttons.dart';
 
 import '../support/family.dart';
+import '../support/own_network.dart';
 import '../support/screens.dart';
 
 final s = lookupAppText(const Locale('en'));
@@ -37,6 +38,8 @@ class FakeServices extends SampleSetupServices {
   Duration codeLife = const Duration(minutes: 10);
   String? wifi = '192.168.1.7';
   Object? codeError;
+  @override
+  FakeOwnNetwork? ownNetwork;
   Object? settingsError;
   int wifiOpened = 0;
   bool? askedAfterRefusal;
@@ -86,6 +89,10 @@ class FakeServices extends SampleSetupServices {
 
   @override
   Stream<PairedPhone> watchPairing(PairingCode code) => scans.stream;
+
+  @override
+  String? networkIn(String scanned) =>
+      scanned.startsWith('DIRECT') ? scanned : null;
 
   @override
   Future<ScanOutcome> redeemCode(String scanned) async {
@@ -249,6 +256,119 @@ void main() {
       see('code');
       await tester.pump();
       expect(services.redeemed, 1);
+    });
+
+    testWidgets('one tap on the nursery phone does without', (tester) async {
+      final services = FakeServices()..wifi = null;
+      final network = services.ownNetwork = FakeOwnNetwork(
+        onMade: () => services.wifi = '192.168.49.1',
+      );
+      await showScreen(
+        tester,
+        CodeScreen(services: services, forNursery: true, onDone: () {}),
+      );
+      await tester.pump();
+      expect(find.text(s.withoutWifiNursery), findsOneWidget);
+      expect(find.text(s.withoutWifiAsksLocation), findsOneWidget);
+      expect(find.text(s.troubleHotspotNursery), findsNothing);
+      await expectPicture('code_without_wifi_offer');
+
+      network.trouble = Trouble.wifiOff;
+      await tester.tap(find.text(s.withoutWifi));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(s.troubleWifiOffTitle), findsOneWidget);
+      expect(find.text(s.troubleOpenWifi), findsOneWidget);
+      network.trouble = null;
+      await tester.tap(find.text(s.setupTryAgain));
+      await tester.pump();
+      await tester.pump();
+      expect(network.made, 2);
+      expect(find.byType(PairingQr), findsOneWidget);
+      expect(find.text(s.withoutWifiRange), findsOneWidget);
+      expect(services.codes, 1);
+    });
+
+    testWidgets('a phone that cannot make a network is told about hotspots', (
+      tester,
+    ) async {
+      final services = FakeServices()..wifi = null;
+      services.ownNetwork = FakeOwnNetwork()..trouble = Trouble.networkFailed;
+      await showScreen(
+        tester,
+        CodeScreen(services: services, forNursery: true, onDone: () {}),
+      );
+      await tester.tap(find.text(s.withoutWifi));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(s.troubleNetworkFailedTitle), findsOneWidget);
+      expect(find.text(s.troubleHotspotNursery), findsOneWidget);
+    });
+
+    testWidgets('one scan on the parent phone does without', (tester) async {
+      final services = FakeServices()
+        ..wifi = null
+        ..ownNetwork = FakeOwnNetwork();
+      late ValueChanged<String> see;
+      await showScreen(
+        tester,
+        ScanScreen(
+          services: services,
+          viewfinder: (_, {required onCode, required onRefused}) {
+            see = onCode;
+            return const SizedBox();
+          },
+          onDone: () {},
+        ),
+      );
+      expect(find.textContaining(s.withoutWifiScan), findsOneWidget);
+      see('DIRECT-ab-Papoila');
+      await tester.pump();
+      expect(find.text(s.withoutWifiSayYes), findsOneWidget);
+      expect(services.redeemed, 0, reason: 'there is time to read it');
+      await expectPicture('scan_without_wifi');
+      await tester.pump(ScanScreen.readingTime);
+      await tester.pump();
+      expect(services.redeemed, 1);
+      expect(find.text(s.withoutWifiSayYes), findsNothing);
+      expect(
+        find.text(
+          s.scanPairedTitle(
+            const PairedPhone(name: 'Nursery', trust: PairingTrust.sample),
+          ),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('paired phones need no scan', (tester) async {
+      final services = FakeServices();
+      final network = services.ownNetwork = FakeOwnNetwork(canJoin: true);
+      await showScreen(
+        tester,
+        CheckScreen(services: services, onTestAlarm: () {}, onStart: () {}),
+      );
+      services.checkResults.add(
+        withProblem(CheckKind.connection, CheckProblem.noWifi),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(s.withoutWifiBothPhones), findsOneWidget);
+      await expectPicture('check_without_wifi');
+      network.trouble = Trouble.notJoined;
+      await tester.ensureVisible(find.text(s.withoutWifi));
+      await tester.tap(find.text(s.withoutWifi));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(s.troubleNotJoinedTitle), findsOneWidget);
+      network.trouble = null;
+      await tester.pump(const Duration(seconds: 11));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(s.withoutWifi));
+      await tester.tap(find.text(s.withoutWifi));
+      await tester.pumpAndSettle();
+      expect(network.joined, 2);
+      services.checkResults.add(allOk);
+      await tester.pumpAndSettle();
+      expect(find.text(s.withoutWifiBothPhones), findsNothing);
     });
 
     testWidgets('settings that do not open are not a dead end', (tester) async {

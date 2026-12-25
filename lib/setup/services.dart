@@ -10,6 +10,31 @@ abstract interface class WifiDesk {
 
   /// Opens the system's Wi-Fi settings. Null where an app may not.
   Future<void> Function()? get openWifi;
+
+  /// Null on a phone that can't do without a Wi-Fi.
+  OwnNetworkDesk? get ownNetwork;
+}
+
+/// The nursery phone's own small network, for a place without Wi-Fi. What can
+/// go wrong is a `TroubleException`.
+abstract interface class OwnNetworkDesk {
+  /// Whether this phone makes it, or is on it, now.
+  bool get inUse;
+
+  /// What the system will ask before [make]. Null when nothing.
+  Future<NetworkQuestion?> question();
+
+  /// Makes it, on the nursery phone.
+  Future<void> make();
+
+  /// Whether this parent phone knows it already, so that no scan is needed.
+  bool get canJoin;
+
+  /// What the system calls it when it asks. Null while it isn't known.
+  String? get name;
+
+  /// Joins it, on a parent phone. The system may ask the person first.
+  Future<void> join();
 }
 
 mixin RealWifi implements WifiDesk {
@@ -24,6 +49,9 @@ mixin RealWifi implements WifiDesk {
   @override
   Future<void> Function()? get openWifi =>
       host.canOpenWifi ? host.openWifi : null;
+
+  @override
+  OwnNetworkDesk? get ownNetwork => null;
 }
 
 /// Shows a code, and lets in whoever scans it.
@@ -77,6 +105,10 @@ abstract class SetupServices implements CodeDesk {
     PhonePermission permission, {
     bool refused = false,
   });
+
+  /// The network that this code asks the phone to join, by its name. Null for
+  /// most codes. The system then asks the person, who should know beforehand.
+  String? networkIn(String scanned);
 
   /// Called with whatever text the camera read, so it can be anything.
   Future<ScanOutcome> redeemCode(String scanned);

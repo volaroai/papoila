@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../outside/ticket.dart';
 import '../setup/model.dart';
 import 'noise.dart';
+import 'own_network.dart';
 
 /// A phone this one has exchanged keys with.
 class KnownPhone {
@@ -50,6 +51,7 @@ class PairedPhones extends ChangeNotifier {
   List<KnownPhone> _others = const [];
   OutsideServer? _server;
   OutsideTicket? _ticket;
+  OwnNetwork? _network;
   Future<void> _changing = Future.value();
 
   /// What this phone does. Null until it is paired.
@@ -64,6 +66,10 @@ class PairedPhones extends ChangeNotifier {
 
   /// The same on a parent phone, as the nursery phone gave it.
   OutsideTicket? get ticket => _ticket;
+
+  /// The network that the nursery phone makes where there is no Wi-Fi. On a
+  /// parent phone null until the nursery phone has told it.
+  OwnNetwork? get network => _network;
 
   bool knows(String key) => _others.any((phone) => phone.key == key);
 
@@ -91,11 +97,31 @@ class PairedPhones extends ChangeNotifier {
       _ => null,
     };
     _ticket = OutsideTicket.fromJson(record['ticket']);
+    _network = OwnNetwork.parse(record['network']);
     notifyListeners();
   }
 
   /// This phone's key. It is made here, and the private half never leaves.
   Future<NoiseKey> key() async => _key ??= await NoiseKey.generate();
+
+  /// On the nursery phone, its own network. Made once, and kept with the first
+  /// phone that is paired.
+  Future<OwnNetwork> ownNetwork() async {
+    if (_network case final made?) return made;
+    final made = _network = OwnNetwork.random();
+    if (role == PhoneRole.nursery) {
+      await _change(
+        () => _save(_role!, _others, server: _server, network: made),
+      );
+    }
+    return made;
+  }
+
+  /// On a parent phone, what the nursery phone said.
+  Future<void> setNetwork(OwnNetwork network) => _change(() async {
+    if (role != PhoneRole.parent || network == _network) return;
+    await _save(_role!, _others, ticket: _ticket, network: network);
+  });
 
   /// One change at a time. Several phones may ask for one at once, and a name
   /// that is being saved must not bring back a phone that is being removed.
@@ -107,28 +133,41 @@ class PairedPhones extends ChangeNotifier {
 
   /// Remembers [phone]. A nursery phone can know several parents, a parent
   /// phone knows one nursery. A phone that changes sides starts afresh.
-  Future<void> add(PhoneRole role, KnownPhone phone) => _change(
-    () => _save(
-      role,
-      [
-        if (role == PhoneRole.nursery && _role == role)
-          ..._others.where((other) => other.key != phone.key),
-        phone,
-      ],
-      server: _role == role ? _server : null,
-      // Another nursery phone has another family, and gives its own.
-      ticket: knows(phone.key) ? _ticket : null,
-    ),
-  );
+  ///
+  /// A parent phone may have learnt the nursery phone's [network] from the code.
+  Future<void> add(PhoneRole role, KnownPhone phone, {OwnNetwork? network}) =>
+      _change(
+        () => _save(
+          role,
+          [
+            if (role == PhoneRole.nursery && _role == role)
+              ..._others.where((other) => other.key != phone.key),
+            phone,
+          ],
+          server: _role == role ? _server : null,
+          // Another nursery phone has another family, and gives its own.
+          ticket: knows(phone.key) ? _ticket : null,
+          // A phone that was a parent phone knows another phone's network. One
+          // that is not paired yet may have made its own a moment ago.
+          network:
+              network ??
+              (switch (role) {
+                    PhoneRole.nursery => this.role != PhoneRole.parent,
+                    PhoneRole.parent => knows(phone.key),
+                  }
+                  ? _network
+                  : null),
+        ),
+      );
 
   Future<void> setServer(OutsideServer? server) => _change(() async {
     if (role != PhoneRole.nursery) throw StateError('Not a nursery phone');
-    await _save(_role!, _others, server: server);
+    await _save(_role!, _others, server: server, network: _network);
   });
 
   Future<void> setTicket(OutsideTicket? ticket) => _change(() async {
     if (role != PhoneRole.parent || ticket == _ticket) return;
-    await _save(_role!, _others, ticket: ticket);
+    await _save(_role!, _others, ticket: ticket, network: _network);
   });
 
   /// Two phones of the same model introduce themselves with the same name.
@@ -144,13 +183,16 @@ class PairedPhones extends ChangeNotifier {
       ],
       server: _server,
       ticket: _ticket,
+      network: _network,
     );
   });
 
   /// Returns once the phone is gone from storage as well.
   Future<void> forget(String key) => _change(() async {
     final left = _others.where((phone) => phone.key != key).toList();
-    if (left.isNotEmpty) return _save(_role!, left, server: _server);
+    if (left.isNotEmpty) {
+      return _save(_role!, left, server: _server, network: _network);
+    }
     await _storage.delete(key: _record);
     // A new key makes this phone a stranger to the nursery phone, which may
     // still remember it. A nursery phone keeps its own until it restarts, as
@@ -160,6 +202,7 @@ class PairedPhones extends ChangeNotifier {
     _others = const [];
     _server = null;
     _ticket = null;
+    _network = null;
     notifyListeners();
   });
 
@@ -168,6 +211,7 @@ class PairedPhones extends ChangeNotifier {
     List<KnownPhone> others, {
     OutsideServer? server,
     OutsideTicket? ticket,
+    OwnNetwork? network,
   }) async {
     final own = await key();
     await _storage.write(
@@ -178,12 +222,14 @@ class PairedPhones extends ChangeNotifier {
         'others': others,
         'server': ?server?.link,
         'ticket': ?ticket,
+        'network': ?network?.text,
       }),
     );
     _role = role;
     _others = others;
     _server = server;
     _ticket = ticket;
+    _network = network;
     notifyListeners();
   }
 }

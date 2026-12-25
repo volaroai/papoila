@@ -51,10 +51,21 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        LocalNetworks.install()
         val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "night_test/host")
         channel.setMethodCallHandler { call, result ->
             try {
-                result.success(handle(call))
+                when (call.method) {
+                    "makeNetwork" -> makeNetwork(call, result)
+                    "joinNetwork" -> JoinedNetwork.join(
+                        applicationContext,
+                        call.argument("name")!!,
+                        call.argument("password")!!,
+                    ) { answer, address ->
+                        result.success(mapOf("answer" to answer, "address" to address))
+                    }
+                    else -> result.success(handle(call))
+                }
             } catch (error: Exception) {
                 result.error("host", error.toString(), null)
             }
@@ -85,6 +96,11 @@ class MainActivity : FlutterActivity() {
             "checks" -> return checks(app)
             "fixCheck" -> fix(call.argument("name")!!)
             "openWifi" -> openSettings(Intent(Settings.ACTION_WIFI_SETTINGS))
+            "networkQuestion" -> return networkQuestion(app)
+            "leaveNetwork" -> {
+                OwnNetwork.close(app)
+                JoinedNetwork.leave(app)
+            }
             "battery" -> return battery(app)
             "phoneName" ->
                 return Settings.Global.getString(app.contentResolver, Settings.Global.DEVICE_NAME)
@@ -217,6 +233,61 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /** What Android asks before a phone may make a network of its own. */
+    private val networkPermissions = when {
+        Build.VERSION.SDK_INT >= 33 -> arrayOf(Manifest.permission.NEARBY_WIFI_DEVICES)
+        // From Android 12 on, the exact one is only given together with the other.
+        else -> arrayOf(
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+        )
+    }
+
+    /** Null when it was allowed already. */
+    private fun networkQuestion(app: Context) = when {
+        app.checkSelfPermission(networkPermissions[0]) == PackageManager.PERMISSION_GRANTED -> null
+        Build.VERSION.SDK_INT >= 33 -> "nearby"
+        else -> "location"
+    }
+
+    private var whenAnswered: (() -> Unit)? = null
+
+    private fun makeNetwork(call: MethodCall, result: MethodChannel.Result) {
+        val app = applicationContext
+        val open = {
+            OwnNetwork.open(app, call.argument("name")!!, call.argument("password")!!) {
+                result.success(it)
+            }
+        }
+        val permission = networkPermissions[0]
+        if (networkQuestion(app) == null) return open()
+        if (call.argument<Boolean>("mayAsk") == false) return result.success("notAllowed")
+        if (captureAnswer(app, permission) == "refused") {
+            // Opens the settings, which don't say when the person is done.
+            askToCapture(permission, refused = false)
+            return result.success("notAllowed")
+        }
+        asked(app).edit().putBoolean(permission, true).apply()
+        // Another question that is still open would never get its answer.
+        whenAnswered?.invoke()
+        whenAnswered = {
+            if (networkQuestion(app) == null) open() else result.success("notAllowed")
+        }
+        requestPermissions(networkPermissions, NETWORK_REQUEST)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != NETWORK_REQUEST) return
+        val next = whenAnswered
+        whenAnswered = null
+        next?.invoke()
+    }
+
     private fun openWebPage(address: String) {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address)))
@@ -282,6 +353,7 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val ENGINE = "main"
+        private const val NETWORK_REQUEST = 41
         private const val NOTIFICATIONS = "Notifications allowed"
         private const val EXACT_ALARMS = "Exact alarms allowed"
         private const val FULL_SCREEN = "Full-screen alarm allowed"

@@ -33,6 +33,9 @@ class ScanScreen extends StatefulWidget {
   final ViewfinderBuilder viewfinder;
   final VoidCallback onDone;
 
+  /// Before the system puts its question over this screen.
+  static const readingTime = Duration(seconds: 2);
+
   /// Offers a button that pretends the camera read this.
   final String? sampleCode;
 
@@ -49,6 +52,9 @@ class _ScanScreenState extends State<ScanScreen> {
   ScanOutcome? _outcome;
   String? _lastText;
   bool _noWifi = false;
+
+  /// The network that the system is about to ask about.
+  String? _joining;
   Timer? _wifiWatch;
   final _sinceLast = Stopwatch();
 
@@ -91,21 +97,30 @@ class _ScanScreenState extends State<ScanScreen> {
     if (!mounted || gone == _noWifi) return;
     setState(() {
       _noWifi = gone;
-      // What was wrong before may be right on another Wi-Fi.
+      // What was wrong before may be right on another Wi-Fi. Joining the
+      // nursery phone's own network is part of an answer that is on its way.
+      if (_checking) return;
       if (_outcome is ScanRejected) _outcome = null;
       _lastText = null;
     });
   }
 
   Future<void> _onCode(String text) async {
-    if (_noWifi) return;
     if (_typing || _checking || _outcome is ScanPaired) return;
     // The camera sees the same code many times a second.
     if (text == _lastText && _sinceLast.elapsed < const Duration(seconds: 3)) {
       return;
     }
     _lastText = text;
-    await _redeem(() => widget.services.redeemCode(text));
+    final network = widget.services.networkIn(text);
+    // Without a Wi-Fi, only a code that brings one along can work.
+    if (_noWifi && network == null) return;
+    setState(() => _joining = network);
+    await _redeem(() async {
+      if (network != null) await Future<void>.delayed(ScanScreen.readingTime);
+      return widget.services.redeemCode(text);
+    });
+    if (mounted) setState(() => _joining = null);
   }
 
   Future<void> _type() async {
@@ -168,7 +183,16 @@ class _ScanScreenState extends State<ScanScreen> {
   );
 
   Widget _result() {
-    if (_noWifi && _outcome is! ScanPaired) {
+    if (_joining case final name? when _checking) {
+      return _ResultCard(
+        icon: Icons.wifi_tethering_rounded,
+        title: context.strings.withoutWifiSayYes,
+        detail: context.strings.withoutWifiSayYesHelp(name),
+      );
+    }
+    // What came of a scan matters more than what was said before it.
+    if (_noWifi && _outcome == null) {
+      final without = widget.services.ownNetwork != null;
       return _withButton(
         _ResultCard(
           icon: Icons.wifi_off_rounded,
@@ -176,7 +200,7 @@ class _ScanScreenState extends State<ScanScreen> {
           detail:
               '${context.strings.setupScanNoWifiHelp}\n\n'
               '${context.strings.troubleHotspotTitle} '
-              '${context.strings.troubleHotspotParent}',
+              '${without ? context.strings.withoutWifiScan : context.strings.troubleHotspotParent}',
         ),
         WifiButton(desk: widget.services, look: ButtonLook.bright),
       );
@@ -219,7 +243,9 @@ class _ScanScreenState extends State<ScanScreen> {
           title: context.strings.scanRejected(reason),
           detail: context.strings.scanRejectedHelp(reason),
         ),
-        reason == ScanRejection.otherNetwork
+        reason == ScanRejection.otherNetwork ||
+                reason == ScanRejection.noWifi ||
+                reason == ScanRejection.wifiOff
             ? WifiButton(desk: widget.services, look: ButtonLook.bright)
             : null,
       ),

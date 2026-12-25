@@ -69,6 +69,12 @@ enum ScanRejection {
 
   /// This phone is on no Wi-Fi.
   noWifi,
+
+  /// Its Wi-Fi is switched off, which the nursery phone's own network needs.
+  wifiOff,
+
+  /// It didn't get onto the nursery phone's own network.
+  notJoined,
   unreachable,
 }
 

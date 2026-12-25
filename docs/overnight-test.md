@@ -57,6 +57,23 @@ behind Face ID: iOS then drops its alarms without saying so.
 What you choose in **Test tools** counts for the next start only. The start
 screen says what is planned, so a forgotten test can't spoil a real night.
 
+## Without any Wi-Fi
+
+This needs two Android phones and version 0.9.0 on both. Leave Wi-Fi switched on,
+but make both phones forget or leave the Wi-Fi around them. Leave mobile data on.
+
+1. Open both apps on your usual Wi-Fi once and wait for the pink circle. Stop,
+   and leave the Wi-Fi.
+2. Tap **Start listening** on the nursery phone, then **Use without Wi-Fi**. Do
+   the same on your phone and say yes when it asks to connect. Wait for the pink
+   circle, and check the sound and the picture.
+3. Walk to the furthest place you would be. Then walk out of reach: your phone
+   should ring within a minute. Come back: it should listen again by itself.
+4. Let it run a night with both screens off and both phones charging. On the next
+   evening, start both and note whether your phone asks anything.
+
+See [without-wifi.md](without-wifi.md) for how it works.
+
 ## Language
 
 The app follows the phone: English, French or Portuguese, and English for any

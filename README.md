@@ -39,6 +39,8 @@ There is also:
 - a soft light in the nursery and a brighter picture in the dark, from your phone
 - a label when the room [sounds like crying](docs/cry-detection.md), worked out on
   the nursery phone. It misses some, and no alarm depends on it
+- [use without any Wi-Fi around](docs/without-wifi.md), where the nursery phone
+  makes a small network of its own (Android only)
 - [listening from outside home](docs/outside-home.md), through a small server that
   you run yourself. It has not been tried on a mobile network yet
 - English, French and Portuguese

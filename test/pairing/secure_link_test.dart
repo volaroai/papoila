@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:night_test/light.dart';
 import 'package:night_test/link.dart';
 import 'package:night_test/pairing/noise.dart';
+import 'package:night_test/pairing/own_network.dart';
 import 'package:night_test/pairing/secure_link.dart';
 
 import '../support/fakes.dart';
@@ -14,6 +15,7 @@ const life = Duration(minutes: 10);
 
 /// Real sockets and real cryptography, with only the media left out.
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   late NoiseKey nurseryKey, parentKey, strangerKey;
   late String nurseryName;
   late Set<String> known;
@@ -111,6 +113,34 @@ void main() {
     expect((await join(parentKey))['reason'], 'not_paired');
     await nursery.cutOff(phoneKeyText(parentKey.public));
     expect((await join(parentKey))['reason'], 'not_paired');
+  });
+
+  test('only a paired phone learns the nursery phone’s own network', () async {
+    final own = OwnNetwork.random();
+    final telling = NurseryLink(
+      host: FakeHost(),
+      key: nurseryKey,
+      knows: (key) => known.contains(key),
+      camera: CameraChoice.off,
+      port: 0,
+      network: () async => own,
+    );
+    addTearDown(telling.stop);
+    final port = await telling.answerCalls();
+    Future<List<Map<String, dynamic>>> told(NoiseKey key) async {
+      final link = await call(key, through: port);
+      await link.send({'type': 'join'});
+      final first = await link.messages.take(1).toList();
+      await link.close();
+      return first;
+    }
+
+    expect((await told(strangerKey)).single['type'], isNot('network'));
+    known.add(phoneKeyText(parentKey.public));
+    expect((await told(parentKey)).single, {
+      'type': 'network',
+      'network': own.text,
+    });
   });
 
   test('another phone at the old address is not the nursery', () async {

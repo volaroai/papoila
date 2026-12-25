@@ -107,6 +107,12 @@ class SampleSetupServices implements SetupServices, FamilyDesk {
   Future<void> Function()? get openWifi => () async {};
 
   @override
+  OwnNetworkDesk? get ownNetwork => null;
+
+  @override
+  String? networkIn(String scanned) => null;
+
+  @override
   Future<PairingCode> createPairingCode() async => PairingCode(
     payload: codePayload,
     expiresAt: _now().add(const Duration(minutes: 10)),

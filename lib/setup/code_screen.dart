@@ -76,6 +76,38 @@ class _CodeScreenState extends State<CodeScreen> {
     }
   }
 
+  /// Goes on without a Wi-Fi. The code that follows takes the other phone along.
+  Future<void> _useOwnNetwork() async {
+    if (_making) return;
+    _making = true;
+    _expiry?.cancel();
+    unawaited(_waiting?.cancel());
+    setState(() {
+      _code = null;
+      _trouble = null;
+    });
+    Object? failure;
+    try {
+      await widget.services.ownNetwork!.make();
+    } catch (error) {
+      failure = error;
+    } finally {
+      _making = false;
+    }
+    if (!mounted) {
+      // Left while the system was asking, so nobody else would end it.
+      unawaited(widget.services.cancelPairing().catchError((_) {}));
+    } else if (failure == null) {
+      await _newCode();
+    } else {
+      _onFailed(troubleOf(failure));
+    }
+  }
+
+  /// Offered on the nursery phone only, because that is the one with a charger.
+  OwnNetworkDesk? get _ownNetwork =>
+      widget.forNursery ? widget.services.ownNetwork : null;
+
   @override
   void dispose() {
     _wifiWatch?.cancel();
@@ -149,6 +181,7 @@ class _CodeScreenState extends State<CodeScreen> {
       role: widget.forNursery ? PhoneRole.nursery : PhoneRole.parent,
       forCode: true,
       onRetry: _newCode,
+      onOwnNetwork: _ownNetwork == null ? null : _useOwnNetwork,
     ),
     _ => _page(),
   };
@@ -200,7 +233,19 @@ class _CodeScreenState extends State<CodeScreen> {
             style: dayTheme.textTheme.titleMedium,
           ),
         ],
+        if (code != null && (_ownNetwork?.inUse ?? false))
+          Text(context.strings.withoutWifiRange),
         const Spacer(),
+        // For a Wi-Fi that keeps its guests apart, as in hotels.
+        if (_ownNetwork case final desk? when code != null && !desk.inUse) ...[
+          NetworkQuestionText(desk: desk),
+          AppButton(
+            label: context.strings.withoutWifi,
+            icon: Icons.wifi_tethering_rounded,
+            look: ButtonLook.outlined,
+            onPressed: _useOwnNetwork,
+          ),
+        ],
         if (code != null)
           SoftCard(
             child: Row(

@@ -3,7 +3,8 @@
 # that Android itself still rings. Usage: android_kill_drill.sh app-debug.apk
 set -euo pipefail
 apk=$1
-app=app.babymonitor.night_test
+app=ai.volaro.papoila
+code=app.babymonitor.night_test
 log=/data/user_de/0/$app/files/night-log.jsonl
 sdk=$ANDROID_HOME
 # avdmanager and the emulator otherwise disagree about where devices live.
@@ -14,12 +15,12 @@ export PATH=$sdk/cmdline-tools/latest/bin:$sdk/platform-tools:$sdk/emulator:$PAT
 sdkmanager --install emulator platform-tools "$image" >/dev/null < <(yes)
 echo no | avdmanager create avd --force -n drill -k "$image" -d pixel_6
 emulator -avd drill -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect ${EMULATOR_ARGS:-} &
-trap 'status=$?; ((status == 0)) || adb logcat -d | grep -iE "night_test|AndroidRuntime|AlarmManager" || true; adb emu kill || true' EXIT
+trap 'status=$?; ((status == 0)) || adb logcat -d | grep -iE "night_test|papoila|AndroidRuntime|AlarmManager" || true; adb emu kill || true' EXIT
 timeout "${BOOT_TIMEOUT:-300}" adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
 
 adb install -r "$apk"
 adb shell pm grant $app android.permission.POST_NOTIFICATIONS || true # New in Android 13.
-adb shell am start -W -n $app/.MainActivity
+adb shell am start -W -n $app/$code.MainActivity
 sleep 15
 adb shell input keyevent KEYCODE_SLEEP
 adb shell dumpsys battery unplug
@@ -34,7 +35,7 @@ done
 cat night-log.jsonl
 
 echo "Ringing service:"
-adb shell dumpsys activity services $app/.AlarmService | grep -E "isForeground|ServiceRecord"
+adb shell dumpsys activity services $app/$code.AlarmService | grep -E "isForeground|ServiceRecord"
 adb shell dumpsys audio | grep -E "started.*USAGE_ALARM"
 grep -q '"e":"fault"' night-log.jsonl
 grep -q '"e":"deadman_fired"' night-log.jsonl

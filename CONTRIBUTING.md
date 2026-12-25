@@ -100,7 +100,8 @@ No two phones? Send it anyway and say so. It waits until somebody has tried it.
 3. **Yellow means lost contact**, and nothing else.
 4. **An error says what is wrong and one thing to do next.**
 5. **Home works without internet**, an account or a server.
-6. **No trackers**, and nothing is sent anywhere that the family didn't set up.
+6. **No trackers**, and nothing is sent anywhere that the family didn't set up or say
+   yes to.
 7. Every new word goes into all three files in `lib/l10n/`.
 8. Don't claim more than was measured, in the app, the documents or the website.
 

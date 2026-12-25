@@ -2,6 +2,7 @@
 // one file, for looking at it where links between files don't work.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import * as art from './art.mjs';
+import { android, channels } from './channels.mjs';
 import { dev } from './developers.mjs';
 import { address, name } from './site.mjs';
 import en from './words/en.mjs';
@@ -11,9 +12,13 @@ import pt from './words/pt.mjs';
 const { esc } = art;
 const here = (f) => new URL(f, import.meta.url);
 // French puts a space before : ; ? ! and inside « », and it must not break there.
-const french = (x) => (typeof x === 'string' ? x.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : Array.isArray(x) ? x.map(french) : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, french(v)])));
+const french = (x) => (typeof x === 'function' ? (n) => french(x(n)) : typeof x === 'string' ? x.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : Array.isArray(x) ? x.map(french) : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, french(v)])));
 const languages = [en, french(fr), pt];
 const ready = Boolean(name && address);
+
+// What people can get today. Only the preview shows it any other way.
+let on = channels;
+const repo = 'https://github.com/volaroai/papoila';
 
 const paths = (page, t) => (page === 'dev' ? '/developers/' : (t.code === 'en' ? '/' : `/${t.code}/`) + (page === 'use' ? 'use/' : ''));
 let link = paths;
@@ -26,7 +31,16 @@ const pageLinks = (t, page, which) => which.map((p) => `<a href="${link(p, t)}"$
 const top = (t, page) => `<header class="top">${brand(t)}<nav class="pages" aria-label="${esc(t.nav.label)}">${pageLinks(t, page, ['home', 'use'])}</nav><nav aria-label="${esc(t.nav.languages)}">${languageLinks(t, page)}</nav></header>`;
 const foot = (t, page) => `<footer class="foot"><div>${brand(t)}<p>${esc(t.footer.line)}</p></div><nav aria-label="${esc(t.nav.label)}">${pageLinks(t, page, ['home', 'use', 'dev'])}</nav><nav aria-label="${esc(t.nav.languages)}">${languageLinks(t, page, true)}</nav></footer>`;
 
+// Google Play comes first once it exists, because it updates the app.
+function get(t) {
+  const g = t.get;
+  const way = (k, label, look) => `<div><a class="${look}" data-channel="${k}" href="${on[k]}">${esc(label)}</a><p>${esc(g[k][1])}</p>${k === 'direct' && on.play ? `<p>${esc(g.switch)}</p>` : ''}</div>`;
+  const help = `<div class="help"><h3>${esc(g.help)}</h3><p>${esc(g.helpText)}</p><ol class="steps">${g.steps.map(([h, x]) => `<li><h4>${esc(h)}</h4><p>${esc(x)}</p></li>`).join('')}</ol><p class="stop">${esc(g.stop)} <a href="${repo}/issues">${esc(g.report)}</a></p></div>`;
+  return `<section class="band get" id="${t.code}-home-get"><div class="ways-in"><h2>${esc(g.title)}</h2><p>${esc(g.text)}</p>${on.play ? way('play', g.play[0], 'go') : ''}${on.direct ? way('direct', on.play ? g.directToo : g.direct[0], on.play ? 'more' : 'go') : ''}<p class="needs">${esc(g.needs(android))}</p>${on.direct ? `<a class="source" href="${repo}/releases">${esc(g.source)}</a>` : ''}</div>${on.direct ? help : ''}</section>`;
+}
+
 function home(t) {
+  const available = on.play || on.direct;
   const { scr } = t;
   const words = { ...scr, startNight: t.startNight, showMe: t.showMe, next: t.next, seeMorning: t.seeMorning, again: t.again };
   const disc = (b, s) => `<div class="disc"><b>${esc(b)}</b>${s ? `<span>${esc(s)}</span>` : ''}</div>`;
@@ -37,7 +51,7 @@ function home(t) {
     `<ul class="mini">${t.setup.checks.map((c) => `<li>${art.tick}${esc(c)}</li>`).join('')}</ul>`,
   ];
   const nightAt = `${t.code}-home-night`;
-  const opening = `<div class="hero">${top(t, 'home')}<div class="open"><div><h1>${esc(t.h1)}</h1><p>${esc(t.intro)}</p><p class="status">${esc(t.status)}</p><div class="ways"><a class="go" href="#${nightAt}">${esc(t.tryIt)}</a><a class="more" href="${link('use', t)}">${esc(t.howTo)}</a></div></div><div class="drawer">${art.drawer(t)}</div></div></div>`;
+  const opening = `<div class="hero">${top(t, 'home')}<div class="open"><div><h1>${esc(t.h1)}</h1><p>${esc(t.intro)}</p><p class="status">${esc(available ? t.get.status : t.status)}</p><div class="ways">${available ? `<a class="go" href="#${t.code}-home-get">${esc(t.get.title)}</a><a class="more" href="#${nightAt}">${esc(t.tryIt)}</a>` : `<a class="go" href="#${nightAt}">${esc(t.tryIt)}</a><a class="more" href="${link('use', t)}">${esc(t.howTo)}</a>`}</div></div><div class="drawer">${art.drawer(t)}</div></div></div>`;
   const why = `<section class="band why"><h2>${esc(t.why.title)}</h2><ul>${t.why.items.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join('')}</ul></section>`;
   const tonight = `<section class="tonight" id="${nightAt}" data-sky="day" data-scr="disc" data-hot="cot" data-words="${esc(JSON.stringify(words))}">
 <div class="play"><div class="says" aria-live="polite"><div class="now" data-at="intro"><h2>${esc(t.play[0])}</h2><p>${esc(t.play[1])}</p></div>${Object.entries(t.steps).map(([k, [clock, title, text]]) => `<div data-at="${k}"><p class="clock">${clock}</p><h2>${esc(title)}</h2><p>${esc(text)}</p></div>`).join('')}</div>
@@ -53,7 +67,8 @@ ${tonight}
 <section class="band silence"><div class="lead"><h2>${esc(t.silence.title)}</h2><p>${esc(t.silence.text)}</p></div><ol class="marks">${t.silence.steps.map(([b, x], i) => `<li>${art.silenceMarks[i]}<b>${esc(b)}</b><p>${esc(x)}</p></li>`).join('')}</ol><p>${esc(t.silence.note)}</p></section>
 <section class="fields">${field('hear', `<div class="locks"><div><i></i><b>${esc(scr.listening)}</b><span>${esc(t.lock.quiet)}</span></div><div class="is-loud"><i></i><b>${esc(scr.loud)}</b><span>${esc(t.lock.loud)}</span></div></div>`)}${field('look', `<div class="phone">${art.baby('50 70 290 330')}</div>`)}${field('both', `<div class="pair"><div class="phone">${disc(scr.listening)}</div><div class="phone">${disc(scr.listening)}</div></div>`)}${field('wifi', art.house)}</section>
 <section class="band setup"><h2>${esc(t.setup.title)}</h2><ol class="three">${t.setup.steps.map(([h, x], i) => `<li><div class="pic" aria-hidden="true">${setupPictures[i]}</div><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join('')}</ol><a class="more" href="${link('use', t)}">${esc(t.setup.more)}</a></section>
-<section class="band honest"><div><h2>${esc(t.honest.needTitle)}</h2><ul>${t.honest.need.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h2>${esc(t.honest.notTitle)}</h2><ul>${t.honest.not.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></section></main>${foot(t, 'home')}`;
+${available ? get(t) : ''}
+<section class="band honest"><div><h2>${esc(t.honest.needTitle)}</h2><ul>${[available ? t.get.phones(android) : t.honest.need[0], ...t.honest.need.slice(1)].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h2>${esc(t.honest.notTitle)}</h2><ul>${t.honest.not.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></section></main>${foot(t, 'home')}`;
 }
 
 // Section links only scroll, so in the one-file preview a script handles them.
@@ -65,7 +80,7 @@ function use(t) {
   const steps = (list) => `<ol class="steps">${list.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join('')}</ol>`;
   const items = (list) => `<ul class="items">${list.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join('')}</ul>`;
   return longPage(t, 'use', u, [
-    ['first', u.first.title, '', steps(u.first.steps) + `<p class="after">${esc(u.first.after)}</p>`],
+    ['first', u.first.title, '', (on.play || on.direct ? `<p class="install"><a href="${toPart('home', t, 'get')}">${esc(t.get.install)}</a> ${esc(t.get.installText)}</p>` : '') + steps(u.first.steps) + `<p class="after">${esc(u.first.after)}</p>`],
     ['place', u.place.title, 'pink', items(u.place.items)],
     ['screen', u.states.title, 'dark', `<ul class="states">${u.states.items.map(([k, h, x]) => `<li>${art.state[k]}<div><h3>${esc(h)}</h3><p>${esc(x)}</p></div></li>`).join('')}</ul>`],
     ['night', u.night.title, '', items(u.night.items)],
@@ -104,17 +119,39 @@ if (process.argv.includes('--preview')) {
   link = (page, t) => `#${t.code}-${page}`;
   toPart = (page, t, part) => `#${t.code}-${page}-${part}`;
   const font = readFileSync(here('font.woff2')).toString('base64');
+  const states = [
+    ['Nothing to download yet', { play: '', direct: '' }],
+    ['Direct download', { play: '', direct: '#' }],
+    ['Google Play too', { play: '#', direct: '#' }],
+  ];
+  const pages = states.map(([, state]) => {
+    on = state;
+    return views.map(([t, page, body]) => `<div class="view" id="${t.code}-${page}" lang="${t.code}" hidden>${body()}</div>`).join('\n');
+  });
   writeFileSync(here('preview.html'), `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>${esc(name || 'Baby monitor')} website</title><meta name="claude:search" content="Preview of a website for a baby monitor made of two phones. A front page for parents with a pretend night to play with, a how-to page, and a page for developers, in English, French and Portuguese. Pink, black and yellow, with a drawn nursery."><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css.replace('url(font.woff2)', `url(data:font/woff2;base64,${font})`)}
-.view[hidden]{display:none}</style></head><body>${views.map(([t, page, body]) => `<div class="view" id="${t.code}-${page}" lang="${t.code}" hidden>${body()}</div>`).join('\n')}
-<script>${js}</script><script>
-{ const show = () => {
+<html lang="en"><head><meta charset="utf-8"><title>${esc(name || 'Baby monitor')} website</title><meta name="claude:search" content="Preview of a website for a baby monitor made of two phones. A front page for parents with a pretend night to play with, a how-to page, and a page for developers, in English, French and Portuguese. A bar at the top switches between the site before there is a download, with a direct download, and with Google Play. Pink, black and yellow, with a drawn nursery."><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css.replace('url(font.woff2)', `url(data:font/woff2;base64,${font})`)}
+.view[hidden]{display:none}
+.states-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px var(--gutter);background:#fff;color:var(--ink);font-size:16px}
+.states-bar button{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:14px;background:none;font-weight:600}
+.states-bar [aria-pressed=true]{background:var(--ink);color:#fff}</style></head><body><div class="states-bar"><span>Preview only:</span>${states.map(([label], i) => `<button type="button" aria-pressed="${!i}">${label}</button>`).join('')}</div><div id="site"></div>${pages.map((p) => `<template>${p}</template>`).join('')}
+<script>
+{ const night = () => { ${js} };
+  const site = document.getElementById('site'), buttons = document.querySelectorAll('.states-bar button'), states = document.querySelectorAll('body > template');
+  const show = () => {
     const at = document.getElementById(location.hash.slice(1)), view = at?.closest('.view') || document.getElementById('en-home');
     for (const v of document.querySelectorAll('.view')) v.hidden = v !== view;
     document.documentElement.lang = view.lang;
     if (at && at !== view) at.scrollIntoView(); else scrollTo({ top: 0, behavior: 'instant' });
   };
-  addEventListener('hashchange', show); show(); }
+  const pick = (i) => {
+    site.replaceChildren(states[i].content.cloneNode(true));
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    night(); show();
+  };
+  buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+  // There is nothing behind these yet.
+  site.addEventListener('click', (e) => { if (e.target.closest('[data-channel]')) e.preventDefault(); });
+  addEventListener('hashchange', show); pick(0); }
 </script></body></html>`);
 }
 console.log(`Built ${views.length + 1} pages.` + (ready ? '' : ' Search engines are told to stay away until site.mjs has a name and an address.'));

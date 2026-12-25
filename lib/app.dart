@@ -14,6 +14,7 @@ import 'night/room_card.dart';
 import 'night/settings.dart';
 import 'night/until_lost.dart';
 import 'night/viewfinder.dart';
+import 'new_version.dart';
 import 'nursery/nursery_screen.dart';
 import 'parent/morning_screen.dart';
 import 'parent/night_summary.dart';
@@ -32,10 +33,18 @@ import 'trouble.dart';
 import 'ui/theme.dart';
 
 class NightApp extends StatefulWidget {
-  const NightApp({super.key, required this.host, required this.language});
+  const NightApp({
+    super.key,
+    required this.host,
+    required this.language,
+    this.askNewest = isDirectDownload ? askGitHub : null,
+  });
 
   final Host host;
   final Language language;
+
+  /// Null in a copy that a store updates, which then never asks.
+  final AskNewest? askNewest;
 
   @override
   State<NightApp> createState() => _NightAppState();
@@ -54,6 +63,14 @@ class _NightAppState extends State<NightApp> {
     settings: _settings,
     phones: _phones,
   );
+  late final _newVersions = switch (widget.askNewest) {
+    final askNewest? => NewVersions(
+      host: widget.host,
+      settings: _settings,
+      askNewest: askNewest,
+    ),
+    null => null,
+  };
   DateTime? _alarmHeardAt;
   bool _tourSeen = true;
   bool _loaded = false;
@@ -72,6 +89,7 @@ class _NightAppState extends State<NightApp> {
   @override
   void dispose() {
     _phones.removeListener(_phonesChanged);
+    _newVersions?.dispose();
     super.dispose();
   }
 
@@ -86,6 +104,7 @@ class _NightAppState extends State<NightApp> {
       _alarmHeardAt = await _settings.alarmHeardAt();
       _tourSeen = await _settings.tourSeen();
       await _phones.load(newInstallation: isNew);
+      await _newVersions?.load();
     } catch (error) {
       await _host.log('settings_error', {'error': '$error'});
     }
@@ -155,6 +174,8 @@ class _NightAppState extends State<NightApp> {
       onChangeRole: _openSetup,
       onTour: _openTour,
       onTools: _openTools,
+      newVersions: _newVersions,
+      mayLook: () => !_setup.started,
     ),
   };
 

@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
+import 'own_network.dart';
 import 'secure_link.dart';
 
 const _alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -34,22 +35,31 @@ class PairingInvitation {
     required this.code,
     required this.addresses,
     this.nurseryKey,
+    this.network,
   });
 
   /// Null for anything that is not one of our codes.
   static PairingInvitation? parse(String text) {
     final parts = text.trim().split(':');
-    if (parts.length != 5 || '${parts[0]}:${parts[1]}' != _mark) return null;
+    if (parts.length != 5 && parts.length != 6) return null;
+    if ('${parts[0]}:${parts[1]}' != _mark) return null;
+    final network = parts.length == 6 ? OwnNetwork.parse(parts[5]) : null;
     final code = normalizeCode(parts[2]);
     final key = parts[3];
     final addresses = parts[4].split(',');
     if (code.length != _codeLength ||
         !isPhoneKey(key) ||
         addresses.length > 8 ||
-        addresses.any((it) => InternetAddress.tryParse(it) == null)) {
+        addresses.any((it) => InternetAddress.tryParse(it) == null) ||
+        (parts.length == 6 && network == null)) {
       return null;
     }
-    return PairingInvitation(code: code, addresses: addresses, nurseryKey: key);
+    return PairingInvitation(
+      code: code,
+      addresses: addresses,
+      nurseryKey: key,
+      network: network,
+    );
   }
 
   static const _mark = 'nightmonitor:2';
@@ -63,7 +73,12 @@ class PairingInvitation {
   /// proof that it is the nursery phone.
   final String? nurseryKey;
 
-  String get payload => '$_mark:$code:$nurseryKey:${addresses.join(',')}';
+  /// The network that the nursery phone makes itself, while it does. The new
+  /// phone has to join that before it can call.
+  final OwnNetwork? network;
+
+  String get payload =>
+      [_mark, code, nurseryKey, addresses.join(','), ?network?.text].join(':');
 
   /// In groups of four, for a person to type.
   String get spacedCode =>

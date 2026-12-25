@@ -1,5 +1,6 @@
 package app.babymonitor.night_test
 
+import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,6 +8,7 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.net.wifi.WifiManager
 import android.os.Build
@@ -49,6 +51,10 @@ class MonitorService : Service() {
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or
                     ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
             else -> ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+        } or if (!parent && needsLocationToMakeNetwork()) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+        } else {
+            0
         }
         startForeground(NOTIFICATION, notification(parent), type)
         card = StatusCard(this, NOTIFICATION) { builder(parent) }
@@ -56,6 +62,16 @@ class MonitorService : Service() {
         // Never restart quietly. If Android ends this, the backup alarm rings.
         return START_NOT_STICKY
     }
+
+    /**
+     * Up to Android 12, making a network counts as knowing the location. Without
+     * this, [OwnNetwork] could not make it again while the screen is off. On
+     * Android 10 the types in the manifest already say so.
+     */
+    private fun needsLocationToMakeNetwork() =
+        Build.VERSION.SDK_INT in 30..32 &&
+            checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
 
     private fun startWatching(intent: Intent) {
         deadManSeconds = intent.getIntExtra(DEAD_MAN, 180)

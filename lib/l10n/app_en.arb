@@ -941,5 +941,42 @@
   "nurseryOffline": "This phone isn’t on Wi-Fi, so your phone can’t hear the room. Connect it to the same Wi-Fi as your phone.",
   "parentCheckingOffline": "This phone isn’t on Wi-Fi. Turn its Wi-Fi on to get contact back.",
   "parentLostOffline": "This phone isn’t on Wi-Fi, so it can’t reach the phone there.",
-  "cameraSwitchFailed": "The camera didn’t change. Try again. If it still doesn’t, stop and start listening on the nursery phone."
+  "cameraSwitchFailed": "The camera didn’t change. Try again. If it still doesn’t, stop and start listening on the nursery phone.",
+  "withoutWifi": "Use without Wi-Fi",
+  "withoutWifiNursery": "This phone can connect straight to yours. It needs no internet and no mobile data.",
+  "withoutWifiAsksLocation": "Android will ask about location first. Allow it. Papoila never looks up where you are.",
+  "withoutWifiAsksNearby": "Android will ask about nearby devices first. Allow it, so that the phones can connect.",
+  "withoutWifiRange": "No Wi-Fi needed. This reaches less far than a router, so first listen from the room you’ll be in.",
+  "withoutWifiScan": "On the nursery phone, tap “Use without Wi-Fi”. Then point this phone at its code.",
+  "withoutWifiSayYes": "Say yes when this phone asks to connect",
+  "withoutWifiSayYesHelp": "The nursery phone is called {name}.",
+  "@withoutWifiSayYesHelp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "withoutWifiBothPhones": "No Wi-Fi there? Tap “Use without Wi-Fi” on the nursery phone, then here. Say yes if this phone asks to connect.",
+  "withoutWifiScanAgain": "No Wi-Fi there? Tap “Use without Wi-Fi” on the nursery phone, and scan its code.",
+  "troubleWifiOffTitle": "Wi-Fi is switched off on this phone",
+  "troubleWifiOffHelp": "Switch it on, even with no network around. Then come back here and try again.",
+  "troubleNotAllowedTitle": "This phone needs your permission to connect",
+  "troubleNotAllowedHelp": "Try again and allow it. If Settings opens, tap Permissions, then Location or Nearby devices.",
+  "troubleNetworkFailedTitle": "This phone couldn’t connect without Wi-Fi",
+  "troubleNetworkFailedHelp": "Try again. If that doesn’t help, use a hotspot.",
+  "troubleNotJoinedTitle": "The phones didn’t connect",
+  "troubleNotJoinedHelp": "Hold them close together and try again. Say yes when this phone asks to connect.",
+  "setupScanNotJoinedHelp": "Hold them close together and scan again. Say yes when this phone asks to connect.",
+  "nurseryNeverAnsweredOwn": "Your phone hasn’t answered yet. Tap “Use without Wi-Fi” there too.",
+  "nurseryStoppedAnsweringOwn": "Your phone stopped answering at {time}. It may be too far away.",
+  "@nurseryStoppedAnsweringOwn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentCheckingOwn": "The phones may be too far apart. Go a little closer to the room.",
+  "parentLostOwn": "The phones may be too far apart, or the one there may be off."
 }

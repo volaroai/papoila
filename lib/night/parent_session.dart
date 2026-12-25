@@ -26,6 +26,7 @@ class ParentSession extends ValueNotifier<ParentStatus>
     this.onStop,
     this.onSpotCrying,
     this.reachable = _yes,
+    this.ownNetwork = _no,
   }) : super(ParentStatus(at: clock.now(), sinceContact: null));
 
   final Host host;
@@ -40,6 +41,10 @@ class ParentSession extends ValueNotifier<ParentStatus>
   /// Whether this phone is on any network where it could find the nursery.
   final Future<bool> Function() reachable;
   static Future<bool> _yes() async => true;
+
+  /// Whether the phones do without a Wi-Fi, on the nursery phone's own network.
+  final bool Function() ownNetwork;
+  static bool _no() => false;
   bool _offline = false;
 
   /// Set once the test alarm was heard.
@@ -202,6 +207,7 @@ class ParentSession extends ValueNotifier<ParentStatus>
       listeningPhones: (beat['listening'] as int?) ?? 1,
       removed: link.problem == 'not_paired',
       offline: _offline,
+      ownNetwork: ownNetwork(),
       cameraStuck: nursery?.cameraStuck ?? false,
       nightLight: nursery?.light.on ?? false,
       nightLightLevel: nursery != null && nursery.canDim

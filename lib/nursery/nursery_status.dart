@@ -113,6 +113,7 @@ class NurseryStatus {
     this.lightProblem,
     this.cameraStuck = false,
     this.offline = false,
+    this.ownNetwork = false,
   });
 
   /// Older than this and it is lost. The parent phone rings at the same time.
@@ -151,6 +152,9 @@ class NurseryStatus {
 
   /// This phone is on no network where a parent phone could find it.
   final bool offline;
+
+  /// This phone makes its own network, because there is no Wi-Fi to use.
+  final bool ownNetwork;
 
   bool get screenIsLight => light?.source.isScreen ?? false;
 
@@ -208,6 +212,7 @@ class NurseryStatus {
     NurseryLight? Function()? light,
     FlashSupport? flash,
     bool? offline,
+    bool? ownNetwork,
   }) => NurseryStatus(
     device: device,
     soundAt: soundAt ?? this.soundAt,
@@ -222,5 +227,6 @@ class NurseryStatus {
     lightProblem: lightProblem,
     cameraStuck: cameraStuck,
     offline: offline ?? this.offline,
+    ownNetwork: ownNetwork ?? this.ownNetwork,
   );
 }

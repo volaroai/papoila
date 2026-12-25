@@ -88,6 +88,24 @@ void main() {
       await session.end();
     });
 
+    testWidgets('a lost network of their own counts like any other silence', (
+      tester,
+    ) async {
+      link = FakeParentLink(host);
+      session = ParentSession(host: host, link: link, ownNetwork: () => true);
+      await session.connect();
+      await session.begin(AlarmTimings.night);
+      link.arrive();
+      expect(session.value.ownNetwork, isTrue);
+      expect(shown(), ListeningState.listening);
+      await tester.pump(const Duration(seconds: 46));
+      expect(shown(), ListeningState.notListening);
+      expect(host.calls, isNot(contains('stop')), reason: 'still armed');
+      await tester.pump(const Duration(seconds: 139));
+      expect(session.value.alarmRinging, isTrue);
+      await session.end();
+    });
+
     testWidgets('makes no sound and arms no alarm until the night begins', (
       tester,
     ) async {

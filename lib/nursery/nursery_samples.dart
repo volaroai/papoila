@@ -31,6 +31,7 @@ Map<String, NurseryStatus> nurserySamples(NurseryDevice device, DateTime now) {
       parentAt: now.subtract(const Duration(seconds: 20)),
     ),
     'no_contact': listening.copyWith(parentAt: lostAt),
+    'own_network': listening.copyWith(parentAt: lostAt, ownNetwork: true),
     'offline': listening.copyWith(parentAt: lostAt, offline: true),
     'microphone_stopped': listening.copyWith(soundAt: lostAt),
     'unplugged': listening.copyWith(unplugged: () => unplugged),

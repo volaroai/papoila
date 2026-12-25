@@ -62,6 +62,33 @@ class FakeHost implements Host {
   @override
   Future<void> openWifi() async => calls.add('openWifi');
   @override
+  bool get canMakeNetwork => true;
+  NetworkQuestion? question;
+  NetworkAnswer networkAnswer = NetworkAnswer.ready;
+  @override
+  Future<NetworkQuestion?> networkQuestion() async => question;
+  @override
+  Future<NetworkAnswer> makeNetwork(
+    String name,
+    String password, {
+    required bool mayAsk,
+  }) async {
+    calls.add('makeNetwork $name${mayAsk ? '' : ' silently'}');
+    return networkAnswer;
+  }
+
+  @override
+  Future<(NetworkAnswer, String?)> joinNetwork(
+    String name,
+    String password,
+  ) async {
+    calls.add('joinNetwork $name');
+    return (networkAnswer, networkAnswer == .ready ? '192.168.49.1' : null);
+  }
+
+  @override
+  Future<void> leaveNetwork() async => calls.add('leaveNetwork');
+  @override
   Future<Map<String, dynamic>> battery() async => goodBeat;
   @override
   Future<String> phoneName() async => 'Test phone';

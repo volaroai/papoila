@@ -38,7 +38,11 @@ class NurseryWords {
       NurseryHealth.checking => text.nurseryChecking,
       NurseryHealth.noContact when status.offline => text.nurseryOffline,
       NurseryHealth.noContact => switch (status.parentAt) {
+        null when status.ownNetwork => text.nurseryNeverAnsweredOwn,
         null => text.nurseryNeverAnswered,
+        final at when status.ownNetwork => text.nurseryStoppedAnsweringOwn(
+          time(at),
+        ),
         final at => text.nurseryStoppedAnswering(time(at)),
       },
       NurseryHealth.microphoneStopped => text.nurseryMicrophoneStopped,

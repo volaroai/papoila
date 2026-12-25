@@ -27,7 +27,8 @@ a person always has to open the app on the nursery phone.
    system's protected storage: the Android Keystore or the
    iPhone Keychain.
 2. The nursery phone shows a QR code with its addresses, its public key and a
-   random code of 80 bits. The code lasts 10 minutes.
+   random code of 80 bits. The code lasts 10 minutes. Without a Wi-Fi it also
+   holds the network that the nursery phone made.
 3. The parent phone calls, and both run the handshake `Noise_XXpsk3`. The parent
    phone checks the nursery phone's key against the QR code. The nursery phone
    checks that the caller knows the code.
@@ -149,8 +150,11 @@ wrong and one thing to do, with a button where the system allows one.
   but not a proof, so the screen says "seem to be".
 - **Same network, no answer.** The code is gone, or the Wi-Fi keeps its guests
   apart, as in hotels. The app can't tell which.
-- **A phone's hotspot** counts as a Wi-Fi. It is suggested where there is none,
-  but had not been tried on real phones when this was written.
+- **No Wi-Fi anywhere.** The nursery phone can make a network of its own, and the
+  code then carries its name and password. See [without-wifi.md](without-wifi.md).
+- **A phone's hotspot** counts as a Wi-Fi. It is suggested where a phone can't
+  make its own network, but had not been tried on real phones when this was
+  written.
 
 A phone that can listen through the family's server is never told that it needs
-Wi-Fi to listen. Pairing always needs it.
+Wi-Fi to listen. Pairing always needs one, or the nursery phone's own network.

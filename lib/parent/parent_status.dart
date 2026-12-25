@@ -53,6 +53,7 @@ class ParentStatus {
     this.listeningPhones = 1,
     this.removed = false,
     this.offline = false,
+    this.ownNetwork = false,
     this.cameraStuck = false,
     this.whiteNoise = false,
     this.nightLight = false,
@@ -115,6 +116,10 @@ class ParentStatus {
 
   /// This phone is on no network that could lead to the nursery phone.
   final bool offline;
+
+  /// The phones are on the nursery phone's own network, which reaches less far
+  /// than a router.
+  final bool ownNetwork;
 
   /// The nursery phone could not change to its other camera.
   final bool cameraStuck;
@@ -182,6 +187,7 @@ class ParentStatus {
     int? listeningPhones,
     bool? removed,
     bool? offline,
+    bool? ownNetwork,
     bool? cameraStuck,
     bool? whiteNoise,
     bool? nightLight,
@@ -211,6 +217,7 @@ class ParentStatus {
     listeningPhones: listeningPhones ?? this.listeningPhones,
     removed: removed ?? this.removed,
     offline: offline ?? this.offline,
+    ownNetwork: ownNetwork ?? this.ownNetwork,
     cameraStuck: cameraStuck ?? this.cameraStuck,
     whiteNoise: whiteNoise ?? this.whiteNoise,
     nightLight: nightLight ?? this.nightLight,

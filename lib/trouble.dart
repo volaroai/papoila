@@ -4,6 +4,18 @@ enum Trouble {
   /// This phone is on no Wi-Fi, so the other phone can't find it.
   noWifi,
 
+  /// The phone's Wi-Fi is switched off, which its own network needs as well.
+  wifiOff,
+
+  /// This phone may not make a network of its own, because the person said no.
+  networkNotAllowed,
+
+  /// This phone tried to make a network of its own, and couldn't.
+  networkFailed,
+
+  /// This parent phone didn't get onto the nursery phone's own network.
+  notJoined,
+
   /// The microphone or the camera could not be opened. Usually another app, or
   /// a call, is using it.
   capture,

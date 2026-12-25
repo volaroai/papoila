@@ -34,6 +34,7 @@ class NurseryScreen extends StatefulWidget {
     required this.onCameraSide,
     this.onPhones,
     this.onWifi,
+    this.onOwnNetwork,
     this.now = DateTime.now,
   });
 
@@ -50,6 +51,9 @@ class NurseryScreen extends StatefulWidget {
 
   /// Opens the system's Wi-Fi settings. Null leaves the button out.
   final Future<void> Function()? onWifi;
+
+  /// Makes this phone's own network. Null on a phone that can't.
+  final VoidCallback? onOwnNetwork;
   final DateTime Function() now;
 
   /// How long the screen stays bright after a touch.
@@ -123,6 +127,7 @@ class _NurseryScreenState extends State<NurseryScreen> {
           onCameraSide: widget.onCameraSide,
           onPhones: widget.onPhones,
           onWifi: widget.onWifi,
+          onOwnNetwork: widget.onOwnNetwork,
         ),
       );
     },
@@ -150,6 +155,7 @@ class _Night extends StatelessWidget {
     required this.onCameraSide,
     required this.onPhones,
     required this.onWifi,
+    required this.onOwnNetwork,
   });
 
   final NurseryStatus status;
@@ -164,6 +170,9 @@ class _Night extends StatelessWidget {
   final ValueChanged<CameraSide> onCameraSide;
   final VoidCallback? onPhones;
   final Future<void> Function()? onWifi;
+
+  /// Makes this phone's own network. Null on a phone that can't.
+  final VoidCallback? onOwnNetwork;
 
   @override
   Widget build(BuildContext context) {
@@ -250,6 +259,18 @@ class _Night extends StatelessWidget {
                     look: ButtonLook.main,
                     height: 56,
                     onPressed: () => orSaySo(context, open),
+                  ),
+                if (onOwnNetwork case final make?
+                    when !status.ownNetwork &&
+                        health == NurseryHealth.noContact)
+                  AppButton(
+                    icon: Icons.wifi_tethering_rounded,
+                    label: text.withoutWifi,
+                    look: status.offline
+                        ? ButtonLook.outlined
+                        : ButtonLook.main,
+                    height: 56,
+                    onPressed: make,
                   ),
                 if (status.camera == NurseryCamera.on)
                   AppButton(

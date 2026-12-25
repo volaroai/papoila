@@ -151,6 +151,17 @@ class _NightAppState extends State<NightApp> {
             _go.pop();
             unawaited(_attempt(role, step));
           },
+          onOwnNetwork: role == PhoneRole.nursery && _setup.ownNetwork != null
+              ? () {
+                  _go.pop();
+                  unawaited(
+                    _attempt(role, () async {
+                      await _setup.keeper.make();
+                      await step();
+                    }),
+                  );
+                }
+              : null,
         ),
       ),
     ),
@@ -341,11 +352,29 @@ class _NightAppState extends State<NightApp> {
             onCameraSide: session.setCameraSide,
             onPhones: () => _openNightPhones(PhoneRole.nursery),
             onWifi: _setup.openWifi,
+            onOwnNetwork: _setup.ownNetwork == null ? null : _makeNetwork,
           ),
         ),
       ),
       (_) => false,
     );
+  }
+
+  /// During a night, which goes on whether this works or not.
+  Future<void> _makeNetwork() async {
+    if (_busy) return;
+    _busy = true;
+    try {
+      await _setup.keeper.make();
+    } catch (error) {
+      await _host.log('own_network_error', {'error': '$error'});
+      final context = _navigator.currentContext;
+      if (context != null && context.mounted) {
+        _messenger.currentState?.showTrouble(context, error);
+      }
+    } finally {
+      _busy = false;
+    }
   }
 
   Future<void> _beginParent() async {

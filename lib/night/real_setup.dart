@@ -18,6 +18,7 @@ import '../setup/model.dart';
 import '../setup/services.dart';
 import '../trouble.dart';
 import 'nursery_session.dart';
+import 'own_network_keeper.dart';
 import 'parent_session.dart';
 import 'settings.dart';
 
@@ -43,12 +44,22 @@ class RealSetupServices with RealWifi implements SetupServices {
   /// The night has begun. Leaving a setup screen no longer ends the session.
   bool started = false;
 
+  late final keeper = OwnNetworkKeeper(
+    host: host,
+    phones: phones,
+    settings: settings,
+  );
+
+  @override
+  OwnNetworkDesk? get ownNetwork => host.canMakeNetwork ? keeper : null;
+
   late final _nurseryFamily = NurseryFamily(
     host: host,
     phones: phones,
     settings: settings,
     link: () => nursery?.link,
     door: () => nursery?.door,
+    network: () => keeper.current,
   );
 
   @override
@@ -56,6 +67,12 @@ class RealSetupServices with RealWifi implements SetupServices {
 
   /// Ends whatever this phone was doing.
   Future<void> release() async {
+    await _hangUp();
+    await keeper.leave();
+  }
+
+  /// The same, but stays on the private network, if there is one.
+  Future<void> _hangUp() async {
     final running = [nursery?.stop(), parent?.end()].nonNulls.toList();
     nursery = null;
     parent = null;
@@ -126,10 +143,10 @@ class RealSetupServices with RealWifi implements SetupServices {
     PhonePermission.background => _fix(HostCheck.background),
   };
 
-  /// Whether the other phone can be reached at all: over a Wi-Fi, or through
-  /// the family's server.
+  /// Whether the other phone can be reached at all: over a Wi-Fi, through the
+  /// family's server, or on the nursery phone's own network.
   Future<bool> _reachable({required bool outside}) async =>
-      outside || await wifiAddress() != null;
+      outside || keeper.inUse || await wifiAddress() != null;
 
   Future<void> _fix(HostCheck check) async {
     final failing = (await host.checks()).failing(check).firstOrNull;
@@ -138,7 +155,8 @@ class RealSetupServices with RealWifi implements SetupServices {
 
   /// Starts listening in the nursery, for the phones that are paired.
   Future<NurserySession> startNursery() async {
-    await release();
+    await _hangUp();
+    await _makeNetworkAgain();
     // Said at once, because nobody could hear this phone.
     if (!await _reachable(outside: phones.server != null)) {
       throw const TroubleException(Trouble.noWifi);
@@ -155,7 +173,8 @@ class RealSetupServices with RealWifi implements SetupServices {
       boost: await settings.nightBoost(),
       onCameraSwitched: settings.saveCamera,
       onNightBoost: settings.saveNightBoost,
-      onHeardBy: _saw,
+      onHeardBy: (key, at) => unawaited(_heardBy(key, at)),
+      network: host.canMakeNetwork ? phones.ownNetwork : null,
       onManage: _nurseryFamily.serve,
       ticketFor: (phone) => switch (phones.server) {
         final server? => names.ticket(server, phone),
@@ -171,10 +190,30 @@ class RealSetupServices with RealWifi implements SetupServices {
         nurseryKey: phoneKeyText(key.public),
       ),
       reachable: () => _reachable(outside: phones.server != null),
+      ownNetwork: () => keeper.inUse,
     );
     nursery = session;
     await session.start();
     return session;
+  }
+
+  /// On the second night without a Wi-Fi, nobody has to ask for it again.
+  Future<void> _makeNetworkAgain() async {
+    if (keeper.inUse || !host.canMakeNetwork) return;
+    if (!await settings.withoutWifi()) return;
+    try {
+      await keeper.make(mayAsk: false);
+    } catch (error) {
+      await host.log('own_network_error', {'error': '$error'});
+      // Something else may lead to this phone. If not, the caller says so.
+      if (await wifiAddress() == null && phones.server == null) rethrow;
+    }
+  }
+
+  Future<void> _heardBy(String key, String? at) async {
+    _saw(key);
+    if (at == null) return;
+    await keeper.reached(overOwn: (await ownNetworkAddresses()).contains(at));
   }
 
   void _saw(String key) => unawaited(settings.saveSeenAt(key, DateTime.now()));
@@ -224,8 +263,31 @@ class RealSetupServices with RealWifi implements SetupServices {
         PairingInvitation(code: normalizeCode(code), addresses: [address]),
       );
 
+  @override
+  String? networkIn(String scanned) => host.canMakeNetwork
+      ? PairingInvitation.parse(scanned)?.network?.name
+      : null;
+
   Future<ScanOutcome> _pair(PairingInvitation invitation) async {
     await release();
+    if (invitation.network case final network? when host.canMakeNetwork) {
+      try {
+        await keeper.joinTo(network);
+      } on TroubleException catch (error) {
+        return ScanRejected(
+          error.trouble == Trouble.wifiOff
+              ? ScanRejection.wifiOff
+              : ScanRejection.notJoined,
+        );
+      }
+      final outcome = await _pairWhereWeAre(invitation);
+      if (outcome is! ScanPaired) await keeper.leave();
+      return outcome;
+    }
+    return _pairWhereWeAre(invitation);
+  }
+
+  Future<ScanOutcome> _pairWhereWeAre(PairingInvitation invitation) async {
     if (await wifiAddress() == null) {
       return const ScanRejected(ScanRejection.noWifi);
     }
@@ -234,7 +296,7 @@ class RealSetupServices with RealWifi implements SetupServices {
     try {
       final SecureLink link;
       (address, link) = await callNursery(
-        Stream.fromIterable(invitation.addresses),
+        Stream.fromIterable({?keeper.nursery, ...invitation.addresses}),
         (address) async => SecureLink.call(
           address,
           key: await phones.key(),
@@ -269,8 +331,11 @@ class RealSetupServices with RealWifi implements SetupServices {
             : ScanRejection.otherNetwork,
       );
     }
-    await settings.saveNurseryAddress(address);
-    await phones.add(PhoneRole.parent, phone);
+    if (!keeper.inUse) {
+      await settings.saveNurseryAddress(address);
+      await settings.saveWithoutWifi(false);
+    }
+    await phones.add(PhoneRole.parent, phone, network: invitation.network);
     await connectParent();
     return ScanPaired(
       PairedPhone(name: phone.name, trust: PairingTrust.verified),
@@ -289,12 +354,12 @@ class RealSetupServices with RealWifi implements SetupServices {
 
   /// Contacts the nursery, silently and with no alarm armed yet.
   Future<ParentSession> connectParent() async {
-    await release();
+    await _hangUp();
     final phone = phones.others.single;
     final finder = NurseryFinder(
       host: host,
       nurseryKey: phone.key,
-      last: await settings.nurseryAddress(),
+      last: keeper.nursery ?? await settings.nurseryAddress(),
       canCallOutside: () => phones.ticket != null,
     );
     final session = ParentSession(
@@ -306,19 +371,43 @@ class RealSetupServices with RealWifi implements SetupServices {
         places: finder.places,
         onReached: (place) {
           _saw(phone.key);
-          if (place == finder.last || place == outsidePlace) return;
+          if (place == outsidePlace) return;
+          final overOwn = keeper.isOwn(place);
+          unawaited(keeper.reached(overOwn: overOwn));
+          if (place == finder.last) return;
           finder.last = place;
-          unawaited(settings.saveNurseryAddress(place));
+          if (!overOwn) unawaited(settings.saveNurseryAddress(place));
         },
+        onNetwork: (network) => unawaited(phones.setNetwork(network)),
         outside: () => ServerLine.dial(phones.ticket!),
         onTicket: (ticket) => unawaited(phones.setTicket(ticket)),
       )..spotCrying = await settings.spotCrying(),
       onSpotCrying: settings.saveSpotCrying,
       reachable: () => _reachable(outside: phones.ticket != null),
+      ownNetwork: () => keeper.inUse,
     );
     parent = session;
+    keeper.onJoined = () => finder.last = keeper.nursery ?? finder.last;
     await session.connect();
+    unawaited(_joinAgain(session));
     return session;
+  }
+
+  /// On the second night without a Wi-Fi, nobody has to ask for it again. If
+  /// this phone is on some Wi-Fi, that may be home, which gets a chance first.
+  Future<void> _joinAgain(ParentSession session) async {
+    try {
+      if (keeper.inUse || !keeper.canJoin) return;
+      if (!await settings.withoutWifi()) return;
+      if (await wifiAddress() != null) {
+        await Future<void>.delayed(const Duration(seconds: 8));
+      }
+      if (parent != session || session.inContact || keeper.inUse) return;
+      await keeper.join();
+    } catch (error) {
+      // The check on screen shows that there is no contact, and what to do.
+      await host.log('own_network_error', {'error': '$error'});
+    }
   }
 
   @override
@@ -391,6 +480,7 @@ class RealSetupServices with RealWifi implements SetupServices {
       phones: phones,
       settings: settings,
       onLeft: onLeft,
+      nurseryAddress: () => keeper.nursery,
     ),
   };
 }

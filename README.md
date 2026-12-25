@@ -82,7 +82,8 @@ someone starts it by hand.
 ## Help
 
 Running a night on your own phones is the most useful thing you can do.
-[CONTRIBUTING.md](CONTRIBUTING.md) says how, and what every change must respect.
+[CONTRIBUTING.md](CONTRIBUTING.md) says how, who decides, and what every change
+must respect.
 
 ## Licence
 

@@ -10,6 +10,9 @@ thing is often not code.
   versions. Keep using the baby monitor you trust.
 - **Read the words** in French or Portuguese. No native speaker has checked them.
 - **Report a bug** as an issue. Security problems go [another way](SECURITY.md).
+- **Suggest an idea** as an issue, starting with the problem it solves.
+
+Please be kind to each other. The [code of conduct](CODE_OF_CONDUCT.md) is short.
 
 ## Everything here is public
 
@@ -27,9 +30,14 @@ The model of a phone is fine when it matters to a bug.
 
 ## Code
 
-For anything larger than a fix, open an issue first, so that we agree before you
-spend your evening on it. The [README](README.md#develop) says how to run the app
-and where things are.
+1. **Talk first about anything larger than a fix.** Open an issue, so that we
+   agree before you spend your evening on it. Small fixes can come straight away.
+2. **Fork the repository** and make a branch in your fork. The
+   [README](README.md#develop) says how to run the app and where things are.
+3. **Keep it to one change**, and add a test if the behaviour changes.
+4. **Run the checks** below and [sign your commits off](#sign-your-commits-off).
+5. **Open a pull request** to `main`. A draft is welcome if you want an early
+   opinion.
 
 ```sh
 flutter pub get
@@ -42,6 +50,46 @@ check. The tests compare pictures of the screens. If you changed one on purpose,
 run `flutter test --update-goldens` on Linux and look at the new pictures.
 
 GitHub does not run the tests on its own yet, so please run them yourself.
+
+You may use AI tools, as this project does. Say so in the pull request, and send
+only what you have read, understood and tested yourself.
+
+## Who decides
+
+| Who | Can |
+| --- | --- |
+| Anyone | Open issues, review and comment, and send pull requests from a fork |
+| Reviewers | Also sort issues and review by request. There are none yet. People who have helped well for a while are invited |
+| The maintainer | Accept or decline, merge, and release |
+
+The maintainer is named in [CODEOWNERS](.github/CODEOWNERS), and for now is the
+only one who merges. Every change to `main` goes through a pull request, the
+maintainer's own too. We squash each one into a single commit.
+
+This is a spare-time project, so an answer can take a while. After two weeks of
+silence, a friendly reminder is fine. A "no" is about the change and not about
+you, and it comes with the reason. As the licence says, you may always go your
+own way in a fork.
+
+## Changes that need extra care
+
+A mistake in these can leave a parent asleep, or let a stranger listen:
+
+- **Alarms and lost contact:** `lib/link.dart`, `lib/night/`, and the services
+  and alarms in `android/` and `ios/`
+- **Pairing, encryption and the server:** `lib/pairing/`, `lib/outside/`, `server/`
+
+Open an issue before you start, and keep the change free of anything else. It is
+merged only after:
+
+1. it has tests for what happens when things go wrong;
+2. someone has tried it on two real phones, with the matching steps of the
+   [overnight test](docs/overnight-test.md), and wrote down the result;
+3. for pairing, encryption and the server, the pull request says what an attacker
+   could try, and [docs/pairing.md](docs/pairing.md) or
+   [docs/outside-home.md](docs/outside-home.md) still tells the truth.
+
+No two phones? Send it anyway and say so. It waits until somebody has tried it.
 
 ## Rules that keep a night safe
 

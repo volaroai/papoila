@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="monitoring">Vigilância</string>
+    <string name="alarm">Alarme</string>
+    <string name="parent_on">Este telemóvel está a vigiar a ligação</string>
+    <string name="nursery_on">O telemóvel do quarto está ligado</string>
+    <string name="open_to_see">Abre a app para ver se há contacto.</string>
+    <string name="alarm_title">O quarto não está a ser ouvido</string>
+    <string name="alarm_text">Vai ver o bebé e depois toca para silenciar.</string>
+    <string name="not_listening">Não está a ouvir</string>
+    <string name="silence">Silenciar</string>
+    <string name="unheard_since">Não estás a ouvir o teu bebé. Sem contacto desde as %1$s.</string>
+    <string name="unheard">Não estás a ouvir o teu bebé.</string>
+    <string name="go_to_nursery">Vai ao quarto do bebé</string>
+    <string name="going">Vou já, desliga o som</string>
+</resources>

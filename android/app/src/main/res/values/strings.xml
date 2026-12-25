@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Papoila</string>
+    <string name="monitoring">Monitoring</string>
+    <string name="alarm">Alarm</string>
+    <string name="parent_on">This phone is watching the connection</string>
+    <string name="nursery_on">Nursery phone is on</string>
+    <string name="open_to_see">Open the app to see if there is contact.</string>
+    <string name="alarm_title">Not listening to the nursery</string>
+    <string name="alarm_text">Check on your baby, then tap to silence.</string>
+    <string name="not_listening">Not listening</string>
+    <string name="silence">Silence</string>
+    <string name="unheard_since">You can’t hear your baby. No contact since %1$s.</string>
+    <string name="unheard">You can’t hear your baby.</string>
+    <string name="go_to_nursery">Go to the nursery</string>
+    <string name="going">I’m going, stop the sound</string>
+</resources>

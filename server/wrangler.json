@@ -1,0 +1,11 @@
+{
+  "name": "baby-monitor",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "no_bundle": true,
+  "durable_objects": {
+    "bindings": [{ "name": "FAMILY", "class_name": "Family" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Family"] }],
+  "vars": { "RELAY_GB_A_MONTH": "500" }
+}

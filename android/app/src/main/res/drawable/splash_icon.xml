@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn by icon/make_icons.js. Change it there. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M0,36A36,36 0 1 1 72,36A36,36 0 1 1 0,36Z" />
+    <path
+        android:fillColor="#FFF0998C"
+        android:pathData="M55.357,18.642A26,26 0 1 1 16.643,18.642A19.5,19.5 0 1 0 55.357,18.642Z" />
+    <path
+        android:fillColor="#FFFBE3DE"
+        android:pathData="M21,21A15,15 0 1 1 51,21A15,15 0 1 1 21,21Z" />
+</vector>

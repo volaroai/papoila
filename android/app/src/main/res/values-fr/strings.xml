@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="monitoring">Surveillance</string>
+    <string name="alarm">Alarme</string>
+    <string name="parent_on">Ce téléphone surveille la connexion</string>
+    <string name="nursery_on">Le téléphone de la chambre est actif</string>
+    <string name="open_to_see">Ouvrez l’app pour voir s’il y a contact.</string>
+    <string name="alarm_title">La chambre n’est plus écoutée</string>
+    <string name="alarm_text">Allez voir votre bébé, puis touchez pour couper le son.</string>
+    <string name="not_listening">Pas d’écoute</string>
+    <string name="silence">Couper le son</string>
+    <string name="unheard_since">Vous n’entendez pas votre bébé. Pas de contact depuis %1$s.</string>
+    <string name="unheard">Vous n’entendez pas votre bébé.</string>
+    <string name="go_to_nursery">Allez dans la chambre</string>
+    <string name="going">J’y vais, couper le son</string>
+</resources>

@@ -1,0 +1,69 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../light.dart';
+
+/// Choices and small facts. What must stay secret is in `PairedPhones`.
+class Settings {
+  final _store = SharedPreferencesAsync();
+
+  /// True once. What an earlier version kept is of no use any more.
+  Future<bool> isNewInstallation() async {
+    if (await _store.getBool('installed') ?? false) return false;
+    for (final old in const ['role', 'code', 'address']) {
+      await _store.remove(old);
+    }
+    await _store.setBool('installed', true);
+    return true;
+  }
+
+  /// Whether the tour was finished or skipped on this phone.
+  Future<bool> tourSeen() async => await _store.getBool('tourSeen') ?? false;
+
+  Future<void> saveTourSeen() => _store.setBool('tourSeen', true);
+
+  /// Where the nursery phone was the last time.
+  Future<String?> nurseryAddress() => _store.getString('nurseryAddress');
+
+  Future<void> saveNurseryAddress(String address) =>
+      _store.setString('nurseryAddress', address);
+
+  /// When the phone with this key last connected to this one.
+  Future<DateTime?> seenAt(String key) async {
+    final at = await _store.getInt('seen.$key');
+    return at == null ? null : DateTime.fromMillisecondsSinceEpoch(at);
+  }
+
+  Future<void> saveSeenAt(String key, DateTime at) =>
+      _store.setInt('seen.$key', at.millisecondsSinceEpoch);
+
+  Future<void> forgetSeen(String key) => _store.remove('seen.$key');
+
+  /// The rear camera has the better sensor for a dark room.
+  Future<CameraChoice> camera() async =>
+      await _store.getString('camera') == CameraChoice.front.name
+      ? CameraChoice.front
+      : CameraChoice.rear;
+
+  Future<void> saveCamera(CameraChoice camera) =>
+      _store.setString('camera', camera.name);
+
+  /// Whether a dark picture is brightened. Off until a parent asks for it.
+  Future<bool> nightBoost() async =>
+      await _store.getBool('nightBoost') ?? false;
+
+  Future<void> saveNightBoost(bool on) => _store.setBool('nightBoost', on);
+
+  /// Whether the parent wants to know when it sounds like crying.
+  Future<bool> spotCrying() async => await _store.getBool('spotCrying') ?? true;
+
+  Future<void> saveSpotCrying(bool on) => _store.setBool('spotCrying', on);
+
+  /// When the parent last heard the test alarm and called it loud enough.
+  Future<DateTime?> alarmHeardAt() async {
+    final at = await _store.getInt('alarmHeardAt');
+    return at == null ? null : DateTime.fromMillisecondsSinceEpoch(at);
+  }
+
+  Future<void> saveAlarmHeardAt(DateTime at) =>
+      _store.setInt('alarmHeardAt', at.millisecondsSinceEpoch);
+}

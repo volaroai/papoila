@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The state colours of lib/ui/theme.dart, for what Android draws itself. -->
+<resources>
+    <color name="night_card">#FF1E0F12</color>
+    <color name="listening">#FFF0998C</color>
+    <color name="loud">#FFFF5E4D</color>
+    <color name="lost_contact">#FFFFD92E</color>
+    <color name="lost_contact_ink">#FF1A1400</color>
+
+    <style name="AlarmTheme" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">@color/lost_contact</item>
+    </style>
+</resources>

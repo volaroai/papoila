@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn by icon/make_icons.js. Change it there. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M19.784,4.954A10.5,10.5 0 1 1 4.216,4.954A7.875,7.875 0 1 0 19.784,4.954Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M6.346,6.144A5.654,5.654 0 1 1 17.654,6.144A5.654,5.654 0 1 1 6.346,6.144Z" />
+</vector>

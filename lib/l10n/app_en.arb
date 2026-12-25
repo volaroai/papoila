@@ -1,0 +1,930 @@
+{
+  "@@locale": "en",
+  "stateListening": "Listening",
+  "appName": "Papoila",
+  "stateLoud": "Loud in the room",
+  "stateChecking": "Checking",
+  "stateNotListening": "Not listening",
+  "durationSeconds": "{count, plural, =1{1 second} other{{count} seconds}}",
+  "@durationSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@durationHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "parentRoomQuiet": "Room is quiet",
+  "parentHeardAgo": "Heard {seconds} s ago",
+  "@parentHeardAgo": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "parentSoundOnly": "Sound only",
+  "parentLoudFor": "For {duration} now",
+  "@parentLoudFor": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "parentConnectionGood": "The connection is good.",
+  "parentRoomAtTime": "{room}, {time}",
+  "@parentRoomAtTime": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentNoContactFor": "No contact for {duration}",
+  "@parentNoContactFor": {
+    "description": "Say contact, never sound: a quiet baby is not a lost link.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "parentAlarmIn": "Alarm sounds in",
+  "parentSecondsShort": "{seconds} s",
+  "@parentSecondsShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "parentCheckingHelp": "Trying to reach the nursery again. You don’t need to do anything yet.",
+  "parentLostSince": "You can’t hear your baby. No contact since {time}.",
+  "@parentLostSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentLostNever": "You can’t hear your baby. There has been no contact yet.",
+  "parentLostGo": "Go to the nursery",
+  "parentLostUnplugged": "The phone there stopped answering. It was unplugged, with {percent}% battery left.",
+  "@parentLostUnplugged": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "parentLostCharging": "The phone there stopped answering. It was charging, at {percent}%.",
+  "@parentLostCharging": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "parentLostUnknown": "The phone there is not answering.",
+  "parentSilence": "I’m going, stop the sound",
+  "parentSoundOff": "The alarm sound is off",
+  "parentReconnect": "Try to reconnect",
+  "parentLook": "Look",
+  "parentStopLooking": "Stop looking",
+  "parentCameraOff": "Camera off",
+  "parentTalk": "Hold to talk",
+  "parentTalking": "Talking",
+  "parentWhiteNoise": "White noise",
+  "parentStop": "Hold to stop",
+  "parentHush": "Hush alert for 5 minutes",
+  "parentHushedUntil": "Alert hushed until {time}",
+  "@parentHushedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentCharging": "Charging",
+  "parentUnplugged": "Unplugged",
+  "parentBatteryUnknown": "Battery",
+  "parentUnknown": "Unknown",
+  "parentPercent": "{percent}%",
+  "@parentPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "parentHomeWifi": "Home Wi-Fi",
+  "parentInternet": "Internet",
+  "parentConnection": "Connection",
+  "parentSignalStrong": "Strong",
+  "parentSignalWeak": "Weak",
+  "parentAlarmReady": "Alarm ready",
+  "parentAlarmOff": "Alarm is off",
+  "parentAlarmTested": "Tested {time}",
+  "@parentAlarmTested": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentAlarmUntested": "Not tested",
+  "parentAlarmCheck": "Check settings",
+  "parentLive": "Live {time}",
+  "@parentLive": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentNightBoost": "Brighten picture",
+  "parentNightBoostTooWarm": "The picture is no longer brightened, because the nursery phone is too warm.",
+  "parentLightScreen": "Screen",
+  "parentNightLight": "Night light in the room",
+  "parentPictureWaiting": "Waiting for the picture",
+  "parentPictureStopped": "The picture stopped",
+  "parentPictureSoundOn": "You can still hear the room.",
+  "parentUnpluggedTitle": "Plug in the nursery phone",
+  "parentUnpluggedAt": "It came unplugged at {time}.",
+  "@parentUnpluggedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentUnpluggedPercent": "It is running on battery, at {percent}%.",
+  "@parentUnpluggedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "parentUnpluggedLeft": "The battery lasts about {duration} more, then you lose sound.",
+  "@parentUnpluggedLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "parentUnpluggedRunsOut": "When the battery runs out, you lose sound.",
+  "parentUnpluggedDismiss": "OK, remind me in {duration}",
+  "@parentUnpluggedDismiss": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "parentCameraTitle": "The camera stopped",
+  "parentCameraText": "You can still hear your baby. To see again, stop and start listening on the nursery phone.",
+  "parentCameraDismiss": "OK, sound is enough",
+  "parentLockQuietCharging": "Quiet. Nursery phone charging.",
+  "parentLockQuietUnplugged": "Quiet. Nursery phone unplugged.",
+  "parentLockLoudSince": "Since {time}. The connection is good.",
+  "@parentLockLoudSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentLockChecking": "No contact since {time}. An alarm sounds if it doesn’t come back.",
+  "@parentLockChecking": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentLockLost": "No contact since {time}. Go to the nursery.",
+  "@parentLockLost": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentLockLostNever": "No contact yet. Go to the nursery.",
+  "morningAllNight": "Heard all night",
+  "morningExcept": "Heard all night, except {duration}",
+  "@morningExcept": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "morningNotHeard": "Not heard for {duration}",
+  "@morningNotHeard": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "morningListening": "listening",
+  "morningLoudTimes": "{count, plural, =0{Quiet all night} =1{Loud once} =2{Loud twice} other{Loud {count} times}}",
+  "@morningLoudTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "morningQuietText": "No loud noise in the room.",
+  "morningNoLoudHeard": "No loud noise heard",
+  "morningNoLoudHeardText": "But nobody was listening for {duration}.",
+  "@morningNoLoudHeardText": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "morningLoudOne": "It lasted {duration}, at {time}.",
+  "@morningLoudOne": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "morningLoudLongest": "The longest was {duration}, at {time}.",
+  "@morningLoudLongest": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "morningGapsNone": "No gaps",
+  "morningGapsNoneText": "Contact with the nursery held all night.",
+  "morningGapOne": "One gap at {time}",
+  "@morningGapOne": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "morningGapOneText": "Contact dropped for {duration} and came back.",
+  "@morningGapOneText": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "morningGapMany": "{count} gaps",
+  "@morningGapMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "morningGapManyText": "The longest was {duration}, at {time}.",
+  "@morningGapManyText": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "morningRing": "The night as a ring, from {start} to {end}",
+  "@morningRing": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "morningDone": "Done",
+  "setupSampleBanner": "Preview. Nothing here is real yet.",
+  "setupTryAgain": "Try again",
+  "setupContinueLabel": "Continue",
+  "setupCancel": "Cancel",
+  "setupRoleTitle": "Where will this phone spend the night?",
+  "setupRoleNursery": "In the nursery",
+  "setupRoleNurseryDetail": "It hears and sees the baby.",
+  "setupRoleParent": "With me",
+  "setupRoleParentDetail": "It lets me listen, and wakes me.",
+  "setupRoleFootnote": "No account needed. You can swap later.",
+  "setupOpenSettings": "Open Settings",
+  "setupSkipCamera": "Skip the camera",
+  "setupSkipThis": "Skip this",
+  "setupAllowed": "Allowed",
+  "setupNotAllowed": "Not allowed yet",
+  "setupCodeHowTo": "Open the app on your phone, choose “With me”, and point it here.",
+  "setupCodeLabel": "Pairing code",
+  "setupCodeLoading": "Making a code",
+  "setupStartListening": "Start listening",
+  "setupDone": "Done",
+  "setupScanTitle": "Point at the code",
+  "setupScanChecking": "Checking the code",
+  "setupScanSample": "Pretend to scan the code",
+  "setupScanCameraNeeded": "The camera is needed to read the code.",
+  "setupCheckRunning": "Checking everything for tonight",
+  "setupCheckReady": "Ready for tonight",
+  "setupCheckPending": "Checking",
+  "setupFixIt": "Fix it",
+  "setupSoundTestAlarm": "Sound the test alarm",
+  "setupStart": "Start listening",
+  "setupCannotStart": "Fix this first to start",
+  "setupTestOnly": "This is only a test",
+  "setupTestStarting": "Get ready",
+  "setupTestHeard": "Did you hear it?",
+  "setupTestFailed": "It didn’t ring",
+  "setupTestExplain": "If we lose contact with the nursery, your phone turns yellow and sounds like this.",
+  "setupTestExplainSample": "This preview makes no sound. The real test rings the same alarm as a lost contact.",
+  "setupTestFailedExplain": "Your phone refused to sound the alarm, so it couldn’t wake you tonight. Try again. If it stays silent, restart the phone and test it once more.",
+  "setupTestAdvice": "Try it from your bed, with the phone where it will spend the night.",
+  "setupTestAtMaximum": "It’s as loud as this phone goes. Move the phone closer to your bed.",
+  "setupTestYes": "Yes, loud enough",
+  "setupTestLouder": "Too quiet, make it louder",
+  "setupTestNotHeard": "I still can’t hear it",
+  "setupBackToCheck": "Back to tonight’s check",
+  "setupFamilyTitle": "Who can listen",
+  "setupFamilyNursery": "In the nursery",
+  "setupFamilyFailed": "Couldn’t load the list of phones. Go back and open it again.",
+  "setupFamilyThisPhoneListening": "This phone, listening",
+  "setupFamilyThisPhone": "This phone",
+  "setupFamilyListening": "Listening now",
+  "setupFamilyNeverUsed": "Not used yet",
+  "setupFamilyUsedToday": "Last used today",
+  "setupFamilyUsedYesterday": "Last used yesterday",
+  "setupFamilyConnected": "Connected",
+  "setupFamilyNoContact": "No contact",
+  "setupFamilyRemoving": "Removing. It still has access",
+  "setupFamilyRemoveFailed": "Couldn’t remove it. It still has access. Try again.",
+  "setupRemove": "Remove",
+  "setupPairAnother": "Add another phone",
+  "setupCheckAlarmTested": "Heard at {time}",
+  "@setupCheckAlarmTested": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "setupFamilyUsedOn": "Last used {date}",
+  "@setupFamilyUsedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setupFamilyCharging": "Charging, {percent}%",
+  "@setupFamilyCharging": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "setupFamilyOnBattery": "On battery, {percent}%",
+  "@setupFamilyOnBattery": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "setupRemoveLabel": "Remove {name}",
+  "@setupRemoveLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setupRemoveQuestion": "Remove {name}?",
+  "@setupRemoveQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setupPermissionsTitleNursery": "Let this phone hear the baby",
+  "setupPermissionsTitleParent": "Let this phone wake you",
+  "setupPermissionsReadyNursery": "This phone can hear the baby",
+  "setupPermissionsReadyParent": "This phone can wake you",
+  "setupPermissionNameMicrophone": "Microphone",
+  "setupPermissionNameCamera": "Camera",
+  "setupPermissionNameNotifications": "Notifications",
+  "setupPermissionNameAlarms": "Alarms",
+  "setupPermissionNameBackground": "Run all night",
+  "setupPermissionReasonMicrophone": "To hear the room.",
+  "setupPermissionReasonCamera": "To see the cot. Without it, you can still listen.",
+  "setupPermissionReasonNotifications": "To show a warning on the lock screen.",
+  "setupPermissionReasonAlarms": "To ring even when the phone is silent.",
+  "setupPermissionReasonBackground": "To keep listening with the screen off.",
+  "setupPermissionAllowMicrophone": "Allow the microphone",
+  "setupPermissionAllowCamera": "Allow the camera",
+  "setupPermissionAllowNotifications": "Allow notifications",
+  "setupPermissionAllowAlarms": "Allow alarms",
+  "setupPermissionAllowBackground": "Allow it to run all night",
+  "setupPermissionRefusedMicrophone": "The microphone is turned off for this app. Turn it on in Settings, under Permissions.",
+  "setupPermissionRefusedCamera": "The camera is turned off for this app. Turn it on in Settings, under Permissions.",
+  "setupPermissionRefusedNotifications": "Notifications are turned off for this app. Turn them on in Settings.",
+  "setupPermissionRefusedAlarms": "Alarms are turned off for this app. Turn them on in Settings.",
+  "setupPermissionRefusedBackground": "The phone may stop this app at night. Change it in Settings.",
+  "setupCodeTitle": "Scan this with your own phone",
+  "setupCodeTitleOtherPhone": "Scan this with the other phone",
+  "setupCodeNoteSample": "This is a sample code. It doesn’t connect or protect anything yet.",
+  "setupCodeNoteVerified": "This code works once. Every paired phone is listed under Who can listen.",
+  "setupCodeScannedTitleSample": "Sample code scanned",
+  "setupCodeScannedTitleVerified": "{name} can now listen",
+  "@setupCodeScannedTitleVerified": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCodeScannedDetailSample": "No keys were exchanged, so {name} isn’t really paired.",
+  "@setupCodeScannedDetailSample": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCodeScannedDetailVerified": "Not a phone you know? Go back, and it gets no access.",
+  "setupScanPairedTitleSample": "Sample code read",
+  "setupScanPairedTitleVerified": "Paired with {name}",
+  "@setupScanPairedTitleVerified": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setupScanPairedDetailSample": "Not really paired. Continue the preview",
+  "setupScanPairedDetailVerified": "Next, tonight’s check",
+  "setupScanRejectedNotOurs": "That isn’t a code from this app",
+  "setupScanRejectedExpired": "That code has expired",
+  "setupScanRejectedAlreadyUsed": "That code was already used",
+  "setupScanRejectedUnreachable": "The nursery phone didn’t answer",
+  "setupScanRejectedHelpNotOurs": "Look for the code on the nursery phone, or on a phone that already listens.",
+  "setupScanRejectedHelpExpired": "Show a new one on the nursery phone.",
+  "setupScanRejectedHelpUnreachable": "Check that the code is still on its screen, and that both phones are on the same Wi-Fi. Guest and hotel Wi-Fi often keeps phones apart. There, use the hotspot of one of the phones.",
+  "setupCheckToFix": "{count, plural, =1{One thing to fix before tonight} other{{count} things to fix before tonight}}",
+  "setupCheckNameCharger": "Charger",
+  "setupCheckNameMicrophone": "Microphone",
+  "setupCheckNameCamera": "Camera",
+  "setupCheckNameConnection": "Connection",
+  "setupCheckNameStaysOpen": "App stays open",
+  "setupCheckNameAlarm": "This phone’s alarm",
+  "setupCheckOkCharger": "Plugged in",
+  "setupCheckOkMicrophone": "Hears the room",
+  "setupCheckOkCamera": "Sees the cot",
+  "setupCheckOkConnection": "In contact",
+  "setupCheckOkStaysOpen": "Allowed all night",
+  "setupCheckOkAlarm": "Allowed, loud",
+  "setupProblemShortTurnedOff": "Turned off",
+  "setupProblemShortMicrophoneSilent": "Hears nothing",
+  "setupProblemShortNoContact": "No contact",
+  "setupProblemShortAlarmNotAllowed": "Not allowed",
+  "setupProblemShortAlarmTooQuiet": "Too quiet",
+  "setupProblemShortDoNotDisturb": "Do Not Disturb",
+  "setupProblemShortNoAnswer": "No answer",
+  "setupProblemShortUnplugged": "Unplugged",
+  "setupProblemShortMayClose": "Can be closed",
+  "setupProblemTitleMicrophoneOff": "Turn on the nursery microphone",
+  "setupProblemTitleMicrophoneSilent": "The nursery microphone hears nothing",
+  "setupProblemTitleNoContact": "No contact with the nursery phone",
+  "setupProblemTitleAlarmNotAllowed": "Let this phone sound the alarm",
+  "setupProblemTitleAlarmTooQuiet": "Turn up this phone’s alarm",
+  "setupProblemTitleDoNotDisturb": "Do Not Disturb would hide the alarm",
+  "setupProblemTitleNoAnswer": "Couldn’t check: {check}",
+  "@setupProblemTitleNoAnswer": {
+    "placeholders": {
+      "check": {
+        "type": "String"
+      }
+    }
+  },
+  "setupProblemTitleUnplugged": "Plug in the nursery phone",
+  "setupProblemTitleCameraOff": "The nursery camera is off",
+  "setupProblemTitleMayClose": "The nursery phone may close the app",
+  "setupProblemHelpMicrophoneOff": "Allow it on the nursery phone.",
+  "setupProblemHelpMicrophoneSilent": "Check that nothing covers it, and that no call is running there. If that doesn’t help, restart that phone.",
+  "setupProblemHelpNoContact": "On that phone, open this app and tap “Start listening”. Both phones must be on the same Wi-Fi.",
+  "setupProblemHelpAlarmNotAllowed": "Without it, nothing can wake you.",
+  "setupProblemHelpAlarmTooQuiet": "It may not wake you as it is.",
+  "setupProblemHelpDoNotDisturb": "Let alarms through, or turn it off.",
+  "setupProblemHelpNoAnswer": "Close the app on both phones and reopen it.",
+  "setupProblemHelpUnplugged": "It may not last the night.",
+  "setupProblemHelpUnpluggedAt": "At {percent}% it may not last the night.",
+  "@setupProblemHelpUnpluggedAt": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "setupProblemHelpCameraOff": "You can still listen.",
+  "setupProblemHelpMayClose": "On that phone, open its settings and let this app use the battery without limits.",
+  "setupStartAnywayUnplugged": "Start without the charger",
+  "setupStartAnywayCameraOff": "Start without the camera",
+  "setupStartAnywayAny": "Start anyway",
+  "setupFamilyIntroSample": "Made-up phones. No real phone has access yet.",
+  "setupFamilyIntroReal": "These phones can hear and see the nursery. Each has its own alarm: stopping one doesn’t stop the others.",
+  "setupRemoveConsequenceParent": "It stops hearing and seeing the nursery. To use it again, pair it again.",
+  "setupRemoveConsequenceNursery": "This phone can’t hear or see the nursery until you pair them again.",
+  "@setupCheckToFix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nurseryNoContact": "No contact",
+  "nurseryConnected": "Your phone hears this room",
+  "nurseryChecking": "Checking that your phone can hear the room",
+  "nurseryNeverAnswered": "Your phone hasn’t answered yet. Check the Wi-Fi on both phones.",
+  "nurseryStoppedAnswering": "Your phone stopped answering at {time}. Check the Wi-Fi on both phones.",
+  "@nurseryStoppedAnswering": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nurseryMicrophoneStopped": "The microphone on this phone stopped. Your phone can’t hear the room.",
+  "nurseryLeaveOpen": "Leave this app open.",
+  "nurseryLeaveOpenCamera": "Leave this app open. If you close it, iPhone turns the camera off.",
+  "nurseryScreenMayGoOff": "You can turn this screen off.",
+  "nurseryScreenIsLight": "If you turn this screen off, the light goes out.",
+  "nurseryPlugIn": "Plug in this phone",
+  "nurseryBatteryAt": "It came unplugged at {time}. The battery is at {percent}%.",
+  "@nurseryBatteryAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "nurseryBatteryHours": "It came unplugged at {time}. The battery lasts about {hours, plural, =1{1 hour} other{{hours} hours}} more.",
+  "@nurseryBatteryHours": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "nurseryBatteryMinutes": "It came unplugged at {time}. The battery lasts about {minutes} minutes more.",
+  "@nurseryBatteryMinutes": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "nurseryBatteryAlmostEmpty": "It came unplugged at {time}. The battery is almost empty.",
+  "@nurseryBatteryAlmostEmpty": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nurseryCameraStopped": "The camera stopped",
+  "nurseryHeardNotSeen": "Your phone can still hear the room, but can’t see it.",
+  "nurseryNotSeen": "Your phone can’t see the room.",
+  "nurseryCameraOn": "Turn the camera on",
+  "nurseryUseFrontCamera": "Switch to front camera",
+  "nurseryUseRearCamera": "Switch to rear camera",
+  "nurseryHoldToStop": "Hold to stop",
+  "nurseryMicrophoneAndCameraOn": "Microphone and camera are on",
+  "@nurseryMicrophoneAndCameraOn": {
+    "description": "Android notification title"
+  },
+  "nurseryMicrophoneOn": "Microphone is on",
+  "@nurseryMicrophoneOn": {
+    "description": "Android notification title"
+  },
+  "nurseryLight": "Light",
+  "nurseryLightIsOn": "Light is on",
+  "nurseryLightOff": "Off",
+  "nurseryLightRed": "Red",
+  "nurseryLightWhite": "White",
+  "nurseryLightFlash": "Flash",
+  "nurseryBrightness": "Brightness",
+  "parentDirect": "Direct link",
+  "setupCodeTyped": "Can’t scan? Type this instead:",
+  "setupScanType": "Type it instead",
+  "setupTypeTitle": "Type what is under the code",
+  "setupTypeAddress": "Address",
+  "setupTypeCode": "Pairing code",
+  "setupTypeConnect": "Connect",
+  "homeTitleNursery": "This phone is in the nursery",
+  "homeTitleParent": "This phone is with you",
+  "homeStartNursery": "Start listening",
+  "homeStartParent": "Tonight’s check",
+  "setupScanRejectedRefused": "The nursery phone didn’t accept that code",
+  "setupScanRejectedHelpRefused": "Each code works once, for 10 minutes. On the nursery phone, go back and show a new one.",
+  "setupProblemShortNotPaired": "Not paired",
+  "setupProblemTitleNotPaired": "The nursery phone doesn’t know this phone",
+  "setupProblemHelpNotPaired": "It may have been removed there. Scan a new code to pair the two again.",
+  "setupProblemShortOtherListening": "Full",
+  "setupProblemTitleOtherListening": "Four phones are already listening",
+  "setupProblemHelpOtherListening": "That is the most there can be. Stop one of them first.",
+  "homePairedPhones": "Paired phones",
+  "homeChangeRole": "Use it for something else",
+  "homeTestTools": "Test tools",
+  "homeNotReady": "This is a test version. Keep using whatever you rely on today to watch your child.",
+  "parentRoom": "Nursery",
+  "parentSwitchCamera": "Switch camera",
+  "nurseryLightWarm": "Warm",
+  "nurseryCameraRestart": "Stop and start again to bring it back.",
+  "lightTooWarm": "The light is off because the nursery phone is too warm.",
+  "lightLowBattery": "The light is off to save the nursery phone’s battery.",
+  "lightFailed": "The light didn’t change. Try again, or try it with the other camera.",
+  "languageTitle": "Language",
+  "languagePhone": "Same as the phone",
+  "toolsWarning": "A test tool, not a baby monitor. Do not rely on it to watch a child.",
+  "toolsNext": "For the next night you start",
+  "toolsNothing": "Nothing",
+  "toolsKill": "Kill app",
+  "toolsFreeze": "Freeze app",
+  "toolsBreak": "Break it on purpose",
+  "toolsIn": "In {duration}",
+  "@toolsIn": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "toolsQuick": "Quick timings",
+  "toolsQuickDetail": "The app rings after {app}, the backup alarm within {backup}. Leave this off for a real night.",
+  "@toolsQuickDetail": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "backup": {
+        "type": "String"
+      }
+    }
+  },
+  "toolsBackup": "Notification with the backup alarm",
+  "toolsBackupDetail": "Turn off to measure the iPhone system alarm alone.",
+  "toolsDrill": "Alarm drill with this phone only",
+  "toolsDrillText": "This phone only pretends to hear a nursery. Nobody is listening.",
+  "toolsDrillStop": "Stop the drill",
+  "toolsLog": "Night log",
+  "toolsReport": "Report",
+  "toolsNoReport": "This phone has no parent session yet.",
+  "toolsShare": "Share",
+  "toolsClear": "Clear",
+  "toolsClearAsk": "Delete the night log on this phone?",
+  "toolsPlannedKill": "Test planned: the app will be killed {duration} after you start.",
+  "@toolsPlannedKill": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "toolsPlannedFreeze": "Test planned: the app will freeze {duration} after you start.",
+  "@toolsPlannedFreeze": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "toolsPlannedQuick": "Quick timings are on for the next start.",
+  "toolsChecks": "Phone settings",
+  "toolsCheckNotifications": "Notifications",
+  "toolsCheckAlarms": "Alarms",
+  "toolsCheckBackground": "Runs all night",
+  "toolsCheckVolume": "Alarm volume",
+  "toolsCheckDisturb": "Do Not Disturb",
+  "parentSoundsLikeCrying": "Sounds like crying",
+  "parentCryOn": "Crying label: on",
+  "parentCryOff": "Crying label: off",
+  "parentCryNotWorking": "Crying label: not working",
+  "morningCryTimes": "{count, plural, =0{No crying noticed} =1{Sounded like crying once} =2{Sounded like crying twice} other{Sounded like crying {count} times}}",
+  "@morningCryTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "morningCryNoneText": "The app can miss crying, most of all when it is faint or under white noise.",
+  "morningCryOne": "It lasted {duration}, at {time}.",
+  "@morningCryOne": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "morningCryLongest": "The longest was {duration}, at {time}.",
+  "@morningCryLongest": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tourTake": "Take the tour",
+  "tourTitle": "Try a whole night in one minute",
+  "tourIntro": "One phone stays by the cot. The other stays with you. Here you play with both.",
+  "tourStart": "Start the tour",
+  "tourSkipSetup": "Skip, set up now",
+  "tourNotNow": "Not now",
+  "tourSkip": "Skip",
+  "tourShowMe": "Show me",
+  "tourNext": "Next",
+  "tourProgress": "Step {step} of {count}",
+  "@tourProgress": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tourYourPhone": "Your phone",
+  "tourPairTitle": "Slide your phone up to the code",
+  "tourPairText": "It’s on the phone by the cot. Scanning it is how the two pair.",
+  "tourPairHint": "Slide me up",
+  "tourPairedTitle": "Paired, and you only do it once",
+  "tourPairedText": "After this they find each other on your home Wi-Fi. No account needed.",
+  "tourCryTitle": "Wake the baby.\nJust this once",
+  "tourCryText": "Tap the cot a few times and watch your phone.",
+  "tourCryTarget": "Wake the baby",
+  "tourCryNoise": "A little noise",
+  "tourCriedTitle": "Loud, and it sounds like crying",
+  "tourCriedText": "Your lock screen shows it too. The app can miss crying, but you still hear the room.",
+  "tourLookTitle": "Did they settle?\nIt’s too dark to see",
+  "tourLookText": "Slide to light up the nursery from your bed.",
+  "tourLookedTitle": "Fast asleep again",
+  "tourLookedText": "The light is the nursery phone’s own screen or flash. Try the colours.",
+  "tourLostTitle": "Now switch off the nursery phone",
+  "tourLostText": "Tap it, and see what your phone does when contact drops.",
+  "tourLostTarget": "Switch off the nursery phone",
+  "tourCheckingTitle": "It tries to get contact back",
+  "tourCheckingText": "After {duration} without contact, the alarm sounds. Time runs faster here.",
+  "@tourCheckingText": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "tourKnowTitle": "You know when nobody is listening",
+  "tourKnowText": "On a real night your phone rings too. A backup alarm is set, in case the app stops.",
+  "tourSeeMorning": "See the morning",
+  "tourMorningTitle": "Good morning.\nThis was your night",
+  "tourMorningText": "You get one after every night, with the crying it noticed and any gap in contact.",
+  "tourNoHealth": "It gives you sound and picture. It doesn’t check breathing or health.",
+  "tourSetUp": "Set up your two phones",
+  "tourAgain": "Play the night again",
+  "setupCodeHowToOtherPhone": "On the other phone, open the app, choose “With me”, and point it here. Both must be on the home Wi-Fi.",
+  "setupFamilyAsking": "Asking the nursery phone.",
+  "setupFamilyNoAnswer": "The nursery phone isn’t answering. Open the app there and start listening. Then you can see everyone and add phones here.",
+  "setupFamilyForgotten": "This phone was removed on the nursery phone, so it can’t listen. Scan a new code to let it in again.",
+  "setupPairAgain": "Scan a new code",
+  "setupPhoneName": "Phone name",
+  "setupPhoneNameHint": "For example Ana’s phone",
+  "setupPhoneNameClear": "Clear",
+  "setupSave": "Save",
+  "setupRemovePhone": "Remove access",
+  "nurseryPhones": "Who can listen",
+  "parentLostRemoved": "This phone was removed from the nursery phone, so it can’t listen any more.",
+  "nurseryPhonesConnected": "{count} phones hear this room",
+  "@nurseryPhonesConnected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "parentPhones": "{count, plural, =0{Who listens} =1{Who listens} other{{count} listening}}",
+  "@parentPhones": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setupOutside": "From outside home",
+  "setupOutsideOff": "Off. Phones only connect on the home Wi-Fi",
+  "setupOutsideAsleep": "On, once the nursery phone is listening",
+  "setupOutsideConnecting": "Connecting to your server",
+  "setupOutsideReady": "On. Paired phones can connect from anywhere",
+  "setupOutsideWrongCode": "Your server refused the setup link. Tap to paste it again",
+  "setupOutsideNoServer": "Can’t reach your server. Trying again",
+  "setupOutsideHow": "This needs a server of your own. Paste the setup link you got when you set it up. The server can’t hear or see the nursery.",
+  "setupOutsideLink": "Setup link",
+  "setupOutsideTurnOff": "Turn off",
+  "setupOutsideNotALink": "That isn’t a setup link. Copy the whole link and paste it again.",
+  "troubleOpenWifi": "Open Wi-Fi settings",
+  "troubleNoWifiTitle": "This phone isn’t on Wi-Fi",
+  "troubleNoWifiHelpCode": "Your two phones find each other over Wi-Fi, not mobile data. Connect both to the same Wi-Fi. The code then appears here by itself.",
+  "troubleNoWifiHelpStart": "Your two phones find each other over Wi-Fi, not mobile data. Connect both to the same Wi-Fi, then try again.",
+  "troubleHotspotTitle": "No Wi-Fi here?",
+  "troubleHotspotNursery": "Turn on the hotspot on your own phone, and connect this phone to it.",
+  "troubleHotspotParent": "Turn on the hotspot on this phone, and connect the nursery phone to it.",
+  "troubleCaptureTitle": "This phone can’t use its microphone or camera",
+  "troubleCaptureHelp": "Another app or a call may be using them. End the call or close the other app, then try again.",
+  "troubleNurseryTitle": "No code from the nursery phone",
+  "troubleNurseryHelp": "Check that it’s on Wi-Fi, with this app open and listening. Then try again.",
+  "troubleUnknownTitle": "Something went wrong on this phone",
+  "troubleUnknownHelp": "Try again. If that doesn’t help, close the app and open it again. As a last step, restart the phone.",
+  "troubleNotListening": "Nobody is listening to the nursery yet.",
+  "setupSettingsFailed": "The phone didn’t open that setting. Open Settings yourself and look for it there.",
+  "setupPermissionsUnread": "Couldn’t see what this phone allows. Try again, or close the app and open it again.",
+  "setupNotAdded": "The new phone was not added. Show a new code and scan it again.",
+  "setupNotSaved": "Not saved. The nursery phone didn’t answer. Check that it’s on, then try again.",
+  "setupStopFailed": "It didn’t stop properly. This phone may still be listening. Hold to stop again, or close the app.",
+  "setupScanNoWifiHelp": "Connect it to the same Wi-Fi as the nursery phone. Mobile data isn’t enough.",
+  "setupScanCameraHelp": "Allow the camera, or type the code instead.",
+  "setupScanRejectedOtherNetwork": "The two phones seem to be on different Wi-Fi networks",
+  "setupScanRejectedHelpOtherNetwork": "Connect both to the same one. The nursery phone then shows a new code to scan.",
+  "setupTypeBadAddress": "Type the four numbers with dots between them, such as 192.168.1.20.",
+  "setupTypeBadCode": "The code has 16 letters and numbers. Check that none is missing.",
+  "setupProblemShortNoWifi": "No Wi-Fi",
+  "setupProblemHelpNoWifi": "Connect it to the same Wi-Fi as the nursery phone.",
+  "setupFamilyNoWifi": "This phone isn’t on Wi-Fi, so it can’t reach the nursery phone. Connect it to the same Wi-Fi.",
+  "nurseryOffline": "This phone isn’t on Wi-Fi, so your phone can’t hear the room. Connect it to the same Wi-Fi as your phone.",
+  "parentCheckingOffline": "This phone isn’t on Wi-Fi. Turn its Wi-Fi on to get contact back.",
+  "parentLostOffline": "This phone isn’t on Wi-Fi, so it can’t reach the phone there.",
+  "cameraSwitchFailed": "The camera didn’t change. Try again. If it still doesn’t, stop and start listening on the nursery phone."
+}

@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "description": "Tools to run and deploy the server. The server itself needs none of them.",
+  "scripts": {
+    "code": "node -e \"const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';console.log([...crypto.getRandomValues(new Uint8Array(16))].map((b,i)=>(i&&i%4==0?'-':'')+a[b%32]).join(''))\"",
+    "start": "workerd serve . -s http=127.0.0.1:8787 --env-file .dev.vars",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "workerd": "1.20261217.1",
+    "wrangler": "4.177.0"
+  }
+}

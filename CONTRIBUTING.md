@@ -97,11 +97,11 @@ The title of each commit that reaches `main` decides the next version. Each pull
 request is squashed into one commit, so write its title (and, if it has only one
 commit, that commit's title) like this ([Conventional Commits](https://www.conventionalcommits.org)):
 
-| Title starts with | Meaning | Next version after 0.8.0 |
+| Title starts with | Meaning | Next version after 0.9.0 |
 | --- | --- | --- |
-| `fix:` | Something was broken | 0.8.1 |
-| `feat:` | Something new | 0.9.0 |
-| `feat!:` or `fix!:` | Phones must be set up or updated together | 0.9.0 |
+| `fix:` | Something was broken | 0.9.1 |
+| `feat:` | Something new | 0.10.0 |
+| `feat!:` or `fix!:` | Phones must be set up or updated together | 0.10.0 |
 | `docs:`, `test:`, `ci:`, `chore:`, `refactor:` | Nothing a user would notice | No release |
 
 The titles under `feat:` and `fix:` become [CHANGELOG.md](CHANGELOG.md), so

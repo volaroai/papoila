@@ -24,11 +24,12 @@ version=$(sed -n 's/^version: *//p' pubspec.yaml)
 name=${version%+*}
 code=${version#*+}
 [[ $name =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $code =~ ^[0-9]+$ ]] || fail "the version in pubspec.yaml should look like 1.2.0+20, not $version."
-# The release pull request tags the version before it is built.
-if tagged=$(git rev-parse -q --verify "refs/tags/v$name^{commit}"); then
-  [[ $tagged == "$(git rev-parse HEAD)" ]] || fail "v$name is other source than this. Check out v$name, or merge the release pull request for a new version."
-fi
-last_tag=$(git tag --list 'v*' --sort=-v:refname | { grep -vx "v$name" || true; } | head -1)
+# The tag may be there already, as long as it marks exactly this source.
+git fetch --quiet --tags origin || fail "the tags on GitHub couldn't be read."
+tagged=$(git rev-parse -q --verify "refs/tags/v$name^{commit}" || true)
+[[ -z $tagged || $tagged == "$(git rev-parse HEAD)" ]] ||
+  fail "v$name marks other source than this. Check out that tag, or raise both numbers in pubspec.yaml."
+last_tag=$(git tag --list 'v*' --sort=-v:refname | awk -v this="v$name" '$0 != this && !found { print; found = 1 }')
 if [[ -n $last_tag ]]; then
   last_code=$(git show "$last_tag:pubspec.yaml" | sed -n 's/^version:.*+//p')
   ((code > last_code)) || fail "the number after the + must be higher than $last_code, the one in $last_tag."

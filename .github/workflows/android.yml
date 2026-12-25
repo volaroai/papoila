@@ -1,6 +1,6 @@
 name: Android
-# By hand only: a full run costs about 20 of the account's monthly minutes.
-# iPhone builds happen on a Mac, where they cost nothing.
+# By hand only, to get a test APK or run the kill drill. Pull requests are
+# checked by ci.yml. iPhone builds happen on a Mac.
 on:
   workflow_dispatch:
     inputs:

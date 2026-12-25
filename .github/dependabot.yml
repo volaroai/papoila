@@ -1,0 +1,39 @@
+# Once a month, with minor and patch updates in one pull request per part.
+# "chore:" titles make no release (CONTRIBUTING.md, Versions). If an update
+# fixes something a user would notice, retitle it "fix:" before merging.
+version: 2
+updates:
+  - package-ecosystem: pub
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      app: { update-types: [minor, patch] }
+      app-security: { applies-to: security-updates, patterns: ['*'] }
+
+  - package-ecosystem: gradle
+    directory: /android
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      android: { update-types: [minor, patch] }
+      android-security: { applies-to: security-updates, patterns: ['*'] }
+
+  - package-ecosystem: npm
+    directory: /server
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      server: { patterns: ['*'] }
+      server-security: { applies-to: security-updates, patterns: ['*'] }
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      actions: { patterns: ['*'] }

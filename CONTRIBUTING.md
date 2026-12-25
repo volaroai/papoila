@@ -49,7 +49,8 @@ Say in the pull request what you checked, on which phone, and what you did not
 check. The tests compare pictures of the screens. If you changed one on purpose,
 run `flutter test --update-goldens` on Linux and look at the new pictures.
 
-GitHub does not run the tests on its own yet, so please run them yourself.
+GitHub runs them again on your pull request, and builds the Android app. For a
+first contribution it waits until the maintainer lets it run.
 
 You may use AI tools, as this project does. Say so in the pull request, and send
 only what you have read, understood and tested yourself.

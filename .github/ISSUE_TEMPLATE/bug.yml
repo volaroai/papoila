@@ -1,0 +1,31 @@
+name: Something doesn't work
+description: Tell us what happened
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Please leave out pictures and sound of children, pairing codes and setup links.
+        **Found a security problem?** Use the private form on the Security tab.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: What you did, step by step. If it happened only once, say so.
+  - type: input
+    id: phones
+    attributes:
+      label: Phones
+      description: Model and Android version, and which one was in the nursery.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Papoila
+      description: The version in pubspec.yaml, or the commit you built.

@@ -71,6 +71,7 @@ dart run tool/report.dart parent.jsonl nursery.jsonl
 | `lib/ui/` | Colours, type and the state language every screen shares |
 | `lib/tour/` | A pretend night to play with. It must never reach the microphone, the camera, the link or the alarm |
 | `lib/outside/`, `server/` | Listening from outside home |
+| `lib/new_version.dart` | The notice about a new version, only in the copy people download directly |
 | `lib/host.dart` | What Kotlin and Swift must provide |
 | `lib/l10n/` | Every word the screens show |
 | `lib/tools/`, `lib/report.dart` | Faults on purpose, the night log, and its report |
@@ -78,13 +79,15 @@ dart run tool/report.dart parent.jsonl nursery.jsonl
 | `ios/Runner/` | The same for iPhone |
 | `site/` | The website |
 
-[docs/video.md](docs/video.md) explains the picture. GitHub builds nothing unless
+[docs/video.md](docs/video.md) explains the picture, and
+[docs/release.md](docs/release.md) how a version is signed and published. GitHub builds nothing unless
 someone starts it by hand.
 
 ## Help
 
 Running a night on your own phones is the most useful thing you can do.
-[CONTRIBUTING.md](CONTRIBUTING.md) says how, and what every change must respect.
+[CONTRIBUTING.md](CONTRIBUTING.md) says how, who decides, and what every change
+must respect.
 
 ## Licence
 

@@ -1,0 +1,47 @@
+name: I ran a night
+description: Tell us how a test night went, good or bad
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Good nights help as much as bad ones. The steps are in [docs/overnight-test.md](https://github.com/volaroai/papoila/blob/main/docs/overnight-test.md).
+        Issues are public, so read a night log before you attach it.
+  - type: input
+    id: phones
+    attributes:
+      label: Phones
+      description: Model and Android version of the nursery phone and of the parent phone.
+    validations:
+      required: true
+  - type: input
+    id: hours
+    attributes:
+      label: How many hours did it run?
+    validations:
+      required: true
+  - type: input
+    id: failure
+    attributes:
+      label: What did you make fail on purpose, if anything?
+      placeholder: Nothing, or for example the parent app killed at 4 a.m.
+  - type: dropdown
+    id: rang
+    attributes:
+      label: Did the alarm do what it should?
+      options:
+        - It rang when it should
+        - It stayed quiet, and it should have
+        - It did not ring, and it should have
+        - It rang without a reason
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: The report, and anything you noticed
+      description: From Test tools, Report. Battery, heat and lost connections are useful too.
+  - type: input
+    id: version
+    attributes:
+      label: Version of Papoila
+      description: The version in pubspec.yaml, or the commit you built.

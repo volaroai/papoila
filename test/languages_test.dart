@@ -6,6 +6,8 @@ import 'package:night_test/home_screen.dart';
 import 'package:night_test/host.dart' show Fault;
 import 'package:night_test/l10n/app_text.dart';
 import 'package:night_test/language.dart';
+import 'package:night_test/new_version.dart';
+import 'package:night_test/night/settings.dart';
 import 'package:night_test/nursery/nursery_samples.dart';
 import 'package:night_test/nursery/nursery_screen.dart';
 import 'package:night_test/nursery/nursery_status.dart';
@@ -53,6 +55,19 @@ void expectWholeWords(WidgetTester tester, String where) {
       reason: '$where: ${paragraph.text.toPlainText()}',
     );
   }
+}
+
+class _Versions extends NewVersions {
+  _Versions(FakeHost host, this.wanted)
+    : super(host: host, settings: Settings());
+
+  final bool? wanted;
+
+  @override
+  bool get undecided => wanted == null;
+
+  @override
+  String? get newer => '10.10.10';
 }
 
 class _NoWifi extends SampleSetupServices {
@@ -253,6 +268,19 @@ void main() {
           onChangeRole: () {},
           onTour: () {},
           onTools: () {},
+        ),
+      for (final (name, wanted) in const [('ask', null), ('out', true)])
+        'home_version_$name': HomeScreen(
+          role: PhoneRole.parent,
+          plan: plan,
+          language: language,
+          onStart: () {},
+          onPhones: () {},
+          onChangeRole: () {},
+          onTour: () {},
+          onTools: () {},
+          newVersions: _Versions(host, wanted),
+          mayLook: () => false,
         ),
       for (final answer in NurseryAnswer.values)
         'family_${answer.name}': FamilyScreen(

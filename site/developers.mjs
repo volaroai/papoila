@@ -53,7 +53,7 @@ npx wrangler secret put SETUP_CODE  # until then it takes nobody`)
       ['Security', 'The pairing was reviewed only by its author. It needs an independent review.'],
       ['Crying in a real nursery', 'On recordings it found 37 of 40 clear cries, and 338 of 457 clips recorded by parents. White noise hides crying from it.'],
       ['Several parents', 'Four phones at once worked on one computer, never yet with three real phones.'],
-      ['Other networks', 'Finding each other over a phone’s own hotspot is in the code and has not been tried. Many hotel and guest networks block it.'],
+      ['Other networks', 'Without a Wi-Fi, the nursery phone can make its own network (Android only). It has only been tried on emulated phones. Many hotel and guest networks keep phones apart.'],
       ['Phone brands', 'Some close background apps, or drop alarms when an app is swiped away.'],
       ['iPhone and Mac', 'Postponed.'],
     ].map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('') + '</ul>'],

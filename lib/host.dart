@@ -157,6 +157,12 @@ abstract class Host {
   /// What the owner calls this phone, or its model.
   Future<String> phoneName();
 
+  /// The version that is installed, such as `1.2.0`.
+  Future<String> appVersion();
+
+  /// Opens this address in the browser.
+  Future<void> openWebPage(String address);
+
   Future<CaptureAnswer> captureAnswer(Capture capture);
 
   /// Asks, or opens the system settings if the answer was already no. Returns
@@ -311,6 +317,14 @@ class NativeHost implements Host {
   @override
   Future<String> phoneName() async =>
       (await _channel.invokeMethod<String>('phoneName'))!;
+
+  @override
+  Future<String> appVersion() async =>
+      (await _channel.invokeMethod<String>('appVersion'))!;
+
+  @override
+  Future<void> openWebPage(String address) =>
+      _channel.invokeMethod('openWebPage', {'address': address});
 
   @override
   Future<CaptureAnswer> captureAnswer(Capture capture) async =>

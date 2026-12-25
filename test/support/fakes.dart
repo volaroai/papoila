@@ -30,6 +30,7 @@ class FakeHost implements Host {
   String? language;
   Map<String, Object?>? card;
   String path = '/dev/null';
+  String version = '1.2.0';
 
   @override
   Stream<Map<String, dynamic>> get events => raised.stream;
@@ -91,6 +92,10 @@ class FakeHost implements Host {
   Future<Map<String, dynamic>> battery() async => goodBeat;
   @override
   Future<String> phoneName() async => 'Test phone';
+  @override
+  Future<String> appVersion() async => version;
+  @override
+  Future<void> openWebPage(String address) async => calls.add('open $address');
   @override
   Future<CaptureAnswer> captureAnswer(Capture capture) async =>
       CaptureAnswer.granted;

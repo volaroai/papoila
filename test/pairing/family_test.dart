@@ -2,15 +2,15 @@ import 'dart:async';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/light.dart';
-import 'package:night_test/link.dart';
-import 'package:night_test/night/settings.dart';
-import 'package:night_test/pairing/family.dart';
-import 'package:night_test/pairing/paired_phones.dart';
-import 'package:night_test/pairing/pairing_code.dart';
-import 'package:night_test/pairing/secure_link.dart';
-import 'package:night_test/setup/model.dart';
-import 'package:night_test/trouble.dart';
+import 'package:papoila/light.dart';
+import 'package:papoila/link.dart';
+import 'package:papoila/night/settings.dart';
+import 'package:papoila/pairing/family.dart';
+import 'package:papoila/pairing/paired_phones.dart';
+import 'package:papoila/pairing/pairing_code.dart';
+import 'package:papoila/pairing/secure_link.dart';
+import 'package:papoila/setup/model.dart';
+import 'package:papoila/trouble.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 

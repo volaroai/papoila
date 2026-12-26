@@ -1,15 +1,15 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:night_test/host.dart';
-import 'package:night_test/light.dart';
-import 'package:night_test/link.dart';
-import 'package:night_test/night/real_setup.dart';
-import 'package:night_test/night/settings.dart';
-import 'package:night_test/pairing/noise.dart';
-import 'package:night_test/pairing/paired_phones.dart';
-import 'package:night_test/pairing/secure_link.dart';
-import 'package:night_test/setup/model.dart';
+import 'package:papoila/host.dart';
+import 'package:papoila/light.dart';
+import 'package:papoila/link.dart';
+import 'package:papoila/night/real_setup.dart';
+import 'package:papoila/night/settings.dart';
+import 'package:papoila/pairing/noise.dart';
+import 'package:papoila/pairing/paired_phones.dart';
+import 'package:papoila/pairing/secure_link.dart';
+import 'package:papoila/setup/model.dart';
 
 /// Runs both ends of the real WebRTC link on one device, with no camera.
 /// Needs a microphone that hears something: flutter test integration_test

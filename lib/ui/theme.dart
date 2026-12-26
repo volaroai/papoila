@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -153,11 +152,3 @@ const _textTheme = TextTheme(
   bodySmall: TextStyle(fontSize: 14, height: 1.35, fontWeight: FontWeight.w400),
   labelLarge: TextStyle(fontSize: 19, height: 1.2, fontWeight: FontWeight.w700),
 );
-
-/// The font's licence asks to travel with it. Call once, before the first
-/// screen, so that it shows on the licences page.
-void registerFontLicence() => LicenseRegistry.addLicense(() async* {
-  yield LicenseEntryWithLineBreaks(const [
-    appFont,
-  ], await rootBundle.loadString('assets/fonts/OFL.txt'));
-});

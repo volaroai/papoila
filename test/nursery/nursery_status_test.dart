@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/l10n/app_text.dart';
-import 'package:night_test/nursery/nursery_samples.dart';
-import 'package:night_test/nursery/nursery_status.dart';
-import 'package:night_test/nursery/nursery_words.dart';
+import 'package:papoila/l10n/app_text.dart';
+import 'package:papoila/nursery/nursery_samples.dart';
+import 'package:papoila/nursery/nursery_status.dart';
+import 'package:papoila/nursery/nursery_words.dart';
 
 void main() {
   final now = DateTime(2026, 12, 23, 3, 12);

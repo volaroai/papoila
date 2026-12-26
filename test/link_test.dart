@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/link.dart';
+import 'package:papoila/link.dart';
 
 void main() {
   Map<String, num> stats(double energy, double seconds) => {

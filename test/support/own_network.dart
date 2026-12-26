@@ -1,8 +1,8 @@
 import 'dart:ui';
 
-import 'package:night_test/host.dart';
-import 'package:night_test/setup/services.dart';
-import 'package:night_test/trouble.dart';
+import 'package:papoila/host.dart';
+import 'package:papoila/setup/services.dart';
+import 'package:papoila/trouble.dart';
 
 /// The nursery phone's own network, as the screens see it.
 class FakeOwnNetwork implements OwnNetworkDesk {

@@ -2,12 +2,12 @@ import 'package:clock/clock.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:night_test/app.dart';
-import 'package:night_test/language.dart';
-import 'package:night_test/new_version.dart';
-import 'package:night_test/night/settings.dart';
-import 'package:night_test/pairing/paired_phones.dart';
-import 'package:night_test/setup/model.dart';
+import 'package:papoila/app.dart';
+import 'package:papoila/language.dart';
+import 'package:papoila/new_version.dart';
+import 'package:papoila/night/settings.dart';
+import 'package:papoila/pairing/paired_phones.dart';
+import 'package:papoila/setup/model.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 

@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:night_test/host.dart';
-import 'package:night_test/pairing/finder.dart';
-import 'package:night_test/pairing/paired_phones.dart';
-import 'package:night_test/pairing/secure_link.dart';
-import 'package:night_test/setup/model.dart';
+import 'package:papoila/host.dart';
+import 'package:papoila/pairing/finder.dart';
+import 'package:papoila/pairing/paired_phones.dart';
+import 'package:papoila/pairing/secure_link.dart';
+import 'package:papoila/setup/model.dart';
 
 /// What pairing needs from the phone itself: protected storage and multicast
 /// DNS. Needs a phone or an emulator, and erases that app's pairings:

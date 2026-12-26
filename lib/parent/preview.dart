@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../crying.dart';
 import '../l10n/app_text.dart';
+import '../licences.dart';
 import '../ui/theme.dart';
 import 'lock_screen.dart';
 import 'morning_screen.dart';
@@ -18,7 +19,7 @@ import 'parent_status.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  registerFontLicence();
+  registerLicences();
   runApp(
     MaterialApp(
       title: 'Parent screens',

@@ -1,5 +1,5 @@
-import 'package:night_test/setup/model.dart';
-import 'package:night_test/setup/sample_services.dart';
+import 'package:papoila/setup/model.dart';
+import 'package:papoila/setup/sample_services.dart';
 
 /// The sample phones, with whatever the nursery phone is to have answered.
 class AnsweringDesk extends SampleSetupServices {

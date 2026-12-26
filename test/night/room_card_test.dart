@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:night_test/l10n/app_text.dart';
-import 'package:night_test/night/room_card.dart';
-import 'package:night_test/nursery/nursery_status.dart';
-import 'package:night_test/parent/parent_status.dart';
+import 'package:papoila/l10n/app_text.dart';
+import 'package:papoila/night/room_card.dart';
+import 'package:papoila/nursery/nursery_status.dart';
+import 'package:papoila/parent/parent_status.dart';
 
 void main() {
   final night = DateTime(2026, 12, 24, 3, 12);

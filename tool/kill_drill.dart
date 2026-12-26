@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:night_test/host.dart';
+import 'package:papoila/host.dart';
 
 /// Arms the alarms with no nursery phone, then lets the app be killed.
 /// Run by tool/android_kill_drill.sh.

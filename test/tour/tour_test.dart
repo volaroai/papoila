@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:night_test/home_screen.dart';
-import 'package:night_test/l10n/app_text.dart';
-import 'package:night_test/language.dart';
-import 'package:night_test/setup/model.dart';
-import 'package:night_test/setup/role_screen.dart';
-import 'package:night_test/tools/test_plan.dart';
-import 'package:night_test/tour/tour_screen.dart';
+import 'package:papoila/home_screen.dart';
+import 'package:papoila/l10n/app_text.dart';
+import 'package:papoila/language.dart';
+import 'package:papoila/setup/model.dart';
+import 'package:papoila/setup/role_screen.dart';
+import 'package:papoila/tools/test_plan.dart';
+import 'package:papoila/tour/tour_screen.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 

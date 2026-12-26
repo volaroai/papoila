@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:night_test/ui/buttons.dart';
-import 'package:night_test/ui/listening_circle.dart';
-import 'package:night_test/ui/listening_state.dart';
-import 'package:night_test/ui/phone_page.dart';
-import 'package:night_test/ui/theme.dart';
+import 'package:papoila/ui/buttons.dart';
+import 'package:papoila/ui/listening_circle.dart';
+import 'package:papoila/ui/listening_state.dart';
+import 'package:papoila/ui/phone_page.dart';
+import 'package:papoila/ui/theme.dart';
 
 import '../support/screens.dart';
 

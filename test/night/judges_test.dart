@@ -1,14 +1,14 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/crying.dart';
-import 'package:night_test/language.dart';
-import 'package:night_test/night/battery_watch.dart';
-import 'package:night_test/night/loudness.dart';
-import 'package:night_test/night/real_setup.dart';
-import 'package:night_test/parent/night_summary.dart';
-import 'package:night_test/report.dart';
-import 'package:night_test/setup/model.dart';
+import 'package:papoila/crying.dart';
+import 'package:papoila/language.dart';
+import 'package:papoila/night/battery_watch.dart';
+import 'package:papoila/night/loudness.dart';
+import 'package:papoila/night/real_setup.dart';
+import 'package:papoila/parent/night_summary.dart';
+import 'package:papoila/report.dart';
+import 'package:papoila/setup/model.dart';
 
 import '../support/fakes.dart';
 

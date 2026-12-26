@@ -2,11 +2,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/light.dart';
-import 'package:night_test/link.dart';
-import 'package:night_test/pairing/noise.dart';
-import 'package:night_test/pairing/own_network.dart';
-import 'package:night_test/pairing/secure_link.dart';
+import 'package:papoila/light.dart';
+import 'package:papoila/link.dart';
+import 'package:papoila/pairing/noise.dart';
+import 'package:papoila/pairing/own_network.dart';
+import 'package:papoila/pairing/secure_link.dart';
 
 import '../support/fakes.dart';
 

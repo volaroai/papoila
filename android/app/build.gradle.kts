@@ -77,6 +77,7 @@ dependencies {
     // Only the names of what flutter_webrtc already brings along.
     compileOnly("io.github.webrtc-sdk:android:150.7871.10")
     testImplementation("junit:junit:4.13.2")
-    androidTestImplementation("junit:junit:4.13.2")
-    androidTestImplementation("androidx.test:runner:1.7.0")
+    // No versions: they must match what Flutter's integration_test brings along.
+    androidTestImplementation("junit:junit")
+    androidTestImplementation("androidx.test:runner")
 }

@@ -52,7 +52,7 @@ fi
 export PAPOILA_KEYSTORE_PASSWORD
 
 # A failure must not leave behind something that looks ready to publish.
-done_signing=
+done_signing=''
 trap '[[ -n $done_signing ]] || rm -f "$dir/papoila.apk" "$dir/papoila.apk.sha256" "$dir/papoila.aab"' EXIT
 
 "$apksigner" sign --ks "$keystore" --ks-key-alias papoila \

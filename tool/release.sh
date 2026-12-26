@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 fail() { echo "Stopped: $*" >&2; exit 1; }
 
 out=build/release
-unsigned= skip_tests=
+unsigned='' skip_tests=''
 for arg in "$@"; do
   case $arg in
     --unsigned) unsigned=yes ;;

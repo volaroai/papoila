@@ -30,7 +30,7 @@ that version of the app does not load it again on that phone.
 | Phone | Model | Licence |
 | --- | --- | --- |
 | Android | [YAMNet](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) by Google, 4 MB, `android/app/src/main/assets/yamnet.tflite` | Apache 2.0, as written inside the file |
-| Android | [LiteRT](https://ai.google.dev/edge/litert) 1.4.2, which runs it | Apache 2.0 |
+| Android | [LiteRT](https://ai.google.dev/edge/litert) 2.5.0, which runs it | Apache 2.0 |
 | iPhone | The sound classifier in iOS | Part of iOS |
 
 Apache 2.0 code may be used in an AGPL-3.0 app. The model file is unchanged, from
@@ -42,6 +42,11 @@ SHA-256 `4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf`.
 Measured on 2026-12-23 on a computer, with the Android model and the rule above.
 **Not yet measured with a phone's microphone in a real nursery.** The level of
 0.3 was chosen on these same recordings, so expect somewhat worse at home.
+
+On 2026-12-26 the app's own windows, model and rule ran on an Android 16
+emulator with LiteRT 1.4.2 and with 2.5.0: 160 ESC-50 clips, each also 40 dB
+quieter, gave the same score to two decimals on both. To check again, run the
+Android workflow by hand with the drills ticked.
 
 ### Crying it found
 

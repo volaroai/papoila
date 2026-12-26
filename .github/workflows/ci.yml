@@ -42,5 +42,6 @@ jobs:
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - run: flutter pub get --enforce-lockfile
       - run: flutter build apk --debug --target-platform android-arm64
-      - run: ./gradlew :app:testDebugUnitTest
+      # Compiles the emulator tests too. android.yml runs them, by hand.
+      - run: ./gradlew :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin
         working-directory: android

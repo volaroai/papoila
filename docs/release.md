@@ -29,11 +29,16 @@ remove it, install another one and pair again.
      -alias papoila -keyalg RSA -keysize 4096 -validity 10950 -dname "CN=Papoila"
    ```
 
-   `keytool` comes with Java, and with Android Studio. It asks for a password: let a
+   `keytool` comes with Java, and with Android Studio. On a Mac where the command isn't
+   found, or says there is no Java, first run
+   `export PATH="/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin:$PATH"`.
+   It asks for a password: let a
    password manager make a long one. The name in the last line is public, in every copy.
 3. **Back it up now**, as [below](#keeping-the-key).
-4. **Write down its fingerprint**, which is public, and commit it. The release script
-   refuses to finish if a version was signed with anything else.
+4. **Write down its fingerprint**, which is public, and get it into `main` through a
+   pull request, **before the release pull request is merged**. The version's tag must
+   hold it, because the release script reads it from the source it builds, and refuses
+   to finish if a version was signed with anything else.
 
    ```sh
    keytool -list -v -keystore ~/papoila-signing/papoila.p12 -alias papoila |

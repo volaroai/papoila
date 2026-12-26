@@ -37,6 +37,12 @@ fi
 
 apksigner=$(find "$sdk/build-tools" -name apksigner -type f 2>/dev/null | sort -V | tail -1)
 [[ -n $apksigner ]] || fail "apksigner isn't in $sdk/build-tools. Set ANDROID_HOME."
+# apksigner needs a Java on the PATH. A Mac with only Android Studio has one
+# inside it. Better to know now than after building.
+if ! java -version >/dev/null 2>&1; then
+  export PATH="/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin:$PATH"
+fi
+"$apksigner" --version >/dev/null 2>&1 || fail "apksigner can't run. It needs Java on the PATH."
 
 if [[ -z ${PAPOILA_KEYSTORE_PASSWORD:-} ]]; then
   read -rsp "Password of the key: " PAPOILA_KEYSTORE_PASSWORD

@@ -978,5 +978,7 @@
     }
   },
   "parentCheckingOwn": "The phones may be too far apart. Go a little closer to the room.",
-  "parentLostOwn": "The phones may be too far apart, or the one there may be off."
+  "parentLostOwn": "The phones may be too far apart, or the one there may be off.",
+  "licencesTitle": "Licences",
+  "licencesNotice": "Free software under the GNU AGPL 3.0, with no warranty. Source code: github.com/volaroai/papoila"
 }

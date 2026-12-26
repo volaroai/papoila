@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/link.dart';
-import 'package:night_test/outside/server_line.dart';
-import 'package:night_test/outside/ticket.dart';
-import 'package:night_test/pairing/noise.dart';
+import 'package:papoila/link.dart';
+import 'package:papoila/outside/server_line.dart';
+import 'package:papoila/outside/ticket.dart';
+import 'package:papoila/pairing/noise.dart';
 
 void main() {
   test('reads a setup link, however it was typed', () {

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:night_test/l10n/app_text.dart';
+import 'package:papoila/l10n/app_text.dart';
 
 /// Plays the tour that is on screen by hand, without "Show me", and calls
 /// [look] at each moment on the way.

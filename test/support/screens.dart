@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:night_test/l10n/app_text.dart';
-import 'package:night_test/ui/theme.dart';
+import 'package:papoila/l10n/app_text.dart';
+import 'package:papoila/ui/theme.dart';
 
 /// The phone the design was drawn for.
 const designPhone = Size(390, 844);

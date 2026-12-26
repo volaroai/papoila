@@ -5,11 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import 'app.dart';
 import 'host.dart';
 import 'language.dart';
-import 'ui/theme.dart';
+import 'licences.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  registerFontLicence();
+  registerLicences();
   final host = NativeHost();
   // A surprise in the middle of the night belongs in the night log.
   PlatformDispatcher.instance.onError = (error, stack) {

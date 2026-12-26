@@ -44,11 +44,9 @@ remove it, install another one and pair again.
    in a few countries first and everywhere from 2027. A Google Play developer account
    covers both ways of publishing, so a second account isn't needed. Register the ID
    and the key there.
-6. **Show the licences of others in the app.** Theirs ask for it, and there is no page
-   for it yet.
-7. **Open this repository.** The download, the notice in the app and the source code
+6. **Open this repository.** The download, the notice in the app and the source code
    that the [licence](../LICENSE) promises all need it to be public.
-8. **Finish a full night** on real phones, and check its log.
+7. **Finish a full night** on real phones, and check its log.
 
 ## Keeping the key
 

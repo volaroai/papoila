@@ -1,9 +1,9 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/outside/ticket.dart';
-import 'package:night_test/pairing/paired_phones.dart';
-import 'package:night_test/setup/model.dart';
+import 'package:papoila/outside/ticket.dart';
+import 'package:papoila/pairing/paired_phones.dart';
+import 'package:papoila/setup/model.dart';
 
 const pixel = KnownPhone(key: 'pixel', name: 'Pixel 10');
 const tablet = KnownPhone(key: 'tablet', name: 'Tablet');

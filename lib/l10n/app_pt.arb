@@ -477,5 +477,7 @@
   "nurseryNeverAnsweredOwn": "O teu telemóvel ainda não respondeu. Toca também lá em «Usar sem Wi-Fi».",
   "nurseryStoppedAnsweringOwn": "O teu telemóvel deixou de responder às {time}. Pode estar longe demais.",
   "parentCheckingOwn": "Os telemóveis podem estar longe demais. Aproxima-te um pouco do quarto.",
-  "parentLostOwn": "Os telemóveis podem estar longe demais, ou o do quarto está desligado."
+  "parentLostOwn": "Os telemóveis podem estar longe demais, ou o do quarto está desligado.",
+  "licencesTitle": "Licenças",
+  "licencesNotice": "Software livre sob a licença GNU AGPL 3.0, sem qualquer garantia. Código-fonte: github.com/volaroai/papoila"
 }

@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:night_test/nursery/nursery_marks.dart';
-import 'package:night_test/nursery/nursery_samples.dart';
-import 'package:night_test/nursery/nursery_screen.dart';
-import 'package:night_test/nursery/nursery_status.dart';
-import 'package:night_test/ui/buttons.dart';
-import 'package:night_test/ui/theme.dart';
+import 'package:papoila/nursery/nursery_marks.dart';
+import 'package:papoila/nursery/nursery_samples.dart';
+import 'package:papoila/nursery/nursery_screen.dart';
+import 'package:papoila/nursery/nursery_status.dart';
+import 'package:papoila/ui/buttons.dart';
+import 'package:papoila/ui/theme.dart';
 
 import '../support/screens.dart';
 

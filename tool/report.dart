@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:night_test/report.dart';
+import 'package:papoila/report.dart';
 
 /// dart run tool/report.dart parent.jsonl [nursery.jsonl]
 void main(List<String> paths) {

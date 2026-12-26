@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/pairing/finder.dart';
-import 'package:night_test/pairing/own_network.dart';
-import 'package:night_test/pairing/pairing_code.dart';
+import 'package:papoila/pairing/finder.dart';
+import 'package:papoila/pairing/own_network.dart';
+import 'package:papoila/pairing/pairing_code.dart';
 
 import '../support/fakes.dart';
 

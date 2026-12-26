@@ -1,12 +1,12 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/host.dart';
-import 'package:night_test/night/own_network_keeper.dart';
-import 'package:night_test/night/settings.dart';
-import 'package:night_test/pairing/own_network.dart';
-import 'package:night_test/pairing/paired_phones.dart';
-import 'package:night_test/setup/model.dart';
-import 'package:night_test/trouble.dart';
+import 'package:papoila/host.dart';
+import 'package:papoila/night/own_network_keeper.dart';
+import 'package:papoila/night/settings.dart';
+import 'package:papoila/pairing/own_network.dart';
+import 'package:papoila/pairing/paired_phones.dart';
+import 'package:papoila/setup/model.dart';
+import 'package:papoila/trouble.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 

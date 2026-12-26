@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/pairing/own_network.dart';
+import 'package:papoila/pairing/own_network.dart';
 
 void main() {
   test('every phone makes another name and password', () {

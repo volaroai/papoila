@@ -30,5 +30,12 @@ with the AGPL. The main ones:
 | [cryptography](https://pub.dev/packages/cryptography) | Pairing and encryption | Apache 2.0 |
 | [ZXing](https://github.com/zxing/zxing) | Reads the pairing code on Android | Apache 2.0 |
 
+## The licences page in the app
+
+The button "Licences" shows the texts inside the app. Flutter collects those of the
+Dart packages and of its own engine. `lib/licences.dart` adds the font, the native
+libraries and the sound model, from `assets/licences/`. After changing the version of
+LiteRT or WebRTC, change it in `tool/licences.sh` too and run that script.
+
 The server has no dependencies of its own. `workerd` and `wrangler`, which run
 and deploy it, are separate programs.

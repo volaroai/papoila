@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/light.dart';
+import 'package:papoila/light.dart';
 
 void main() {
   const cool = {'level': 80, 'charging': true, 'tempC': 34.0, 'thermal': 0};

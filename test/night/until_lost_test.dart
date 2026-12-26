@@ -1,8 +1,8 @@
 import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:night_test/night/until_lost.dart';
-import 'package:night_test/parent/parent_status.dart';
+import 'package:papoila/night/until_lost.dart';
+import 'package:papoila/parent/parent_status.dart';
 
 void main() {
   testWidgets('a page over the night leaves when contact is lost', (

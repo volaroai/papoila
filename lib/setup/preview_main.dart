@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_text.dart';
+import '../licences.dart';
 import '../ui/theme.dart';
 import 'flow.dart';
 import 'sample_services.dart';
@@ -11,7 +12,7 @@ import 'scan_screen.dart';
 ///     flutter run -t lib/setup/preview_main.dart
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  registerFontLicence();
+  registerLicences();
   final services = SampleSetupServices(
     scannedAfter: const Duration(seconds: 8),
   );

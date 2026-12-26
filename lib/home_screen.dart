@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -157,11 +159,30 @@ class AppFooter extends StatelessWidget {
               onPressed: onTools,
               child: Text(text.homeTestTools),
             ),
+            TextButton(
+              style: style,
+              onPressed: () => _showLicences(context),
+              child: Text(text.licencesTitle),
+            ),
           ],
         ),
       ],
     );
   }
+
+  void _showLicences(BuildContext context) => unawaited(
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => Theme(
+          data: dayTheme,
+          child: LicensePage(
+            applicationName: AppText.of(context).appName,
+            applicationLegalese: AppText.of(context).licencesNotice,
+          ),
+        ),
+      ),
+    ),
+  );
 
   Future<void> _chooseLanguage(BuildContext context) => showDialog<void>(
     context: context,

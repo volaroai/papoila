@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:night_test/host.dart';
+import 'package:papoila/host.dart';
 
 /// Starts the crying label on a live sound link inside this one phone, so that
 /// a release build loads and runs the model. Run by tool/android_cry_drill.sh.

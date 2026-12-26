@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:night_test/pairing/noise.dart';
+import 'package:papoila/pairing/noise.dart';
 
 Uint8List bytes(String hex) => Uint8List.fromList([
   for (var i = 0; i < hex.length; i += 2)

@@ -71,6 +71,7 @@ dart run tool/report.dart parent.jsonl nursery.jsonl
 | `lib/ui/` | Colours, type and the state language every screen shares |
 | `lib/tour/` | A pretend night to play with. It must never reach the microphone, the camera, the link or the alarm |
 | `lib/outside/`, `server/` | Listening from outside home |
+| `lib/licences.dart` | What the licences page shows beyond what Flutter collects |
 | `lib/new_version.dart` | The notice about a new version, only in the copy people download directly |
 | `lib/host.dart` | What Kotlin and Swift must provide |
 | `lib/l10n/` | Every word the screens show |

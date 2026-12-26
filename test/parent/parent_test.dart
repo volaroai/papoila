@@ -3,17 +3,17 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:night_test/crying.dart';
-import 'package:night_test/parent/lock_screen.dart';
-import 'package:night_test/parent/morning_screen.dart';
-import 'package:night_test/parent/night_summary.dart';
-import 'package:night_test/parent/parent_screen.dart';
-import 'package:night_test/parent/parent_status.dart';
-import 'package:night_test/parent/parent_views.dart';
-import 'package:night_test/parent/preview.dart' show sampleNight;
-import 'package:night_test/ui/buttons.dart';
-import 'package:night_test/ui/listening_circle.dart';
-import 'package:night_test/ui/theme.dart';
+import 'package:papoila/crying.dart';
+import 'package:papoila/parent/lock_screen.dart';
+import 'package:papoila/parent/morning_screen.dart';
+import 'package:papoila/parent/night_summary.dart';
+import 'package:papoila/parent/parent_screen.dart';
+import 'package:papoila/parent/parent_status.dart';
+import 'package:papoila/parent/parent_views.dart';
+import 'package:papoila/parent/preview.dart' show sampleNight;
+import 'package:papoila/ui/buttons.dart';
+import 'package:papoila/ui/listening_circle.dart';
+import 'package:papoila/ui/theme.dart';
 
 import '../support/screens.dart';
 

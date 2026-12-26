@@ -22,25 +22,6 @@ adb logcat -c
 (cd android && ./gradlew :app:connectedDebugAndroidTest)
 adb logcat -d -s CryClips:I
 
-echo "=== compare"
-adb logcat -d -s CryClips:I | sed 's/.*CryClips: //' | grep wav >new.txt
-sed -i 's/litert:2.5.0/litert:1.4.2/' android/app/build.gradle.kts
-adb logcat -c
-(cd android && ./gradlew :app:connectedDebugAndroidTest)
-adb logcat -d -s CryClips:I | sed 's/.*CryClips: //' | tee old.log | grep wav >old.txt
-grep found old.log
-echo "clips: $(wc -l <new.txt) new, $(wc -l <old.txt) old, differing:"
-diff old.txt new.txt || true
-for v in 1.4.2 2.5.0; do
-  sed -i -E "s/litert:(1.4.2|2.5.0)/litert:$v/" android/app/build.gradle.kts
-  flutter build apk --release --split-per-abi --target-platform android-arm64 >/dev/null
-  f=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-  echo "=== litert $v: $(stat -c%s $f) bytes"
-  unzip -v $f | awk '/lib\/|\.dex/ {print $3, $8}'
-  $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -1)/aapt2 dump badging $f | grep -E "permission|feature|native"
-done
-
-echo "=== release build"
 # The app above is a debug build with its own key.
 adb uninstall $app || true
 adb logcat -c

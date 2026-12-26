@@ -5,7 +5,6 @@ import android.os.Process
 import android.os.SystemClock
 import com.cloudwebrtc.webrtc.FlutterWebRTCPlugin
 import com.cloudwebrtc.webrtc.audio.LocalAudioTrack
-import org.tensorflow.lite.Interpreter
 import org.webrtc.AudioTrackSink
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -31,9 +30,7 @@ class CryDetector private constructor(context: Context, private val track: Local
     }
     private val busy = AtomicBoolean(true)
     private val scores = CryScores()
-    private val output = Array(1) { FloatArray(CLASSES) }
-    private val input = ByteBuffer.allocateDirect(CryWindows.SIZE * 4).order(ByteOrder.nativeOrder())
-    private var model: Interpreter? = null
+    private var model: CryModel? = null
     private var windows: CryWindows? = null
     private var rate = 0
 
@@ -72,23 +69,13 @@ class CryDetector private constructor(context: Context, private val track: Local
         val unfinished = notes.getInt(key, 0)
         check(unfinished < 2) { "The model crashed this phone before" }
         notes.edit().putInt(key, unfinished + 1).commit()
-        val bytes = app.assets.open("yamnet.tflite").use { it.readBytes() }
-        val buffer = ByteBuffer.allocateDirect(bytes.size).order(ByteOrder.nativeOrder()).put(bytes)
-        buffer.rewind()
-        model = Interpreter(buffer, Interpreter.Options().setNumThreads(1))
-        judge(FloatArray(CryWindows.SIZE))
+        val loaded = CryModel(app).also { model = it }
+        loaded.score(FloatArray(CryWindows.SIZE))
         val began = SystemClock.elapsedRealtimeNanos()
-        judge(FloatArray(CryWindows.SIZE))
+        loaded.score(FloatArray(CryWindows.SIZE))
         val took = (SystemClock.elapsedRealtimeNanos() - began) / 1_000_000
         notes.edit().remove(key).commit()
         NightLog.write(app, "cry_started", mapOf("ms" to took))
-    }
-
-    private fun judge(sound: FloatArray): Float {
-        input.rewind()
-        input.asFloatBuffer().put(sound)
-        model!!.run(input, output)
-        return maxOf(output[0][CRYING], output[0][BABY_CRY])
     }
 
     /** On the sound link's own thread, where an exception would end the sound. */
@@ -121,7 +108,9 @@ class CryDetector private constructor(context: Context, private val track: Local
         if (!busy.compareAndSet(false, true)) return
         worker.execute {
             attempt {
-                if (model != null) scores.add(cutter.prepare(window)?.let(::judge) ?: 0f)
+                model?.let { loaded ->
+                    scores.add(cutter.prepare(window)?.let(loaded::score) ?: 0f)
+                }
             }
             busy.set(false)
         }
@@ -138,12 +127,6 @@ class CryDetector private constructor(context: Context, private val track: Local
     }
 
     companion object {
-        private const val CLASSES = 521
-
-        // Rows of YAMNet's class list: "Crying, sobbing" and "Baby cry, infant cry".
-        private const val CRYING = 19
-        private const val BABY_CRY = 20
-
         private var running: CryDetector? = null
 
         /** Listens to this microphone track. Null stops. */

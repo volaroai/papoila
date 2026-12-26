@@ -81,8 +81,8 @@ dart run tool/report.dart parent.jsonl nursery.jsonl
 | `site/` | The website |
 
 [docs/video.md](docs/video.md) explains the picture, and
-[docs/release.md](docs/release.md) how a version is signed and published. GitHub builds nothing unless
-someone starts it by hand.
+[docs/release.md](docs/release.md) how a version is signed and published. GitHub builds and signs
+each version once that is approved, and publishes none by itself.
 
 ## Help
 

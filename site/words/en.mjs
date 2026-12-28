@@ -2,7 +2,7 @@ export default {
   code: 'en', language: 'English', placeholder: 'App name',
   title: 'Turn a spare phone into a baby monitor',
   description: 'One phone by the cot, one with you. Hear the room, look in, and know when the two lose contact. Still being tested.',
-  nav: { home: 'For parents', use: 'How to use', dev: 'For developers', label: 'Pages', languages: 'Language', skip: 'Skip to the page' },
+  nav: { home: 'For parents', use: 'How to use', dev: 'For developers', privacy: 'Privacy', label: 'Pages', languages: 'Language', skip: 'Skip to the page' },
 
   h1: 'Your baby monitor is already in a drawer',
   intro: 'Put that old phone by the cot and keep your own with you. You hear the room, look in when you like, and get an alarm if the two phones lose contact.',
@@ -161,5 +161,68 @@ export default {
       ['Nothing rang after I closed the app', 'Don’t use Force stop, and don’t swipe the app away. On some phones that removes the backup alarm too.'],
     ] },
     morning: { title: 'In the morning', text: 'Stop listening on your phone. You get the night as a ring: how long it listened, when it was loud, when it sounded like crying, and every gap in contact.' },
+  },
+
+  privacy: {
+    title: 'Privacy policy',
+    description: 'What the Papoila app and this website do with your data: we collect none of it.',
+    intro: 'Papoila collects nothing about you. The app has no account, no ads, no analytics and no crash reporting of its own, and we run no server for it. This policy covers the Papoila app for Android and this website. Last updated 28 December 2026.',
+    contents: 'On this page',
+    parts: [
+      [
+        'phones',
+        'What stays on your phones',
+        '',
+        [
+          ['Sound and picture', 'The microphone and camera of the nursery phone are used to hear and see the room. Papoila doesn’t record them. Crying is worked out on the phone itself.'],
+          ['Pairing', 'Each phone keeps the keys that let paired phones recognise each other, their names as set on the phone, and your settings.'],
+          ['The night log', 'Times, battery levels, loudness, lost contact and errors, never sound or keys. It stays until you clear it in “Test tools” or remove the app.'],
+          ['Backups', 'Papoila’s data is left out of Android’s cloud backup and phone-to-phone transfer.'],
+        ],
+      ],
+      [
+        'network',
+        'What travels between phones',
+        'pink',
+        [
+          ['At home', 'Sound and picture go from one phone to the other over your Wi-Fi, encrypted. To be found, the nursery phone announces a short code, taken from its key, on that network. A parent phone may also try the other addresses on the network to find it.'],
+          ['Without Wi-Fi', 'The nursery phone can make a small network of its own for the other phones. It leads nowhere else.'],
+          ['From outside home', 'Only if you set up your own server. It sees when phones connect, from which internet address, and how many there are. Whoever hosts it for you, such as Cloudflare, can see that too. Sound and picture stay encrypted, also through a relay. We don’t run this server and get nothing from it.'],
+          ['Sharing the night log', 'Nothing is shared unless you tap “Share” and choose where it goes.'],
+          ['New versions', 'Only the copy downloaded from this website can look for one. If you say yes, it asks GitHub for the latest release, so GitHub sees your internet address and the time. The Google Play copy never does this.'],
+        ],
+      ],
+      [
+        'permissions',
+        'Why Android asks for permissions',
+        '',
+        [
+          ['Microphone and camera', 'To hear and see the nursery, and to scan the pairing code.'],
+          ['Notifications, alarms and running all night', 'To keep listening with the screen off, and to ring when the phones lose contact.'],
+          ['Nearby devices or location', 'Only to make or join the phones’ own network. Android 12 and older call this location. Papoila never looks up where you are.'],
+        ],
+      ],
+      [
+        'others',
+        'Google, GitHub and this website',
+        'pink',
+        [
+          ['Where you get the app', 'Google Play and GitHub have their own privacy policies. If your phone is set to share diagnostics with Google, Google Play can show us totals and crash reports, without your name, sound or picture.'],
+          ['This website', 'No cookies, no analytics and nothing loaded from other sites. It is hosted by Cloudflare, which handles your internet address to deliver the pages and protect the site.'],
+        ],
+      ],
+      [
+        'yours',
+        'Keeping and deleting',
+        '',
+        [
+          ['You are in control', 'We hold no data about you, so there is nothing for us to delete. Removing the app removes what it kept on that phone. You can also remove a paired phone or clear the night log.'],
+          ['Security', 'Connections are encrypted and only paired phones are let in. Nobody independent has reviewed the security yet.'],
+          ['Children', 'The app is for parents and carers. What it hears and sees of a child goes only to the phones you pair.'],
+          ['Changes', 'If this policy changes, this page will say so, with a new date.'],
+        ],
+      ],
+    ],
+    ask: ['contact', 'Questions', 'Ask about privacy in the project’s public issues on GitHub, or use the contact address on the app’s Google Play page. Don’t put personal details in a public issue.', 'Open an issue', 'Report a security problem privately'],
   },
 };

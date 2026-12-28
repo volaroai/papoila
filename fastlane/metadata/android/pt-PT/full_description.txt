@@ -1,0 +1,30 @@
+Esta é uma versão de teste inicial. Não confies nela para vigiar uma criança. Continua a usar o intercomunicador em que confias. A Papoila não é um dispositivo médico e não vigia a respiração nem a saúde.
+
+Um intercomunicador de bebé feito de dois telemóveis: um junto ao berço, o outro contigo.
+
+<b>O que faz</b>
+• Ouve o quarto, também com o ecrã desligado.
+• Espreita quando quiseres e acende uma luz suave no quarto a partir do teu telemóvel.
+• Toca um alarme quando os dois telemóveis perdem o contacto.
+• Mostra um aviso quando parece choro. Pode não detetar o choro, e nenhum alarme depende disso.
+• Deixa ouvir até quatro telemóveis.
+• De manhã, mostra como correu a noite.
+
+<b>O que é vigiado</b>
+O telemóvel do quarto envia o som do quarto, e a imagem quando espreitas, para os telemóveis que emparelhaste com ele por código. Também lhes diz o nível de bateria e se está a carregar. Enquanto o faz, mostra uma notificação.
+
+<b>A tua privacidade</b>
+Sem conta, sem publicidade, sem estatísticas. Em casa, o som e a imagem vão diretamente de um telemóvel para o outro pelo teu Wi-Fi. Para ouvir fora de casa é preciso um pequeno servidor que montas e geres tu.
+
+<b>O que precisas</b>
+• Dois telemóveis com Android 10 ou posterior.
+• Um carregador para cada um, a noite toda.
+• Wi-Fi que chegue aos dois quartos. Sem nenhum Wi-Fi, o telemóvel do quarto pode criar uma pequena rede própria. Isto ainda não foi experimentado em telemóveis reais.
+
+Mantém o telemóvel, o suporte e os cabos a pelo menos um metro do berço.
+
+<b>Em que ponto está</b>
+Ainda não se completou e verificou uma noite inteira, e a segurança não foi revista por alguém independente. A Papoila está em português, inglês e francês.
+
+<b>Código-fonte</b>
+A Papoila é código aberto, sob a licença GNU AGPL 3.0. O código-fonte completo está em github.com/volaroai/papoila

@@ -20,7 +20,7 @@ const ready = Boolean(name && address);
 let on = channels;
 const repo = 'https://github.com/volaroai/papoila';
 
-const paths = (page, t) => (page === 'dev' ? '/developers/' : (t.code === 'en' ? '/' : `/${t.code}/`) + (page === 'use' ? 'use/' : ''));
+const paths = (page, t) => (page === 'dev' ? '/developers/' : (t.code === 'en' ? '/' : `/${t.code}/`) + (page === 'home' || !page ? '' : `${page}/`));
 let link = paths;
 let toPart = (page, t, part) => `${paths(page, t)}#${t.code}-${page}-${part}`;
 
@@ -29,7 +29,7 @@ const languageLinks = (t, page, full) => languages.map((l) => `<a href="${link(p
 const pageLinks = (t, page, which) => which.map((p) => `<a href="${link(p, t)}"${p === page ? ' aria-current="page"' : ''}>${esc(t.nav[p])}</a>`).join('');
 
 const top = (t, page) => `<header class="top">${brand(t)}<nav class="pages" aria-label="${esc(t.nav.label)}">${pageLinks(t, page, ['home', 'use'])}</nav><nav aria-label="${esc(t.nav.languages)}">${languageLinks(t, page)}</nav></header>`;
-const foot = (t, page) => `<footer class="foot"><div>${brand(t)}<p>${esc(t.footer.line)}</p></div><nav aria-label="${esc(t.nav.label)}">${pageLinks(t, page, ['home', 'use', 'dev'])}</nav><nav aria-label="${esc(t.nav.languages)}">${languageLinks(t, page, true)}</nav></footer>`;
+const foot = (t, page) => `<footer class="foot"><div>${brand(t)}<p>${esc(t.footer.line)}</p></div><nav aria-label="${esc(t.nav.label)}">${pageLinks(t, page, ['home', 'use', 'dev', 'privacy'])}</nav><nav aria-label="${esc(t.nav.languages)}">${languageLinks(t, page, true)}</nav></footer>`;
 
 // Google Play comes first once it exists, because it updates the app.
 function get(t) {
@@ -91,11 +91,21 @@ function use(t) {
   ]);
 }
 
+function privacy(t) {
+  const x = t.privacy;
+  const items = (list) => `<ul class="items">${list.map(([h, v]) => `<li><h3>${esc(h)}</h3><p>${esc(v)}</p></li>`).join('')}</ul>`;
+  const [id, title, text, issue, secret] = x.ask;
+  return longPage(t, 'privacy', x, [
+    ...x.parts.map(([part, h, look, list]) => [part, h, look, items(list)]),
+    [id, title, 'pink', `<p>${esc(text)}</p><p><a href="${repo}/issues">${esc(issue)}</a></p><p><a href="${repo}/security/advisories/new">${esc(secret)}</a></p>`],
+  ]);
+}
+
 const css = readFileSync(here('style.css'), 'utf8');
 const js = readFileSync(here('night.js'), 'utf8');
 
 function html(t, page, body) {
-  const about = page === 'dev' ? dev : page === 'use' ? t.use : t;
+  const about = page === 'dev' ? dev : page === 'use' ? t.use : page === 'privacy' ? t.privacy : t;
   const title = [about.title, name].filter(Boolean).join(' – ');
   const full = (p) => (address ? address.replace(/\/$/, '') : '') + p;
   const others = page === 'dev' ? '' : languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${full(paths(page, l))}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${full(paths(page, en))}">`;
@@ -104,7 +114,7 @@ function html(t, page, body) {
 <body><a class="skip" href="#main-${t.code}-${page}">${esc(t.nav.skip)}</a>${body}${page === 'home' ? '<script src="/night.js"></script>' : ''}</body></html>\n`;
 }
 
-const views = [...languages.flatMap((t) => [[t, 'home', () => home(t)], [t, 'use', () => use(t)]]), [en, 'dev', () => longPage(en, 'dev', dev, dev.parts)]];
+const views = [...languages.flatMap((t) => [[t, 'home', () => home(t)], [t, 'use', () => use(t)], [t, 'privacy', () => privacy(t)]]), [en, 'dev', () => longPage(en, 'dev', dev, dev.parts)]];
 const dist = here('dist/');
 rmSync(dist, { recursive: true, force: true });
 for (const [t, page, body] of views) {

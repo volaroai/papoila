@@ -1,0 +1,30 @@
+This is an early test version. Do not rely on it to watch a child. Keep using the baby monitor you trust. Papoila is not a medical device, and it does not check breathing or health.
+
+A baby monitor made of two phones: one by the cot, one with you. Papoila is Portuguese for poppy.
+
+<b>What it does</b>
+• Hear the room, also with your screen off.
+• Look in when you like, and turn on a soft light in the nursery from your own phone.
+• Get an alarm when the two phones lose contact.
+• See a label when the room sounds like crying. It can miss crying, and no alarm depends on it.
+• Let up to four phones listen.
+• Read in the morning how the night went.
+
+<b>What it monitors</b>
+The phone in the nursery sends the sound of the room, and the picture when you look, to the phones you paired with it by code. It also tells them its battery level and whether it is charging. While it does, it shows a notification.
+
+<b>Your privacy</b>
+No account, no ads, no analytics. At home, sound and picture go straight from one phone to the other over your Wi-Fi. Listening from outside home needs a small server that you set up and run yourself.
+
+<b>What you need</b>
+• Two phones with Android 10 or later.
+• A charger for each, all night.
+• Wi-Fi that reaches both rooms. Without any Wi-Fi, the nursery phone can make a small network of its own. This has not been tried on real phones yet.
+
+Keep the phone, its stand and every cable at least one metre from the cot.
+
+<b>Where it stands</b>
+No full night has been completed and checked yet, and nobody independent has reviewed the security. Papoila is in English, French and Portuguese.
+
+<b>Source code</b>
+Papoila is open source under the GNU AGPL 3.0. The complete source code is at github.com/volaroai/papoila

@@ -2,7 +2,7 @@ export default {
   code: 'fr', language: 'Français', placeholder: 'Nom de l’app',
   title: 'Transformez un téléphone en babyphone',
   description: 'Un téléphone près du lit de bébé, l’autre avec vous. Écoutez la chambre, regardez, et sachez quand le contact est perdu. Encore en test.',
-  nav: { home: 'Pour les parents', use: 'Mode d’emploi', dev: 'Développeurs (en anglais)', label: 'Pages', languages: 'Langue', skip: 'Aller au contenu' },
+  nav: { home: 'Pour les parents', use: 'Mode d’emploi', dev: 'Développeurs (en anglais)', privacy: 'Confidentialité', label: 'Pages', languages: 'Langue', skip: 'Aller au contenu' },
 
   h1: 'Votre babyphone dort déjà dans un tiroir',
   intro: 'Posez cet ancien téléphone près du lit de bébé et gardez le vôtre avec vous. Vous entendez la chambre, vous regardez quand vous voulez, et une alarme sonne si les deux téléphones perdent le contact.',
@@ -161,5 +161,68 @@ export default {
       ['Rien n’a sonné après la fermeture de l’app', 'N’utilisez pas « Forcer l’arrêt » et ne balayez pas l’app. Sur certains téléphones, cela supprime aussi l’alarme de secours.'],
     ] },
     morning: { title: 'Le matin', text: 'Arrêtez l’écoute sur votre téléphone. Vous voyez la nuit en anneau : la durée d’écoute, les moments bruyants, ce qui ressemblait à des pleurs et chaque perte de contact.' },
+  },
+
+  privacy: {
+    title: 'Politique de confidentialité',
+    description: 'Ce que l’application Papoila et ce site font de vos données : nous n’en collectons aucune.',
+    intro: 'Papoila ne collecte rien sur vous. L’application n’a ni compte, ni publicité, ni mesure d’audience, ni envoi de rapports de plantage de son côté, et nous n’exploitons aucun serveur pour elle. Cette politique couvre l’application Papoila pour Android et ce site. Dernière mise à jour : 28 décembre 2026.',
+    contents: 'Sur cette page',
+    parts: [
+      [
+        'phones',
+        'Ce qui reste sur vos téléphones',
+        '',
+        [
+          ['Son et image', 'Le micro et la caméra du téléphone de la chambre servent à écouter et à voir la pièce. Papoila ne les enregistre pas. Les pleurs sont repérés sur le téléphone même.'],
+          ['Association', 'Chaque téléphone garde les clés qui permettent aux téléphones associés de se reconnaître, leurs noms tels qu’ils sont réglés sur le téléphone, et vos réglages.'],
+          ['Le journal de nuit', 'Des heures, des niveaux de batterie et de bruit, les pertes de contact et les erreurs, jamais de son ni de clés. Il reste jusqu’à ce que vous l’effaciez dans « Outils de test » ou que vous désinstalliez l’application.'],
+          ['Sauvegardes', 'Les données de Papoila sont exclues de la sauvegarde en ligne d’Android et du transfert d’un téléphone à l’autre.'],
+        ],
+      ],
+      [
+        'network',
+        'Ce qui circule entre les téléphones',
+        'pink',
+        [
+          ['À la maison', 'Le son et l’image vont d’un téléphone à l’autre par votre Wi-Fi, chiffrés. Pour être trouvé, le téléphone de la chambre annonce sur ce réseau un code court tiré de sa clé. Un téléphone de parent peut aussi essayer les autres adresses du réseau pour le trouver.'],
+          ['Sans Wi-Fi', 'Le téléphone de la chambre peut créer un petit réseau à lui pour les autres téléphones. Ce réseau ne mène nulle part ailleurs.'],
+          ['Hors de la maison', 'Seulement si vous installez votre propre serveur. Il voit quand des téléphones se connectent, depuis quelle adresse internet, et combien ils sont. Celui qui l’héberge pour vous, par exemple Cloudflare, peut le voir aussi. Le son et l’image restent chiffrés, même par un relais. Nous n’exploitons pas ce serveur et n’en recevons rien.'],
+          ['Partager le journal', 'Rien n’est partagé tant que vous ne touchez pas « Partager » et ne choisissez pas le destinataire.'],
+          ['Nouvelles versions', 'Seule la copie téléchargée depuis ce site peut en chercher. Si vous acceptez, elle demande à GitHub la dernière version : GitHub voit alors votre adresse internet et l’heure. La copie de Google Play ne le fait jamais.'],
+        ],
+      ],
+      [
+        'permissions',
+        'Pourquoi Android demande des autorisations',
+        '',
+        [
+          ['Micro et caméra', 'Pour écouter et voir la chambre, et pour scanner le code d’association.'],
+          ['Notifications, alarmes et fonctionnement toute la nuit', 'Pour continuer à écouter écran éteint, et pour sonner quand les téléphones perdent le contact.'],
+          ['Appareils à proximité ou position', 'Seulement pour créer ou rejoindre le réseau des téléphones. Android 12 et les versions précédentes appellent cela la position. Papoila ne cherche jamais où vous êtes.'],
+        ],
+      ],
+      [
+        'others',
+        'Google, GitHub et ce site',
+        'pink',
+        [
+          ['Là où vous obtenez l’application', 'Google Play et GitHub ont leurs propres politiques de confidentialité. Si votre téléphone partage ses diagnostics avec Google, Google Play peut nous montrer des totaux et des rapports de plantage, sans votre nom, ni son, ni image.'],
+          ['Ce site', 'Ni cookies, ni mesure d’audience, ni rien de chargé depuis d’autres sites. Il est hébergé par Cloudflare, qui traite votre adresse internet pour livrer les pages et protéger le site.'],
+        ],
+      ],
+      [
+        'yours',
+        'Conservation et suppression',
+        '',
+        [
+          ['Vous gardez la main', 'Nous ne détenons aucune donnée sur vous : il n’y a donc rien à supprimer de notre côté. Désinstaller l’application efface ce qu’elle gardait sur ce téléphone. Vous pouvez aussi retirer un téléphone associé ou effacer le journal de nuit.'],
+          ['Sécurité', 'Les connexions sont chiffrées et seuls les téléphones associés sont admis. La sécurité n’a pas encore été examinée par un tiers indépendant.'],
+          ['Enfants', 'L’application s’adresse aux parents et à ceux qui gardent un enfant. Ce qu’elle entend et voit de l’enfant ne va qu’aux téléphones que vous associez.'],
+          ['Modifications', 'Si cette politique change, cette page le dira, avec une nouvelle date.'],
+        ],
+      ],
+    ],
+    ask: ['contact', 'Questions', 'Posez vos questions dans les « issues » publiques du projet sur GitHub, ou écrivez à l’adresse de contact de la page Google Play de l’application. N’écrivez rien de personnel dans une issue publique.', 'Ouvrir une issue', 'Signaler en privé un problème de sécurité'],
   },
 };

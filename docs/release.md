@@ -121,8 +121,9 @@ is nothing to download, such as the [README](../README.md).
 4. Upload `papoila.aab`. The same key signs the upload. Google recommends a separate
    upload key, which guards the real one when it is kept away from the build computer.
    Here it can't be, because it also signs the direct download.
-5. Say in the store text where the source code is. The
-   [app store permission](../LICENSE-APP-STORES.md) needs that.
+5. Fill in the listing and the declarations from [google-play.md](google-play.md).
+   Its text says where the source code is, which the
+   [app store permission](../LICENSE-APP-STORES.md) needs.
 6. A new personal account first needs
    [a closed test with 12 people for 14 days](https://support.google.com/googleplay/android-developer/answer/14151465).
 7. Install a test copy from Google Play over the direct download. It must keep its

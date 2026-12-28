@@ -479,5 +479,5 @@
   "parentCheckingOwn": "Os telemóveis podem estar longe demais. Aproxima-te um pouco do quarto.",
   "parentLostOwn": "Os telemóveis podem estar longe demais, ou o do quarto está desligado.",
   "licencesTitle": "Licenças",
-  "licencesNotice": "Software livre sob a licença GNU AGPL 3.0, sem qualquer garantia. Código-fonte: github.com/volaroai/papoila"
+  "licencesNotice": "Software livre sob a licença GNU AGPL 3.0, sem qualquer garantia. Código-fonte: github.com/volaroai/papoila\nPolítica de privacidade: papoila.volaro.ai/pt/privacy/"
 }

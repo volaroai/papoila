@@ -1,7 +1,9 @@
 # The website
 
-A front page for parents and a how-to, both in English, French and Portuguese,
-and a page for developers in English. Plain files, no dependencies, no trackers,
+A front page for parents, a how-to and a privacy policy, all in English, French
+and Portuguese,
+and a page for developers in
+English. Plain files, no dependencies, no trackers,
 no cookies, and nothing loaded from other sites.
 
 ```sh
@@ -26,6 +28,8 @@ they also show a dashed placeholder.
 
 - Nothing about reliability, safety, encryption or health that hasn't been shown.
 - No reviews, ratings or numbers of users that aren't real.
+- The privacy policy says what the code does. When the app starts to keep or send
+  something else, change it, its date and the answers in `docs/google-play.md`.
 - Yellow means lost contact, as in the app, and nothing else.
 - Button names match `lib/l10n/`. Change both together.
 

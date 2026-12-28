@@ -2,7 +2,7 @@ export default {
   code: 'pt', language: 'Português', placeholder: 'Nome da app',
   title: 'Transforma um telemóvel em intercomunicador de bebé',
   description: 'Um telemóvel junto ao berço, o outro contigo. Ouve o quarto, espreita e fica a saber quando se perde o contacto. Ainda em testes.',
-  nav: { home: 'Para pais', use: 'Como usar', dev: 'Programadores (em inglês)', label: 'Páginas', languages: 'Língua', skip: 'Saltar para o conteúdo' },
+  nav: { home: 'Para pais', use: 'Como usar', dev: 'Programadores (em inglês)', privacy: 'Privacidade', label: 'Páginas', languages: 'Língua', skip: 'Saltar para o conteúdo' },
 
   h1: 'O teu intercomunicador de bebé já está numa gaveta',
   intro: 'Põe esse telemóvel antigo junto ao berço e fica com o teu. Ouves o quarto, espreitas quando quiseres e toca um alarme se os dois perderem o contacto.',
@@ -161,5 +161,68 @@ export default {
       ['Nada tocou depois de eu fechar a app', 'Não uses «Forçar paragem» nem deslizes a app para a fechar. Nalguns telemóveis, isso também apaga o alarme de reserva.'],
     ] },
     morning: { title: 'De manhã', text: 'Para de ouvir no teu telemóvel. Vês a noite em anel: quanto tempo ouviu, quando houve barulho, quando pareceu choro e cada falha de contacto.' },
+  },
+
+  privacy: {
+    title: 'Política de privacidade',
+    description: 'O que a aplicação Papoila e este site fazem com os teus dados: não recolhemos nenhum.',
+    intro: 'A Papoila não recolhe nada sobre ti. A aplicação não tem conta, publicidade, estatísticas de utilização nem envio próprio de relatórios de erros, e não temos nenhum servidor para ela. Esta política abrange a aplicação Papoila para Android e este site. Última atualização: 28 de dezembro de 2026.',
+    contents: 'Nesta página',
+    parts: [
+      [
+        'phones',
+        'O que fica nos teus telemóveis',
+        '',
+        [
+          ['Som e imagem', 'O microfone e a câmara do telemóvel do quarto servem para ouvir e ver o quarto. A Papoila não os grava. O choro é reconhecido no próprio telemóvel.'],
+          ['Emparelhamento', 'Cada telemóvel guarda as chaves com que os telemóveis emparelhados se reconhecem, os nomes definidos em cada um e as tuas definições.'],
+          ['O registo da noite', 'Horas, níveis de bateria e de ruído, falhas de contacto e erros, nunca som nem chaves. Fica até o apagares nas «Ferramentas de teste» ou desinstalares a aplicação.'],
+          ['Cópias de segurança', 'Os dados da Papoila ficam fora da cópia de segurança na nuvem do Android e da passagem de um telemóvel para outro.'],
+        ],
+      ],
+      [
+        'network',
+        'O que circula entre os telemóveis',
+        'pink',
+        [
+          ['Em casa', 'O som e a imagem vão de um telemóvel para o outro pelo teu Wi-Fi, encriptados. Para ser encontrado, o telemóvel do quarto anuncia nessa rede um código curto tirado da sua chave. O telemóvel dos pais pode também experimentar os outros endereços da rede para o encontrar.'],
+          ['Sem Wi-Fi', 'O telemóvel do quarto pode criar uma pequena rede própria para os outros telemóveis. Essa rede não liga a mais nada.'],
+          ['Fora de casa', 'Só se montares o teu próprio servidor. Ele vê quando os telemóveis se ligam, de que endereço de internet e quantos são. Quem o alojar por ti, como a Cloudflare, também o pode ver. O som e a imagem continuam encriptados, mesmo através de um retransmissor. Não gerimos esse servidor nem recebemos nada dele.'],
+          ['Partilhar o registo', 'Nada é partilhado sem tocares em «Partilhar» e escolheres para onde vai.'],
+          ['Novas versões', 'Só a cópia descarregada deste site as pode procurar. Se aceitares, pergunta ao GitHub qual é a versão mais recente, por isso o GitHub vê o teu endereço de internet e a hora. A cópia do Google Play nunca o faz.'],
+        ],
+      ],
+      [
+        'permissions',
+        'Porque é que o Android pede permissões',
+        '',
+        [
+          ['Microfone e câmara', 'Para ouvir e ver o quarto, e para ler o código de emparelhamento.'],
+          ['Notificações, alarmes e funcionar a noite toda', 'Para continuar a ouvir com o ecrã desligado e tocar quando os telemóveis perdem o contacto.'],
+          ['Dispositivos próximos ou localização', 'Só para criar ou entrar na rede dos telemóveis. No Android 12 e anteriores chama-se localização. A Papoila nunca procura saber onde estás.'],
+        ],
+      ],
+      [
+        'others',
+        'Google, GitHub e este site',
+        'pink',
+        [
+          ['Onde obténs a aplicação', 'O Google Play e o GitHub têm as suas próprias políticas de privacidade. Se o teu telemóvel partilhar diagnósticos com a Google, o Google Play pode mostrar-nos totais e relatórios de falhas, sem o teu nome, som ou imagem.'],
+          ['Este site', 'Sem cookies, sem estatísticas e sem nada carregado de outros sites. Está alojado na Cloudflare, que trata o teu endereço de internet para entregar as páginas e proteger o site.'],
+        ],
+      ],
+      [
+        'yours',
+        'Conservar e apagar',
+        '',
+        [
+          ['Quem decide és tu', 'Não temos dados sobre ti, por isso não há nada que possamos apagar. Desinstalar a aplicação apaga o que ela guardava nesse telemóvel. Também podes remover um telemóvel emparelhado ou apagar o registo da noite.'],
+          ['Segurança', 'As ligações são encriptadas e só entram telemóveis emparelhados. A segurança ainda não foi revista por alguém independente.'],
+          ['Crianças', 'A aplicação é para pais e cuidadores. O que ouve e vê de uma criança só vai para os telemóveis que emparelhares.'],
+          ['Alterações', 'Se esta política mudar, esta página vai dizê-lo, com uma nova data.'],
+        ],
+      ],
+    ],
+    ask: ['contact', 'Perguntas', 'Faz perguntas sobre privacidade nas «issues» públicas do projeto no GitHub ou usa o endereço de contacto na página da aplicação no Google Play. Não escrevas dados pessoais numa issue pública.', 'Abrir uma issue', 'Comunicar em privado um problema de segurança'],
   },
 };

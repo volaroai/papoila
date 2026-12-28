@@ -38,10 +38,15 @@ jobs:
           retention-days: 14
 
   kill-drill:
-    name: Phone still rings after the app is killed in deep sleep
+    name: Phone still rings after the app is killed in deep sleep (API ${{ matrix.api }})
     if: inputs.drill
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # Android 10, 12, 13, 14 and 16: each changed what an alarm may do.
+        api: [29, 31, 33, 34, 36]
     steps:
       - name: Make room for the emulator
         run: |
@@ -61,12 +66,18 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           tool/android_kill_drill.sh build/app/outputs/flutter-apk/app-debug.apk
+        env:
+          IMAGE: system-images;android-${{ matrix.api }};google_apis;x86_64
 
   cry-drill:
-    name: Crying label works on an emulator
+    name: Crying label works on an emulator (API ${{ matrix.api }})
     if: inputs.drill
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 36] # The oldest that is supported, and the newest.
     steps:
       - name: Make room for the emulator
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
@@ -86,3 +97,5 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           tool/android_cry_drill.sh build/app/outputs/flutter-apk/app-release.apk
+        env:
+          IMAGE: system-images;android-${{ matrix.api }};google_apis;x86_64

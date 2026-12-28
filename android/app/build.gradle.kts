@@ -21,9 +21,9 @@ android {
     defaultConfig {
         // Permanent: with another ID it is another app. See docs/release.md.
         applicationId = "ai.volaro.papoila"
-        // Only system versions released in the last two years: Android 16.
-        // Older test phones: flutter build apk -P testMinSdk=29
-        minSdk = (findProperty("testMinSdk") as String?)?.toInt() ?: 36
+        // Android 10, so that a spare old phone can be the nursery phone. Below
+        // it the phones can't make their own Wi-Fi. See docs/without-wifi.md.
+        minSdk = 29
         // 37 adds a local network permission, which phase 1 has to request.
         targetSdk = 36
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION

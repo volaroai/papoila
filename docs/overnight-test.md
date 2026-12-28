@@ -1,6 +1,6 @@
 # Overnight test
 
-Use two phones on the same Wi-Fi, both charging. They need iOS 26 or Android 16,
+Use two phones on the same Wi-Fi, both charging. They need iOS 26 or Android 10,
 or later. Keep using whatever you rely on today to watch your child.
 
 Any pairing works. The parent phone is the one being tested, so swap roles to
@@ -20,12 +20,10 @@ Build from a computer with Flutter 3.50.4 and the phone connected.
 [Android workflow](../../../actions/workflows/android.yml) by hand and install
 the APK it makes. A run costs about 10 GitHub Actions minutes.
 
-An older Android phone can still be the nursery phone. Build it a test version
-with `flutter build apk --release --target-platform android-arm64 --split-per-abi
--P testMinSdk=29`. It pairs with the normal version, but says nothing about how
-the backup alarm behaves on Android 16. On a Huawei, open **Settings > Apps > App
-launch**, turn off automatic management for Papoila, and allow all three
-options, or the phone may close it overnight.
+Android 10 to 15 have only been tried on emulators. On such a phone, run the quick
+check below on the phone that will be the parent before relying on a night. On a
+Huawei, open **Settings > Apps > App launch**, turn off automatic management for
+Papoila, and allow all three options, or the phone may close it overnight.
 
 **iPhone:** on a Mac with Xcode 26, open `ios/Runner.xcworkspace` once, choose
 your team under Signing, then run `flutter run --release`. A free Apple account

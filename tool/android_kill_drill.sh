@@ -39,6 +39,9 @@ adb shell dumpsys activity services $app/$code.AlarmService | grep -E "isForegro
 adb shell dumpsys audio | grep -E "started.*USAGE_ALARM"
 grep -q '"e":"fault"' night-log.jsonl
 grep -q '"e":"deadman_fired"' night-log.jsonl
+# The alarm's own screen must have opened over the locked phone.
+echo "Alarm screen:"
+adb shell dumpsys activity activities | grep -m3 AlarmActivity
 # The restart handler can ring too, and that would prove nothing here.
 if grep -q '"e":"monitoring_lost"' night-log.jsonl; then exit 1; fi
 dart run tool/report.dart night-log.jsonl | tee report.txt

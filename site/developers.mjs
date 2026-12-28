@@ -19,14 +19,11 @@ export const dev = {
       'The parent phone shows “Checking” after 10 seconds without contact and sounds the alarm after 45. A second alarm, 2 to 3 minutes after the last heartbeat, is held by the phone’s system, so it doesn’t need the app to be running.',
       'Phones pair by QR code and then recognise each other’s keys, using the Noise Protocol Framework (<code>XXpsk3</code> to pair, <code>XX</code> after that). The WebRTC offer and answer travel inside that connection.',
       'Crying is labelled on the nursery phone by Google’s YAMNet model. It is only a label: loudness and lost-contact alarms are decided without it.')],
-    ['run', 'Run it', '', p('You need Flutter 3.50.4 and an Android 16 phone. The iPhone code hasn’t been compiled yet.')
+    ['run', 'Run it', '', p('You need Flutter 3.50.4 and a phone with Android 10 or later. The iPhone code hasn’t been compiled yet.')
       + pre(`flutter run --release            # on a connected phone
 flutter test                     # logic and screens
 flutter test integration_test    # both ends of the real link on one device
-flutter run -t lib/parent/preview.dart    # parent screens, pretend night`)
-      + p('An older Android phone can be the nursery phone with a test build:')
-      + pre(`flutter build apk --release --split-per-abi \\
-  --target-platform android-arm64 -P testMinSdk=29`)],
+flutter run -t lib/parent/preview.dart    # parent screens, pretend night`)],
     ['code', 'Find your way around', 'pink', map([
       ['<code>lib/link.dart</code>', 'Connection, heartbeats, and what counts as a good one'],
       ['<code>lib/pairing/</code>', 'Keys, handshakes, and who may listen'],

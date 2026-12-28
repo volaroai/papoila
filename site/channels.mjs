@@ -10,4 +10,4 @@ export const channels = {
 };
 
 // The oldest Android that the published app installs on. Matches minSdk.
-export const android = 16;
+export const android = 10;

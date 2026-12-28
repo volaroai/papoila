@@ -47,9 +47,8 @@ There is also:
 
 ## Try it
 
-You need Flutter 3.50.4 and an Android 16 phone. An older Android phone can be the
-nursery phone, with a test build. [docs/overnight-test.md](docs/overnight-test.md)
-has the setup, the failures to try on purpose, and how to read the result.
+You need Flutter 3.50.4 and a phone with Android 10 or later.
+[docs/overnight-test.md](docs/overnight-test.md) has the setup, the failures to try on purpose, and how to read the result.
 
 ## Develop
 

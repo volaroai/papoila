@@ -10,6 +10,7 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
+import android.os.Build
 import android.os.Vibrator
 import android.os.VibrationEffect
 import kotlin.math.PI
@@ -92,7 +93,7 @@ class Ringer(private val context: Context) {
             val screen = PendingIntent.getActivity(
                 context, 1, Intent(context, AlarmActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
             )
-            return Notification.Builder(context, CHANNEL)
+            val alarm = Notification.Builder(context, CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification_alarm)
                 .setContentTitle(Words.get(context, R.string.alarm_title))
                 .setContentText(Words.get(context, R.string.alarm_text))
@@ -101,6 +102,12 @@ class Ringer(private val context: Context) {
                 .setFullScreenIntent(screen, true)
                 .setContentIntent(screen)
                 .setOngoing(true)
+            // Android 12 and later hold a service's notification back for ten
+            // seconds, and the alarm screen with it.
+            if (Build.VERSION.SDK_INT >= 31) {
+                alarm.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
+            }
+            return alarm
         }
 
         /** Two rising beeps and a pause, one second long. */

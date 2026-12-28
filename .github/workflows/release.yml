@@ -1,21 +1,131 @@
 name: Release
-# Keeps one release pull request up to date. Merging it tags the version,
-# drafts the GitHub release and updates CHANGELOG.md. It builds nothing and
-# publishes nothing: see docs/release.md.
+# Keeps one release pull request up to date. Merging it tags the version, drafts
+# the GitHub release, builds the app and, once approved, signs it and adds it to
+# the draft. It publishes nothing: see docs/release.md.
 on:
   push:
     branches: [main]
     paths-ignore: ['site/**']
-concurrency:
-  group: release
-permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  # To build and sign a drafted version again, for example after a failed run.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of a drafted release, like v1.2.0
+        required: true
+permissions: {}
+env:
+  FLUTTER_VERSION: 3.50.4
+  # The commit that the tag above pointed to when it was chosen. Change both.
+  FLUTTER_COMMIT: fd84ba6db81a704a5cc59ea539c3ecc244c930b3
 
 jobs:
   release-please:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    concurrency:
+      group: release
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - uses: googleapis/release-please-action@v5
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        id: release
+
+  # Everything that runs code from other people happens here, without the key.
+  build:
+    needs: release-please
+    if: >-
+      !cancelled() && (github.event_name == 'workflow_dispatch' ||
+      needs.release-please.outputs.release_created == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
+    outputs:
+      tag: ${{ env.TAG }}
+    steps:
+      - name: Check the tag's form
+        run: '[[ $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Not a version tag"; exit 1; }'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Only what is in main can be released
+        run: git merge-base --is-ancestor HEAD origin/main || { echo "::error::$TAG is not in main"; exit 1; }
+      # No caches: a release is built from a clean start.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: { distribution: temurin, java-version: 21 }
+      - name: Get Flutter
+        run: |
+          git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter "$RUNNER_TEMP/flutter"
+          [[ $(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD) == "$FLUTTER_COMMIT" ]] ||
+            { echo "::error::The Flutter tag $FLUTTER_VERSION has moved"; exit 1; }
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      # Without the server's tools, the tests that need it are skipped.
+      - run: npm ci
+        working-directory: server
+      - run: flutter pub get --enforce-lockfile
+      - run: tool/release.sh --unsigned
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned
+          path: |
+            build/release/papoila-unsigned.apk
+            build/release/papoila-unsigned.aab
+          retention-days: 1
+          if-no-files-found: error
+
+  # The only job that sees the key. It runs nothing but the tools of the runner
+  # and tool/sign.sh from main, and waits for an approval (environment "release").
+  sign:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: write # to add files to the drafted release
+    env:
+      TAG: ${{ needs.build.outputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: tool
+      - name: The release must still be a draft
+        run: |
+          [[ $(gh release view "$TAG" --json isDraft --jq .isDraft) == true ]] ||
+            { echo "::error::$TAG has no draft release. Published files are never replaced."; exit 1; }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned
+          path: ${{ runner.temp }}/release
+      - name: Sign
+        env:
+          KEY_BASE64: ${{ secrets.PAPOILA_KEYSTORE_BASE64 }}
+          PAPOILA_KEYSTORE_PASSWORD: ${{ secrets.PAPOILA_KEYSTORE_PASSWORD }}
+          PAPOILA_KEYSTORE: ${{ runner.temp }}/papoila.p12
+        run: |
+          [[ -n $KEY_BASE64 && -n $PAPOILA_KEYSTORE_PASSWORD ]] ||
+            { echo "::error::The environment 'release' has no key. See docs/release.md."; exit 1; }
+          trap 'rm -f "$PAPOILA_KEYSTORE"' EXIT
+          (umask 077 && base64 --decode <<< "$KEY_BASE64" > "$PAPOILA_KEYSTORE")
+          tool/sign.sh "$RUNNER_TEMP/release" "${TAG#v}"
+      - name: Add the files to the draft
+        run: |
+          cd "$RUNNER_TEMP/release"
+          gh release upload "$TAG" papoila.apk papoila.apk.sha256 papoila.aab --clobber
+          {
+            echo "Signed files are on the draft release $TAG. Nothing has been published."
+            echo "Try papoila.apk on two phones first: docs/release.md."
+          } >> "$GITHUB_STEP_SUMMARY"

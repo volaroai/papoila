@@ -1,7 +1,7 @@
 # Publishing a version
 
-The app is built and published by hand, on your own computer, without GitHub Actions. Nothing here has been done
-yet: no version has been published.
+GitHub builds each version and, once you approve, signs it and adds it to a draft. You try it on two phones and
+publish it yourself. No version has been published yet.
 
 There is one app with one ID, `ai.volaro.papoila`, and one signing key everywhere.
 Android lets one copy replace another only if both are the same. That is how somebody
@@ -36,9 +36,8 @@ remove it, install another one and pair again.
    password manager make a long one. The name in the last line is public, in every copy.
 3. **Back it up now**, as [below](#keeping-the-key).
 4. **Write down its fingerprint**, which is public, and get it into `main` through a
-   pull request, **before the release pull request is merged**. The version's tag must
-   hold it, because the release script reads it from the source it builds, and refuses
-   to finish if a version was signed with anything else.
+   pull request, **before the release pull request is merged**. Signing refuses to finish
+   if the key is another one.
 
    ```sh
    keytool -list -v -keystore ~/papoila-signing/papoila.p12 -alias papoila |
@@ -63,38 +62,70 @@ loses them can never update the direct download again.
 - Keep the password in the password manager, and on paper apart from the USB stick.
 - Try the copies once: run the `keytool -list` command from step 4 on each, and compare
   the result with `tool/release-key.sha256`.
-- Never put the file or the password in this repository, a chat, an email or a build
-  service. The script takes the password from the keyboard and doesn't store it.
+- Never put the file or the password in this repository, a chat or an email. The only
+  build service that holds them is GitHub, as secrets of the environment
+  [below](#signing-on-github).
 
 Google Play keeps its own copy and can go on updating its copies of the app, but it
 won't give the key back.
+
+## Signing on GitHub
+
+The [Release workflow](../.github/workflows/release.yml) builds in one job and signs in
+another. The job that builds runs Flutter, Gradle and every library, and never sees the
+key. The job that signs runs only [tool/sign.sh](../tool/sign.sh), from `main`, with the
+tools of GitHub's runner, and waits until you approve it.
+
+Set it up once, in the repository's settings, **before the first run**. A run that finds
+no environment creates an empty one that asks nobody.
+
+1. **[Environments](../../../settings/environments) → New environment**, named `release`.
+2. Tick **Required reviewers** and add yourself. Leave **Prevent self-review** off, or
+   nobody can approve.
+3. Untick **Allow administrators to bypass configured protection rules**.
+4. Under **Deployment branches and tags**, choose **Selected branches and tags** and add
+   the branch `main`. No other branch or pull request can then reach the key.
+5. Add the two secrets **to the environment**, not to the repository. With the
+   [GitHub CLI](https://cli.github.com), they go straight from your computer:
+
+   ```sh
+   base64 < ~/papoila-signing/papoila.p12 |
+     gh secret set PAPOILA_KEYSTORE_BASE64 --env release --repo volaroai/papoila
+   gh secret set PAPOILA_KEYSTORE_PASSWORD --env release --repo volaroai/papoila
+   ```
+
+   The second command asks for the password, without showing it.
+6. Protect `main`, so that nothing reaches it without a pull request:
+   [Rulesets](../../../settings/rules).
+
+Who can still get a signature: somebody who can get a change into `main` **and** have you
+approve the run. So before approving, check that the run is for the version you just
+merged. Somebody who takes over your GitHub account can do both, so keep two-factor
+sign-in on it.
 
 ## Each version
 
 1. Merge the release pull request. It raises both numbers in `pubspec.yaml`, updates
    [CHANGELOG.md](../CHANGELOG.md), tags the source as `v1.2.0` and drafts the release
-   ([Versions](../CONTRIBUTING.md#versions)). Merging it runs one short GitHub Actions
-   job, which builds nothing.
-2. On the newest `main`, run `tool/release.sh`. If `main` has moved on since the release
-   was drafted, check out its tag first. It checks the key, the ID and the
-   version, runs the tests, builds and signs, and puts the files in `build/release/`. It
-   publishes nothing. It needs Flutter and the Android SDK.
-3. Install `papoila.apk` over the last version on two phones. They must still be paired,
-   and the [alarm drill](overnight-test.md) must ring.
-4. Add the files to the draft release:
-
-   ```sh
-   gh release upload v1.2.0 build/release/papoila.apk build/release/papoila.apk.sha256
-   ```
-
-   A release without `papoila.apk` must never be the latest one, because the website's
-   button would lead nowhere.
-
-   Keep the tag in the form `v1.2.0` and the file name `papoila.apk`. The app and the
-   website look for exactly those.
+   ([Versions](../CONTRIBUTING.md#versions)). GitHub then runs the tests and builds.
+2. When the [Release run](../../../actions/workflows/release.yml) asks, choose **Review
+   deployments** and approve `release`. It signs, checks the key, the ID and the version,
+   and adds `papoila.apk`, `papoila.apk.sha256` and `papoila.aab` to the draft. It
+   publishes nothing. If a run fails, start the workflow by hand from `main` with the tag.
+3. Download `papoila.apk` from the draft release and install it over the last version
+   on two phones. They must still be paired, and the [alarm drill](overnight-test.md) must
+   ring.
+4. A release without `papoila.apk` must never be the latest one, because the website's
+   button would lead nowhere. Keep the tag in the form `v1.2.0` and the file name
+   `papoila.apk`: the app and the website look for exactly those.
 5. Read the draft on GitHub and publish it as the **latest** release. A pre-release is
    invisible to the website's button and to the app.
 6. Download it from the website with a phone, and install it.
+
+Without GitHub, on your own computer: `tool/release.sh` does the same, asks for the
+password and puts the files in `build/release/`. It needs Flutter and the Android SDK.
+Check out the version's tag first, and add the files with
+`gh release upload v1.2.0 build/release/papoila.apk build/release/papoila.apk.sha256 build/release/papoila.aab`.
 
 If a version is bad, publish a new one with higher numbers. Android refuses to go back
 to an older one. Until it is ready, mark the bad one as a pre-release, so that the

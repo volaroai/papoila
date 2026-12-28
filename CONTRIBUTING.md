@@ -111,8 +111,8 @@ version.
 
 A release pull request collects what has changed since the last version. Merging
 it raises the version and build number in `pubspec.yaml`, tags the code and
-drafts the release. It does not build or publish the app:
-[docs/release.md](docs/release.md) says how that is done. Version 1.0.0 means people can
+drafts the release. GitHub then builds the app and signs it once that is approved,
+but publishes nothing: [docs/release.md](docs/release.md) says how that is done. Version 1.0.0 means people can
 rely on Papoila, so it is only ever set on purpose, by adding `Release-As: 1.0.0`
 to a commit message.
 

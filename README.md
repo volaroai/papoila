@@ -15,7 +15,9 @@ Portuguese for poppy, said *pah-POY-lah*.
 - **No full night has been completed and checked yet.** The alarm for a dead app
   has worked on one real phone, in a 2-minute drill.
 - **Nobody independent has reviewed the security.** See [SECURITY.md](SECURITY.md).
-- There is nothing to download yet. You build it yourself.
+- The Android app can be
+  [downloaded from the website](https://papoila.volaro.ai/#en-home-get), as an
+  early test version.
 - Most of the code was written with Claude, an AI model.
 
 ## What it does

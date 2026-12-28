@@ -6,7 +6,7 @@ export const channels = {
   // https://play.google.com/store/apps/details?id=<the app's ID>
   play: '',
   // https://github.com/volaroai/papoila/releases/latest/download/papoila.apk
-  direct: '',
+  direct: 'https://github.com/volaroai/papoila/releases/latest/download/papoila.apk',
 };
 
 // The oldest Android that the published app installs on. Matches minSdk.

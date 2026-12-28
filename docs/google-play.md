@@ -97,6 +97,10 @@ that shows somebody starting it.
 | Media playback | The parent phone plays the sound of the room with its screen off | The parents no longer hear the baby |
 | System exempted | Sounds the backup alarm when contact is lost, even if the app has stopped. The app holds `USE_EXACT_ALARM` | Nobody is woken |
 
+The minimum is Android 10. Up to Android 12 the app uses `SCHEDULE_EXACT_ALARM`
+instead (`maxSdkVersion` 32), for the same backup alarm. If Play Console asks
+about it, give the same answer as for the exact alarm below.
+
 **Full-screen intent:** yes, the app's core function includes an alarm. It rings
 and fills the screen when the parent phone loses contact with the nursery.
 

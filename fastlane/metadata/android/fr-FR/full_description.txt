@@ -17,7 +17,7 @@ Le téléphone de la chambre envoie le son de la pièce, et l’image quand vous
 Ni compte, ni publicité, ni mesure d’audience. À la maison, le son et l’image vont directement d’un téléphone à l’autre par votre Wi-Fi. Écouter hors de la maison demande un petit serveur que vous installez et gérez vous-même.
 
 <b>Ce qu’il vous faut</b>
-• Deux téléphones Android.
+• Deux téléphones avec Android 10 ou plus récent.
 • Un chargeur pour chacun, toute la nuit.
 • Un Wi-Fi qui couvre les deux pièces. Sans aucun Wi-Fi, le téléphone de la chambre peut créer un petit réseau à lui. Cela n’a pas encore été essayé sur de vrais téléphones.
 

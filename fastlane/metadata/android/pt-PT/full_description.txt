@@ -17,7 +17,7 @@ O telemóvel do quarto envia o som do quarto, e a imagem quando espreitas, para 
 Sem conta, sem publicidade, sem estatísticas. Em casa, o som e a imagem vão diretamente de um telemóvel para o outro pelo teu Wi-Fi. Para ouvir fora de casa é preciso um pequeno servidor que montas e geres tu.
 
 <b>O que precisas</b>
-• Dois telemóveis Android.
+• Dois telemóveis com Android 10 ou posterior.
 • Um carregador para cada um, a noite toda.
 • Wi-Fi que chegue aos dois quartos. Sem nenhum Wi-Fi, o telemóvel do quarto pode criar uma pequena rede própria. Isto ainda não foi experimentado em telemóveis reais.
 
